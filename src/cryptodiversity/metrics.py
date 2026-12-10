@@ -1,0 +1,197 @@
+"""CryptoDiversity — Metric computations.
+
+Implements:
+  - Primary-Family Concentration (HHI)
+  - Family Failure Impact
+  - Capability under family failure (Capable(c, f))
+  - Implementation Exposure
+  - Implementation Impact (v0.1.0: whole_library scope only)
+
+All functions assume a VALID configuration (caller must call
+validate_config first). Behavior on invalid configs is undefined.
+
+Formulas:
+  p_f = |{c : primary_family(c) = f}| / N
+  HHI = sum_f p_f^2
+
+  Capable(c, f) = for all r in requirements(c):
+                    exists a in primary(r) + substitutes(r):
+                      family(a) != f
+
+  Impact(f) = |{c : not Capable(c, f)}| / N
+
+  Exposure(i) = |{c : implementation(c) = i}| / N
+  ImplImpact(i, whole_library) = |{c : implementation(c) = i}| / N
+  (equal to Exposure in v0.1.0 due to no-alternative-impl assumption)
+"""
+
+from __future__ import annotations
+
+from typing import Dict, List
+
+from .config import Component, Configuration
+from .taxonomy import ALGORITHMS, FAMILIES
+
+
+# ---------------------------------------------------------------------------
+# HHI
+# ---------------------------------------------------------------------------
+
+def compute_hhi(config: Configuration) -> float:
+    """Primary-Family Concentration (HHI)."""
+    n = len(config.components)
+    if n == 0:
+        return 0.0
+
+    family_counts: Dict[str, int] = {}
+    for c in config.components:
+        family_counts[c.primary_family] = family_counts.get(c.primary_family, 0) + 1
+
+    hhi = 0.0
+    for count in family_counts.values():
+        share = count / n
+        hhi += share * share
+    return hhi
+
+
+# ---------------------------------------------------------------------------
+# Capability and Impact
+# ---------------------------------------------------------------------------
+
+def _algorithm_family(name: str) -> str | None:
+    alg = ALGORITHMS.get(name)
+    return alg.family if alg else None
+
+
+def component_is_capable_under(component: Component, family: str) -> bool:
+    """Return Capable(c, f) for a single component."""
+    for r in component.requirements:
+        # Paths(r) = primary + substitutes
+        paths = list(r.primary) + list(r.substitutes)
+        # Capable iff at least one path is outside the failed family
+        outside = False
+        for a in paths:
+            fam = _algorithm_family(a)
+            if fam is not None and fam != family:
+                outside = True
+                break
+        if not outside:
+            return False
+    return True
+
+
+def compute_impact(config: Configuration, family: str) -> Dict:
+    """Family Failure Impact for one family."""
+    n = len(config.components)
+    if n == 0:
+        return {
+            "family": family,
+            "impact": 0.0,
+            "incapable_components": [],
+        }
+
+    incapable: List[str] = []
+    for c in config.components:
+        if not component_is_capable_under(c, family):
+            incapable.append(c.id)
+
+    return {
+        "family": family,
+        "impact": len(incapable) / n,
+        "incapable_components": incapable,
+    }
+
+
+def compute_all_impacts(config: Configuration) -> Dict[str, Dict]:
+    """Impact for every family present in the config."""
+    families_present = {c.primary_family for c in config.components}
+    return {f: compute_impact(config, f) for f in sorted(families_present)}
+
+
+def compute_capable_under(config: Configuration) -> Dict[str, Dict[str, bool]]:
+    """Return {component_id: {family: capable?}} for all components
+    and all families present in the config."""
+    families_present = sorted({c.primary_family for c in config.components})
+    result: Dict[str, Dict[str, bool]] = {}
+    for c in config.components:
+        result[c.id] = {
+            f: component_is_capable_under(c, f)
+            for f in families_present
+        }
+    return result
+
+
+# ---------------------------------------------------------------------------
+# Type B: Implementation Exposure and Impact
+# ---------------------------------------------------------------------------
+
+ALLOWED_SCOPES = frozenset({"whole_library"})
+
+
+def compute_impl_exposure(config: Configuration, implementation: str) -> Dict:
+    """Structural exposure of a single implementation."""
+    n = len(config.components)
+    if n == 0:
+        return {
+            "implementation": implementation,
+            "exposure": 0.0,
+            "dependent_components": [],
+        }
+
+    dependent = [c.id for c in config.components if c.implementation == implementation]
+    return {
+        "implementation": implementation,
+        "exposure": len(dependent) / n,
+        "dependent_components": dependent,
+    }
+
+
+def compute_impl_impact(
+    config: Configuration,
+    implementation: str,
+    scope: str = "whole_library",
+) -> Dict:
+    """Analytical impact of implementation failure under a scope.
+
+    v0.1.0: only scope='whole_library' is supported.
+    Other scopes raise ValueError.
+    """
+    if scope not in ALLOWED_SCOPES:
+        raise ValueError(
+            f"scope not supported in v0.1.0: {scope!r}; "
+            f"allowed: {sorted(ALLOWED_SCOPES)}"
+        )
+
+    n = len(config.components)
+    if n == 0:
+        return {
+            "implementation": implementation,
+            "scope": scope,
+            "impact": 0.0,
+            "incapable_components": [],
+        }
+
+    # whole_library: every component using this implementation loses
+    # capability (no alternative implementation modeled in v0.1.0).
+    incapable = [c.id for c in config.components if c.implementation == implementation]
+    return {
+        "implementation": implementation,
+        "scope": scope,
+        "impact": len(incapable) / n,
+        "incapable_components": incapable,
+    }
+
+
+def compute_all_impl_exposures(config: Configuration) -> Dict[str, Dict]:
+    """Exposure for every distinct implementation in the config."""
+    impls = sorted({c.implementation for c in config.components})
+    return {i: compute_impl_exposure(config, i) for i in impls}
+
+
+def compute_all_impl_impacts(
+    config: Configuration,
+    scope: str = "whole_library",
+) -> List[Dict]:
+    """Impact for every distinct implementation under the given scope."""
+    impls = sorted({c.implementation for c in config.components})
+    return [compute_impl_impact(config, i, scope) for i in impls]

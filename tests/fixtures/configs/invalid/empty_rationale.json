@@ -1,0 +1,14 @@
+{
+  "id": "bad-empty-rationale",
+  "description": "Test",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "",
+      "requirements": [{"function": "kem", "primary": ["ML-KEM"], "substitutes": []}],
+      "implementation": "build-a"
+    }
+  ]
+}

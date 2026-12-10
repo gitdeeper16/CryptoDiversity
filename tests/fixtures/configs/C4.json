@@ -1,0 +1,17 @@
+{
+  "id": "C4",
+  "description": "Single component, two LAT algorithms",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "KEM is the concentration anchor",
+      "requirements": [
+        {"function": "kem", "primary": ["ML-KEM"], "substitutes": []},
+        {"function": "sig", "primary": ["ML-DSA"], "substitutes": []}
+      ],
+      "implementation": "build-a"
+    }
+  ]
+}

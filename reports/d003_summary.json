@@ -1,0 +1,11 @@
+{
+  "hhi_identical": true,
+  "type_a_impact_identical": true,
+  "c9_one_impl": true,
+  "c10_three_impls": true,
+  "c9_var_two_impls": true,
+  "c9_exposure_1": true,
+  "c10_exposure_third": true,
+  "c9_var_exposures_ok": true,
+  "exposure_equals_impact_numerically": true
+}

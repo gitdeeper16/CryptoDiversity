@@ -1,0 +1,14 @@
+{
+  "id": "bad-req-not-found",
+  "description": "Test",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "sig",
+      "primary_family": "LAT",
+      "primary_family_rationale": "x",
+      "requirements": [{"function": "kem", "primary": ["ML-KEM"], "substitutes": []}],
+      "implementation": "build-a"
+    }
+  ]
+}

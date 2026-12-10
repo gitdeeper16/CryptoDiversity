@@ -1,0 +1,238 @@
+"""CryptoDiversity — Configuration model and JSON loader.
+
+This module defines the data classes that represent a cryptographic
+configuration, and a strict JSON loader that rejects structurally
+invalid inputs before any semantic validation happens.
+
+`load_config` performs STRUCTURAL checks only:
+  - file exists and is valid JSON
+  - required keys are present
+  - values have the expected types
+  - no unknown keys at the top level or component level
+
+Semantic validation (family names, algorithm names, function
+matching, duplicate IDs, etc.) is performed by validate_config in
+validate.py.
+
+Errors:
+  - FileNotFoundError: path does not exist.
+  - json.JSONDecodeError: invalid JSON syntax.
+  - ConfigFormatError: structurally invalid (missing field, wrong
+    type, unknown key, etc.). Contains a list of human-readable
+    messages.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, List, Optional, Union
+
+
+# ---------------------------------------------------------------------------
+# Dataclasses
+# ---------------------------------------------------------------------------
+
+@dataclass
+class Requirement:
+    function: str
+    primary: List[str]
+    substitutes: List[str] = field(default_factory=list)
+
+
+@dataclass
+class Component:
+    id: str
+    primary_requirement: str
+    primary_family: str
+    primary_family_rationale: str
+    requirements: List[Requirement]
+    implementation: str
+
+
+@dataclass
+class Configuration:
+    id: str
+    description: str
+    components: List[Component]
+
+
+@dataclass
+class ValidationError:
+    code: str
+    message: str
+    location: str
+
+
+# ---------------------------------------------------------------------------
+# Exceptions
+# ---------------------------------------------------------------------------
+
+class ConfigFormatError(Exception):
+    """Raised when a JSON configuration is structurally invalid.
+
+    Attributes:
+        messages: list of human-readable error messages, one per
+                  detected structural problem.
+    """
+
+    def __init__(self, messages: List[str]):
+        self.messages = messages
+        super().__init__("; ".join(messages))
+
+
+# ---------------------------------------------------------------------------
+# Loader
+# ---------------------------------------------------------------------------
+
+_ALLOWED_TOP_KEYS = {"id", "description", "components"}
+_ALLOWED_COMPONENT_KEYS = {
+    "id",
+    "primary_requirement",
+    "primary_family",
+    "primary_family_rationale",
+    "requirements",
+    "implementation",
+}
+_ALLOWED_REQUIREMENT_KEYS = {"function", "primary", "substitutes"}
+
+
+def _check_keys(obj: Any, allowed: set, path: str, errors: List[str]) -> None:
+    if not isinstance(obj, dict):
+        errors.append(f"{path}: expected object, got {type(obj).__name__}")
+        return
+    for k in obj:
+        if k not in allowed:
+            errors.append(f"{path}: unknown key {k!r}")
+
+
+def _require(obj: Any, key: str, expected_type: type, path: str,
+             errors: List[str]) -> Any:
+    if not isinstance(obj, dict):
+        return None
+    if key not in obj:
+        errors.append(f"{path}: missing required key {key!r}")
+        return None
+    value = obj[key]
+    if not isinstance(value, expected_type):
+        errors.append(
+            f"{path}.{key}: expected {expected_type.__name__}, "
+            f"got {type(value).__name__}"
+        )
+        return None
+    return value
+
+
+def _require_str(obj: Any, key: str, path: str, errors: List[str]) -> Optional[str]:
+    return _require(obj, key, str, path, errors)
+
+
+def _require_list(obj: Any, key: str, path: str, errors: List[str]) -> Optional[list]:
+    return _require(obj, key, list, path, errors)
+
+
+def _parse_requirement(raw: Any, path: str, errors: List[str]) -> Optional[Requirement]:
+    _check_keys(raw, _ALLOWED_REQUIREMENT_KEYS, path, errors)
+    function = _require_str(raw, "function", path, errors)
+    primary = _require_list(raw, "primary", path, errors)
+    substitutes = raw.get("substitutes", []) if isinstance(raw, dict) else []
+    if not isinstance(substitutes, list):
+        errors.append(f"{path}.substitutes: expected list, got {type(substitutes).__name__}")
+        substitutes = []
+    if primary is not None:
+        for i, a in enumerate(primary):
+            if not isinstance(a, str):
+                errors.append(f"{path}.primary[{i}]: expected str, got {type(a).__name__}")
+    for i, a in enumerate(substitutes):
+        if not isinstance(a, str):
+            errors.append(f"{path}.substitutes[{i}]: expected str, got {type(a).__name__}")
+    if function is None or primary is None:
+        return None
+    return Requirement(
+        function=function,
+        primary=primary,
+        substitutes=substitutes,
+    )
+
+
+def _parse_component(raw: Any, path: str, errors: List[str]) -> Optional[Component]:
+    _check_keys(raw, _ALLOWED_COMPONENT_KEYS, path, errors)
+    cid = _require_str(raw, "id", path, errors)
+    primary_requirement = _require_str(raw, "primary_requirement", path, errors)
+    primary_family = _require_str(raw, "primary_family", path, errors)
+    rationale = _require_str(raw, "primary_family_rationale", path, errors)
+    impl = _require_str(raw, "implementation", path, errors)
+    reqs_raw = _require_list(raw, "requirements", path, errors)
+
+    reqs: List[Requirement] = []
+    if reqs_raw is not None:
+        for i, r in enumerate(reqs_raw):
+            parsed = _parse_requirement(r, f"{path}.requirements[{i}]", errors)
+            if parsed is not None:
+                reqs.append(parsed)
+
+    if None in (cid, primary_requirement, primary_family, rationale, impl):
+        return None
+    if reqs_raw is None:
+        return None
+    return Component(
+        id=cid,
+        primary_requirement=primary_requirement,
+        primary_family=primary_family,
+        primary_family_rationale=rationale,
+        requirements=reqs,
+        implementation=impl,
+    )
+
+
+def load_config(path: Union[str, Path]) -> Configuration:
+    """Load and structurally parse a JSON configuration.
+
+    Raises:
+        FileNotFoundError: if `path` does not exist.
+        json.JSONDecodeError: if the file is not valid JSON.
+        ConfigFormatError: if the JSON is structurally invalid
+            (missing fields, wrong types, unknown keys, etc.).
+    """
+    p = Path(path)
+    if not p.exists():
+        raise FileNotFoundError(f"Configuration file not found: {path}")
+
+    with p.open("r", encoding="utf-8") as fh:
+        try:
+            raw = json.load(fh)
+        except json.JSONDecodeError as e:
+            # Re-raise as-is (caller distinguishes syntax from structure)
+            raise
+
+    errors: List[str] = []
+    if not isinstance(raw, dict):
+        raise ConfigFormatError([f"top-level: expected object, got {type(raw).__name__}"])
+
+    _check_keys(raw, _ALLOWED_TOP_KEYS, "top-level", errors)
+
+    cid = _require_str(raw, "id", "top-level", errors)
+    description = _require_str(raw, "description", "top-level", errors)
+    comps_raw = _require_list(raw, "components", "top-level", errors)
+
+    components: List[Component] = []
+    if comps_raw is not None:
+        if len(comps_raw) == 0:
+            errors.append("top-level.components: must not be empty")
+        else:
+            for i, c in enumerate(comps_raw):
+                parsed = _parse_component(c, f"top-level.components[{i}]", errors)
+                if parsed is not None:
+                    components.append(parsed)
+
+    if errors:
+        raise ConfigFormatError(errors)
+
+    # At this point types are guaranteed by _require_* checks
+    assert cid is not None and description is not None
+    return Configuration(
+        id=cid,
+        description=description,
+        components=components,
+    )

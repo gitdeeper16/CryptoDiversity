@@ -1,0 +1,14 @@
+{
+  "id": "bad-wrong-function",
+  "description": "Test",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "HASH",
+      "primary_family_rationale": "x",
+      "requirements": [{"function": "kem", "primary": ["SLH-DSA"], "substitutes": []}],
+      "implementation": "build-a"
+    }
+  ]
+}

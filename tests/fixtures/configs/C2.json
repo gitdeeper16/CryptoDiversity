@@ -1,0 +1,14 @@
+{
+  "id": "C2",
+  "description": "Single LAT SIG",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "sig",
+      "primary_family": "LAT",
+      "primary_family_rationale": "Signature is the concentration anchor",
+      "requirements": [{"function": "sig", "primary": ["ML-DSA"], "substitutes": []}],
+      "implementation": "build-a"
+    }
+  ]
+}

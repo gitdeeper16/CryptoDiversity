@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  cryptodiversity:
+    build: .
+    image: cryptodiversity:0.1.0
+    container_name: cryptodiversity
+    working_dir: /opt/cryptodiversity
+    command: pytest tests/ -v
+    environment:
+      - PYTHONPATH=/opt/cryptodiversity/src
+    volumes:
+      - ./results:/opt/cryptodiversity/results
+      - ./data:/opt/cryptodiversity/data
+      - ./reports:/opt/cryptodiversity/reports
+      - ./figures:/opt/cryptodiversity/figures

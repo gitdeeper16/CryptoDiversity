@@ -1,0 +1,30 @@
+[
+  {
+    "config": "C6_0",
+    "hhi": 0.5555555555555556,
+    "impact_lat": 0.6666666666666666,
+    "impact_cod": 0.3333333333333333,
+    "c_capable_under_lat": false
+  },
+  {
+    "config": "C6_1",
+    "hhi": 0.5555555555555556,
+    "impact_lat": 0.3333333333333333,
+    "impact_cod": 0.3333333333333333,
+    "c_capable_under_lat": true
+  },
+  {
+    "config": "C6_2",
+    "hhi": 0.5555555555555556,
+    "impact_lat": 0.3333333333333333,
+    "impact_cod": 0.3333333333333333,
+    "c_capable_under_lat": true
+  },
+  {
+    "config": "C6_3",
+    "hhi": 0.5555555555555556,
+    "impact_lat": 0.3333333333333333,
+    "impact_cod": 0.3333333333333333,
+    "c_capable_under_lat": true
+  }
+]

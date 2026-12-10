@@ -1,0 +1,18 @@
+{
+  "id": "C6_1",
+  "description": "C6 with HQC (COD) substitute on C",
+  "components": [
+    {"id": "A", "primary_requirement": "kem", "primary_family": "LAT",
+     "primary_family_rationale": "KEM anchor",
+     "requirements": [{"function": "kem", "primary": ["ML-KEM"], "substitutes": []}],
+     "implementation": "build-a"},
+    {"id": "B", "primary_requirement": "kem", "primary_family": "COD",
+     "primary_family_rationale": "KEM anchor",
+     "requirements": [{"function": "kem", "primary": ["HQC"], "substitutes": []}],
+     "implementation": "build-b"},
+    {"id": "C", "primary_requirement": "kem", "primary_family": "LAT",
+     "primary_family_rationale": "KEM anchor",
+     "requirements": [{"function": "kem", "primary": ["ML-KEM"], "substitutes": ["HQC"]}],
+     "implementation": "build-c"}
+  ]
+}

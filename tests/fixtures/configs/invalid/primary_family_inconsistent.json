@@ -1,0 +1,14 @@
+{
+  "id": "bad-family-inconsistent",
+  "description": "Test",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "COD",
+      "primary_family_rationale": "x",
+      "requirements": [{"function": "kem", "primary": ["ML-KEM"], "substitutes": []}],
+      "implementation": "build-a"
+    }
+  ]
+}

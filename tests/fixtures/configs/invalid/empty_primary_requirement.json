@@ -1,0 +1,14 @@
+{
+  "id": "bad-empty-req",
+  "description": "Test",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "",
+      "primary_family": "LAT",
+      "primary_family_rationale": "x",
+      "requirements": [{"function": "kem", "primary": ["ML-KEM"], "substitutes": []}],
+      "implementation": "build-a"
+    }
+  ]
+}

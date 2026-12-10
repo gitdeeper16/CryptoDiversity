@@ -1,0 +1,30 @@
+{
+  "id": "C10",
+  "description": "Same family structure as C8, independent builds",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "KEM is the anchor",
+      "requirements": [{"function": "kem", "primary": ["ML-KEM"], "substitutes": []}],
+      "implementation": "liboqs-0.12.0-build-a"
+    },
+    {
+      "id": "B",
+      "primary_requirement": "kem",
+      "primary_family": "COD",
+      "primary_family_rationale": "KEM is the anchor",
+      "requirements": [{"function": "kem", "primary": ["HQC"], "substitutes": []}],
+      "implementation": "liboqs-0.12.0-build-b"
+    },
+    {
+      "id": "C",
+      "primary_requirement": "sig",
+      "primary_family": "HASH",
+      "primary_family_rationale": "Signature is the anchor",
+      "requirements": [{"function": "sig", "primary": ["SLH-DSA"], "substitutes": []}],
+      "implementation": "liboqs-0.12.0-build-c"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use CryptoDiversity in your work, please cite it as below."
+title: "CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis"
+version: 0.1.0
+doi: 10.5281/zenodo.25034665
+url: https://doi.org/10.5281/zenodo.25034665
+repository-code: https://github.com/gitdeeper16/CryptoDiversity
+license: MIT
+type: software
+keywords:
+  - cryptographic diversity
+  - post-quantum cryptography
+  - risk concentration
+  - HHI
+  - implementation dependency
+authors:
+  - family-names: Baladi
+    given-names: Samir
+    orcid: https://orcid.org/0009-0003-8903-0029
+    email: gitdeeper@gmail.com
+    affiliation: "Ronin Institute / Rite of Renaissance"
+abstract: >
+  CryptoDiversity is a research framework for measuring two
+  independent axes of cryptographic dependency: Type A (mathematical
+  assumption family) and Type B (software implementation). It defines
+  Primary-Family Concentration (HHI), Family Failure Impact,
+  Implementation Exposure, and Implementation Failure Impact. Three
+  experiments (D-001, D-002, D-003) show that counting deployed
+  algorithms or measuring family concentration alone misses two
+  structural dimensions of risk concentration. The framework is
+  implemented as a Python package (cryptodiversity 0.1.0) with 128
+  tests, and is documented in a draft paper.

@@ -1,0 +1,244 @@
+"""CryptoDiversity — Semantic validation of configurations.
+
+`validate_config` returns a list of ValidationError. Empty list means
+the configuration is semantically valid. Any non-empty list means the
+tool MUST NOT compute metrics.
+
+Structural validation is done in load_config (config.py). This module
+assumes a structurally valid Configuration object.
+"""
+
+from __future__ import annotations
+
+from typing import List
+
+from .config import Component, Configuration, Requirement, ValidationError
+from .taxonomy import (
+    ALGORITHMS,
+    FAMILIES,
+    algorithm_serves_function,
+    is_known_algorithm,
+    is_known_family,
+)
+
+
+ALLOWED_FUNCTIONS = frozenset({"kem", "sig"})
+
+
+def validate_config(config: Configuration) -> List[ValidationError]:
+    """Return all semantic validation errors. Empty list = valid."""
+    errors: List[ValidationError] = []
+
+    # --- Top-level checks ---
+    if not config.id:
+        errors.append(ValidationError(
+            code="EMPTY_CONFIG_ID",
+            message="Configuration id must not be empty",
+            location="top-level.id",
+        ))
+    if not config.description:
+        errors.append(ValidationError(
+            code="EMPTY_DESCRIPTION",
+            message="Configuration description must not be empty",
+            location="top-level.description",
+        ))
+    if not config.components:
+        errors.append(ValidationError(
+            code="EMPTY_COMPONENTS",
+            message="Configuration must have at least one component",
+            location="top-level.components",
+        ))
+        return errors  # no point checking further
+
+    # --- Duplicate component IDs ---
+    seen_ids = {}
+    for i, c in enumerate(config.components):
+        if c.id in seen_ids:
+            errors.append(ValidationError(
+                code="DUPLICATE_COMPONENT_ID",
+                message=f"Duplicate component id {c.id!r} "
+                        f"(first at index {seen_ids[c.id]}, again at {i})",
+                location=f"components[{i}].id",
+            ))
+        else:
+            seen_ids[c.id] = i
+
+    # --- Per-component checks ---
+    for i, c in enumerate(config.components):
+        _validate_component(c, i, errors)
+
+    return errors
+
+
+def _validate_component(
+    c: Component,
+    index: int,
+    errors: List[ValidationError],
+) -> None:
+    loc = f"components[{index}]"
+
+    # Required string fields
+    if not c.primary_family:
+        errors.append(ValidationError(
+            code="PRIMARY_FAMILY_MISSING",
+            message="primary_family must not be empty",
+            location=f"{loc}.primary_family",
+        ))
+    elif not is_known_family(c.primary_family):
+        errors.append(ValidationError(
+            code="UNKNOWN_FAMILY",
+            message=f"Unknown family {c.primary_family!r}; "
+                    f"known families: {sorted(FAMILIES.keys())}",
+            location=f"{loc}.primary_family",
+        ))
+
+    if not c.primary_requirement:
+        errors.append(ValidationError(
+            code="PRIMARY_REQUIREMENT_MISSING",
+            message="primary_requirement must not be empty",
+            location=f"{loc}.primary_requirement",
+        ))
+
+    if not c.primary_family_rationale:
+        errors.append(ValidationError(
+            code="RATIONALE_MISSING",
+            message="primary_family_rationale must not be empty",
+            location=f"{loc}.primary_family_rationale",
+        ))
+
+    if not c.implementation:
+        errors.append(ValidationError(
+            code="IMPLEMENTATION_MISSING",
+            message="implementation must not be empty",
+            location=f"{loc}.implementation",
+        ))
+
+    if not c.requirements:
+        errors.append(ValidationError(
+            code="EMPTY_REQUIREMENTS",
+            message="Component must have at least one requirement",
+            location=f"{loc}.requirements",
+        ))
+        return
+
+    # Duplicate functions
+    seen_functions = set()
+    for j, r in enumerate(c.requirements):
+        if r.function in seen_functions:
+            errors.append(ValidationError(
+                code="DUPLICATE_REQUIREMENT",
+                message=f"Duplicate requirement function {r.function!r}",
+                location=f"{loc}.requirements[{j}].function",
+            ))
+        seen_functions.add(r.function)
+
+    # primary_requirement must be among requirements
+    req_functions = {r.function for r in c.requirements}
+    if c.primary_requirement and c.primary_requirement not in req_functions:
+        errors.append(ValidationError(
+            code="PRIMARY_REQUIREMENT_NOT_FOUND",
+            message=f"primary_requirement {c.primary_requirement!r} "
+                    f"is not among requirements {sorted(req_functions)}",
+            location=f"{loc}.primary_requirement",
+        ))
+
+    # Per-requirement checks
+    for j, r in enumerate(c.requirements):
+        _validate_requirement(r, f"{loc}.requirements[{j}]", errors)
+
+    # primary_family consistency:
+    # All primary algorithms in primary_requirement must share the
+    # same family, and it must equal primary_family.
+    if c.primary_requirement and c.primary_requirement in req_functions:
+        primary_req = next(
+            r for r in c.requirements if r.function == c.primary_requirement
+        )
+        if primary_req.primary:
+            families_of_primaries = set()
+            for a in primary_req.primary:
+                fam = ALGORITHMS[a].family if a in ALGORITHMS else None
+                if fam is not None:
+                    families_of_primaries.add(fam)
+
+            if len(families_of_primaries) > 1:
+                errors.append(ValidationError(
+                    code="PRIMARY_FAMILY_INCONSISTENT",
+                    message=f"Primary algorithms in {c.primary_requirement!r} "
+                            f"span multiple families {sorted(families_of_primaries)}; "
+                            f"v0.1.0 does not model multi-family primaries",
+                    location=f"{loc}.requirements[primary={c.primary_requirement!r}]",
+                ))
+            elif len(families_of_primaries) == 1:
+                actual_family = next(iter(families_of_primaries))
+                if c.primary_family and actual_family != c.primary_family:
+                    errors.append(ValidationError(
+                        code="PRIMARY_FAMILY_INCONSISTENT",
+                        message=f"primary_family is {c.primary_family!r} "
+                                f"but primary algorithms are in family "
+                                f"{actual_family!r}",
+                        location=f"{loc}.primary_family",
+                    ))
+
+
+def _validate_requirement(
+    r: Requirement,
+    loc: str,
+    errors: List[ValidationError],
+) -> None:
+    # Function must be known
+    if not r.function:
+        errors.append(ValidationError(
+            code="EMPTY_FUNCTION",
+            message="Requirement function must not be empty",
+            location=f"{loc}.function",
+        ))
+        return
+    if r.function not in ALLOWED_FUNCTIONS:
+        errors.append(ValidationError(
+            code="UNKNOWN_FUNCTION",
+            message=f"Unknown function {r.function!r}; "
+                    f"allowed: {sorted(ALLOWED_FUNCTIONS)}",
+            location=f"{loc}.function",
+        ))
+        return
+
+    # Primary list must not be empty
+    if not r.primary:
+        errors.append(ValidationError(
+            code="PRIMARY_MISSING",
+            message="Requirement primary list must not be empty",
+            location=f"{loc}.primary",
+        ))
+
+    # Each primary algorithm: known and serves the function
+    for k, a in enumerate(r.primary):
+        _validate_algorithm_use(a, r.function, f"{loc}.primary[{k}]", errors)
+
+    # Each substitute: known and serves the function
+    for k, a in enumerate(r.substitutes):
+        _validate_algorithm_use(a, r.function, f"{loc}.substitutes[{k}]", errors)
+
+
+def _validate_algorithm_use(
+    name: str,
+    function: str,
+    loc: str,
+    errors: List[ValidationError],
+) -> None:
+    if not is_known_algorithm(name):
+        errors.append(ValidationError(
+            code="UNKNOWN_ALGORITHM",
+            message=f"Unknown algorithm {name!r}; "
+                    f"known: {sorted(ALGORITHMS.keys())}",
+            location=loc,
+        ))
+        return
+
+    if not algorithm_serves_function(name, function):
+        errors.append(ValidationError(
+            code="ALGORITHM_FUNCTION_MISMATCH",
+            message=f"Algorithm {name!r} does not serve function "
+                    f"{function!r}; supported: "
+                    f"{sorted(ALGORITHMS[name].supported_functions)}",
+            location=loc,
+        ))

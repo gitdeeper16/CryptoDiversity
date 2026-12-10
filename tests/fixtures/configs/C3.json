@@ -1,0 +1,14 @@
+{
+  "id": "C3",
+  "description": "Single COD KEM",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "COD",
+      "primary_family_rationale": "KEM is the concentration anchor",
+      "requirements": [{"function": "kem", "primary": ["HQC"], "substitutes": []}],
+      "implementation": "build-a"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+# CryptoDiversity Repository Inventory
+
+**CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis**
+
+Version: 0.1.0
+Date: 2026-12-10
+
+---
+
+## Core code (src/cryptodiversity/)
+
+| File | Purpose |
+|------|---------|
+| `__init__.py` | Package entry point |
+| `taxonomy.py` | Families, algorithms, functional bindings |
+| `config.py` | Dataclasses, `load_config`, `ConfigFormatError` |
+| `validate.py` | Semantic validation (17 error codes) |
+| `metrics.py` | HHI, Impact, Exposure, ImplImpact |
+| `report.py` | `Report`, `analyze`, `analyze_checked` |
+| `cli.py` | CLI: validate, analyze, analyze-dir |
+
+## Tests (tests/)
+
+| File | Purpose | Count |
+|------|---------|-------|
+| `test_ground_truth.py` | C1-C10 expected values | 21 |
+| `test_independence.py` | HHI vs Impact independence | 4 |
+| `test_validation.py` | Error codes | 25 |
+| `test_edge_cases.py` | Boundary conditions | 10 |
+| `test_cli.py` | CLI commands (subprocess) | 14 |
+| `test_cli_inprocess.py` | CLI commands (in-process, coverage) | 20 |
+| `test_taxonomy_consistency.py` | Taxonomy consistency | 50 |
+| **Total** | | **144** (plus parametrized variants: **148** total) |
+
+## Fixtures (tests/fixtures/configs/)
+
+### Valid configurations
+- `C1.json` through `C10.json` (D-001 baseline)
+- `C6_0.json`, `C6_1.json`, `C6_2.json`, `C6_3.json` (D-002)
+- `C9_var.json` (D-003)
+
+### Invalid configurations (tests/fixtures/configs/invalid/)
+14 files exercising the validation error codes.
+
+## Experiments (scripts/)
+
+| Script | Experiment |
+|--------|------------|
+| `run_d001_baseline.py` | D-001: HHI/Impact on C1-C10 |
+| `run_d002_resilience.py` | D-002: Functional Resilience |
+| `run_d003_type_b.py` | D-003: Type B Isolation |
+
+## Reports (reports/)
+
+| File | Content |
+|------|---------|
+| `README.md` | Per-experiment scope, results, limits |
+| `d001_frozen.md` + `d001_baseline.json` + `d001_summary.json` | D-001 frozen record |
+| `d002_frozen.md` + `d002_baseline.json` + `d002_summary.json` | D-002 frozen record |
+| `d003_frozen.md` + `d003_baseline.json` + `d003_summary.json` | D-003 frozen record |
+
+## Documentation (docs/)
+
+| File | Content |
+|------|---------|
+| `crypto_taxonomy.md` | Families, algorithms, configurations, metrics |
+| `tool_spec.md` | API, CLI, validation, test plan |
+| `paper_cryptodiversity.md` | Draft paper |
+| `AsPredicted #330842.pdf` | Pre-registration record |
+
+## OSF registration (root)
+
+| File | Content |
+|------|---------|
+| `OSF_REGISTRATION.md` | Retrospective OSF registration (DOI 10.17605/OSF.IO/PJ7XE) |
+
+## Figures (figures/)
+
+| File | Purpose |
+|------|---------|
+| `Figure_01_System_Model.png` | Framework overview |
+| `Figure_02_HHI_vs_Impact_Baseline.png` | D-001 |
+| `Figure_03_Count_vs_Diversity.png` | Count ≠ diversity |
+| `Figure_04_HHI_vs_Impact_C6.png` | D-002 |
+| `Figure_05_Type_A_vs_Type_B.png` | Type A/B independence |
+| `Figure_06_Implementation_Exposure.png` | Type B detail |
+
+---
+
+## Identifiers
+
+| Resource | Identifier |
+|----------|-----------|
+| Zenodo | [10.5281/zenodo.25034665](https://doi.org/10.5281/zenodo.25034665) |
+| Figshare | [10.6084/m9.figshare.35273260](https://doi.org/10.6084/m9.figshare.35273260) |
+| OSF | [10.17605/OSF.IO/PJ7XE](https://doi.org/10.17605/OSF.IO/PJ7XE) |
+| AsPredicted | [#330,842](https://aspredicted.org/vp7qa4.pdf) |
+| PyPI | [cryptodiversity](https://pypi.org/project/cryptodiversity/) |
+| ORCID | [0009-0003-8903-0029](https://orcid.org/0009-0003-8903-0029) |
+
+---
+
+© 2026 Samir Baladi · Ronin Institute / Rite of Renaissance

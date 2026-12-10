@@ -1,0 +1,228 @@
+"""CryptoDiversity — Report generation and analysis orchestration.
+
+This module defines:
+  - dataclasses for Report and its sub-components,
+  - analyze(): full analysis for a VALID configuration,
+  - analyze_checked(): validates first, then analyzes,
+  - serialization helpers (to JSON-compatible dict, to CSV rows).
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import asdict, dataclass, field
+from typing import Any, Dict, List, Union
+
+from .config import Configuration, ValidationError
+from .metrics import (
+    compute_all_impl_exposures,
+    compute_all_impl_impacts,
+    compute_all_impacts,
+    compute_capable_under,
+    compute_hhi,
+)
+from .taxonomy import TAXONOMY_STATUS, TAXONOMY_VERSION
+
+__version__ = "0.1.0"
+
+
+# ---------------------------------------------------------------------------
+# Report dataclasses
+# ---------------------------------------------------------------------------
+
+@dataclass
+class FamilyImpact:
+    family: str
+    impact: float
+    incapable_components: List[str]
+
+
+@dataclass
+class ImplementationExposure:
+    implementation: str
+    exposure: float
+    dependent_components: List[str]
+
+
+@dataclass
+class ImplementationImpact:
+    implementation: str
+    scope: str
+    impact: float
+    incapable_components: List[str]
+
+
+@dataclass
+class ComponentResult:
+    id: str
+    primary_family: str
+    capable_under: Dict[str, bool]
+
+
+@dataclass
+class Report:
+    configuration_id: str
+    hhi: float
+    family_impact: Dict[str, FamilyImpact]
+    implementation_exposure: Dict[str, ImplementationExposure]
+    implementation_impact: List[ImplementationImpact]
+    component_results: List[ComponentResult]
+    warnings: List[str]
+    taxonomy_version: str
+    taxonomy_status: str
+    tool_version: str
+
+
+# ---------------------------------------------------------------------------
+# Analysis
+# ---------------------------------------------------------------------------
+
+_WARNING_NO_ALT_IMPL = (
+    "v0.1.0 assumption: no alternative implementation paths modeled"
+)
+
+
+def analyze(config: Configuration) -> Report:
+    """Full analysis. Requires a valid config.
+
+    Caller must call validate_config() first (or use analyze_checked).
+    """
+    hhi = compute_hhi(config)
+    impacts_raw = compute_all_impacts(config)
+    exposures_raw = compute_all_impl_exposures(config)
+    impl_impacts_raw = compute_all_impl_impacts(config, scope="whole_library")
+    capable_raw = compute_capable_under(config)
+
+    family_impact = {
+        fam: FamilyImpact(
+            family=d["family"],
+            impact=d["impact"],
+            incapable_components=list(d["incapable_components"]),
+        )
+        for fam, d in impacts_raw.items()
+    }
+    implementation_exposure = {
+        impl: ImplementationExposure(
+            implementation=d["implementation"],
+            exposure=d["exposure"],
+            dependent_components=list(d["dependent_components"]),
+        )
+        for impl, d in exposures_raw.items()
+    }
+    implementation_impact = [
+        ImplementationImpact(
+            implementation=d["implementation"],
+            scope=d["scope"],
+            impact=d["impact"],
+            incapable_components=list(d["incapable_components"]),
+        )
+        for d in impl_impacts_raw
+    ]
+    component_results = [
+        ComponentResult(
+            id=c.id,
+            primary_family=c.primary_family,
+            capable_under=dict(capable_raw[c.id]),
+        )
+        for c in config.components
+    ]
+
+    return Report(
+        configuration_id=config.id,
+        hhi=hhi,
+        family_impact=family_impact,
+        implementation_exposure=implementation_exposure,
+        implementation_impact=implementation_impact,
+        component_results=component_results,
+        warnings=[_WARNING_NO_ALT_IMPL],
+        taxonomy_version=TAXONOMY_VERSION,
+        taxonomy_status=TAXONOMY_STATUS,
+        tool_version=__version__,
+    )
+
+
+def analyze_checked(
+    config: Configuration,
+) -> Union[Report, List[ValidationError]]:
+    """Validate first. If invalid, return the error list.
+    If valid, return a Report."""
+    from .validate import validate_config
+    errors = validate_config(config)
+    if errors:
+        return errors
+    return analyze(config)
+
+
+# ---------------------------------------------------------------------------
+# Serialization
+# ---------------------------------------------------------------------------
+
+def report_to_dict(report: Report) -> Dict[str, Any]:
+    """Convert a Report to a JSON-serializable dict."""
+    return {
+        "configuration_id": report.configuration_id,
+        "hhi": report.hhi,
+        "family_impact": {
+            fam: {
+                "family": fi.family,
+                "impact": fi.impact,
+                "incapable_components": fi.incapable_components,
+            }
+            for fam, fi in report.family_impact.items()
+        },
+        "implementation_exposure": {
+            impl: {
+                "implementation": ie.implementation,
+                "exposure": ie.exposure,
+                "dependent_components": ie.dependent_components,
+            }
+            for impl, ie in report.implementation_exposure.items()
+        },
+        "implementation_impact": [
+            {
+                "implementation": ii.implementation,
+                "scope": ii.scope,
+                "impact": ii.impact,
+                "incapable_components": ii.incapable_components,
+            }
+            for ii in report.implementation_impact
+        ],
+        "component_results": [
+            {
+                "id": cr.id,
+                "primary_family": cr.primary_family,
+                "capable_under": cr.capable_under,
+            }
+            for cr in report.component_results
+        ],
+        "warnings": report.warnings,
+        "taxonomy_version": report.taxonomy_version,
+        "taxonomy_status": report.taxonomy_status,
+        "tool_version": report.tool_version,
+    }
+
+
+def report_to_json(report: Report, pretty: bool = False) -> str:
+    """Serialize a Report to a JSON string."""
+    d = report_to_dict(report)
+    if pretty:
+        return json.dumps(d, indent=2, ensure_ascii=False)
+    return json.dumps(d, ensure_ascii=False)
+
+
+def report_to_csv_rows(report: Report) -> List[Dict[str, Any]]:
+    """Convert a Report to a list of CSV rows (one row per metric)."""
+    rows: List[Dict[str, Any]] = []
+    cid = report.configuration_id
+    rows.append({"config_id": cid, "metric": "hhi", "key": "", "value": report.hhi})
+    for fam, fi in report.family_impact.items():
+        rows.append({"config_id": cid, "metric": "family_impact",
+                     "key": fam, "value": fi.impact})
+    for impl, ie in report.implementation_exposure.items():
+        rows.append({"config_id": cid, "metric": "impl_exposure",
+                     "key": impl, "value": ie.exposure})
+    for ii in report.implementation_impact:
+        rows.append({"config_id": cid, "metric": "impl_impact",
+                     "key": f"{ii.implementation}:{ii.scope}",
+                     "value": ii.impact})
+    return rows

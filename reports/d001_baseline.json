@@ -1,0 +1,746 @@
+{
+  "C1": {
+    "configuration_id": "C1",
+    "hhi": 1.0,
+    "family_impact": {
+      "LAT": {
+        "family": "LAT",
+        "impact": 1.0,
+        "incapable_components": [
+          "A"
+        ]
+      }
+    },
+    "implementation_exposure": {
+      "build-a": {
+        "implementation": "build-a",
+        "exposure": 1.0,
+        "dependent_components": [
+          "A"
+        ]
+      }
+    },
+    "implementation_impact": [
+      {
+        "implementation": "build-a",
+        "scope": "whole_library",
+        "impact": 1.0,
+        "incapable_components": [
+          "A"
+        ]
+      }
+    ],
+    "component_results": [
+      {
+        "id": "A",
+        "primary_family": "LAT",
+        "capable_under": {
+          "LAT": false
+        }
+      }
+    ],
+    "warnings": [
+      "v0.1.0 assumption: no alternative implementation paths modeled"
+    ],
+    "taxonomy_version": "0.1.0-draft",
+    "taxonomy_status": "draft",
+    "tool_version": "0.1.0"
+  },
+  "C2": {
+    "configuration_id": "C2",
+    "hhi": 1.0,
+    "family_impact": {
+      "LAT": {
+        "family": "LAT",
+        "impact": 1.0,
+        "incapable_components": [
+          "A"
+        ]
+      }
+    },
+    "implementation_exposure": {
+      "build-a": {
+        "implementation": "build-a",
+        "exposure": 1.0,
+        "dependent_components": [
+          "A"
+        ]
+      }
+    },
+    "implementation_impact": [
+      {
+        "implementation": "build-a",
+        "scope": "whole_library",
+        "impact": 1.0,
+        "incapable_components": [
+          "A"
+        ]
+      }
+    ],
+    "component_results": [
+      {
+        "id": "A",
+        "primary_family": "LAT",
+        "capable_under": {
+          "LAT": false
+        }
+      }
+    ],
+    "warnings": [
+      "v0.1.0 assumption: no alternative implementation paths modeled"
+    ],
+    "taxonomy_version": "0.1.0-draft",
+    "taxonomy_status": "draft",
+    "tool_version": "0.1.0"
+  },
+  "C3": {
+    "configuration_id": "C3",
+    "hhi": 1.0,
+    "family_impact": {
+      "COD": {
+        "family": "COD",
+        "impact": 1.0,
+        "incapable_components": [
+          "A"
+        ]
+      }
+    },
+    "implementation_exposure": {
+      "build-a": {
+        "implementation": "build-a",
+        "exposure": 1.0,
+        "dependent_components": [
+          "A"
+        ]
+      }
+    },
+    "implementation_impact": [
+      {
+        "implementation": "build-a",
+        "scope": "whole_library",
+        "impact": 1.0,
+        "incapable_components": [
+          "A"
+        ]
+      }
+    ],
+    "component_results": [
+      {
+        "id": "A",
+        "primary_family": "COD",
+        "capable_under": {
+          "COD": false
+        }
+      }
+    ],
+    "warnings": [
+      "v0.1.0 assumption: no alternative implementation paths modeled"
+    ],
+    "taxonomy_version": "0.1.0-draft",
+    "taxonomy_status": "draft",
+    "tool_version": "0.1.0"
+  },
+  "C4": {
+    "configuration_id": "C4",
+    "hhi": 1.0,
+    "family_impact": {
+      "LAT": {
+        "family": "LAT",
+        "impact": 1.0,
+        "incapable_components": [
+          "A"
+        ]
+      }
+    },
+    "implementation_exposure": {
+      "build-a": {
+        "implementation": "build-a",
+        "exposure": 1.0,
+        "dependent_components": [
+          "A"
+        ]
+      }
+    },
+    "implementation_impact": [
+      {
+        "implementation": "build-a",
+        "scope": "whole_library",
+        "impact": 1.0,
+        "incapable_components": [
+          "A"
+        ]
+      }
+    ],
+    "component_results": [
+      {
+        "id": "A",
+        "primary_family": "LAT",
+        "capable_under": {
+          "LAT": false
+        }
+      }
+    ],
+    "warnings": [
+      "v0.1.0 assumption: no alternative implementation paths modeled"
+    ],
+    "taxonomy_version": "0.1.0-draft",
+    "taxonomy_status": "draft",
+    "tool_version": "0.1.0"
+  },
+  "C5": {
+    "configuration_id": "C5",
+    "hhi": 1.0,
+    "family_impact": {
+      "LAT": {
+        "family": "LAT",
+        "impact": 1.0,
+        "incapable_components": [
+          "A"
+        ]
+      }
+    },
+    "implementation_exposure": {
+      "build-a": {
+        "implementation": "build-a",
+        "exposure": 1.0,
+        "dependent_components": [
+          "A"
+        ]
+      }
+    },
+    "implementation_impact": [
+      {
+        "implementation": "build-a",
+        "scope": "whole_library",
+        "impact": 1.0,
+        "incapable_components": [
+          "A"
+        ]
+      }
+    ],
+    "component_results": [
+      {
+        "id": "A",
+        "primary_family": "LAT",
+        "capable_under": {
+          "LAT": false
+        }
+      }
+    ],
+    "warnings": [
+      "v0.1.0 assumption: no alternative implementation paths modeled"
+    ],
+    "taxonomy_version": "0.1.0-draft",
+    "taxonomy_status": "draft",
+    "tool_version": "0.1.0"
+  },
+  "C6": {
+    "configuration_id": "C6",
+    "hhi": 0.5555555555555556,
+    "family_impact": {
+      "COD": {
+        "family": "COD",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "B"
+        ]
+      },
+      "LAT": {
+        "family": "LAT",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "A"
+        ]
+      }
+    },
+    "implementation_exposure": {
+      "build-a": {
+        "implementation": "build-a",
+        "exposure": 0.3333333333333333,
+        "dependent_components": [
+          "A"
+        ]
+      },
+      "build-b": {
+        "implementation": "build-b",
+        "exposure": 0.3333333333333333,
+        "dependent_components": [
+          "B"
+        ]
+      },
+      "build-c": {
+        "implementation": "build-c",
+        "exposure": 0.3333333333333333,
+        "dependent_components": [
+          "C"
+        ]
+      }
+    },
+    "implementation_impact": [
+      {
+        "implementation": "build-a",
+        "scope": "whole_library",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "A"
+        ]
+      },
+      {
+        "implementation": "build-b",
+        "scope": "whole_library",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "B"
+        ]
+      },
+      {
+        "implementation": "build-c",
+        "scope": "whole_library",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "C"
+        ]
+      }
+    ],
+    "component_results": [
+      {
+        "id": "A",
+        "primary_family": "LAT",
+        "capable_under": {
+          "COD": true,
+          "LAT": false
+        }
+      },
+      {
+        "id": "B",
+        "primary_family": "COD",
+        "capable_under": {
+          "COD": false,
+          "LAT": true
+        }
+      },
+      {
+        "id": "C",
+        "primary_family": "LAT",
+        "capable_under": {
+          "COD": true,
+          "LAT": true
+        }
+      }
+    ],
+    "warnings": [
+      "v0.1.0 assumption: no alternative implementation paths modeled"
+    ],
+    "taxonomy_version": "0.1.0-draft",
+    "taxonomy_status": "draft",
+    "tool_version": "0.1.0"
+  },
+  "C7": {
+    "configuration_id": "C7",
+    "hhi": 0.5555555555555556,
+    "family_impact": {
+      "HASH": {
+        "family": "HASH",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "B"
+        ]
+      },
+      "LAT": {
+        "family": "LAT",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "A"
+        ]
+      }
+    },
+    "implementation_exposure": {
+      "build-a": {
+        "implementation": "build-a",
+        "exposure": 0.3333333333333333,
+        "dependent_components": [
+          "A"
+        ]
+      },
+      "build-b": {
+        "implementation": "build-b",
+        "exposure": 0.3333333333333333,
+        "dependent_components": [
+          "B"
+        ]
+      },
+      "build-c": {
+        "implementation": "build-c",
+        "exposure": 0.3333333333333333,
+        "dependent_components": [
+          "C"
+        ]
+      }
+    },
+    "implementation_impact": [
+      {
+        "implementation": "build-a",
+        "scope": "whole_library",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "A"
+        ]
+      },
+      {
+        "implementation": "build-b",
+        "scope": "whole_library",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "B"
+        ]
+      },
+      {
+        "implementation": "build-c",
+        "scope": "whole_library",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "C"
+        ]
+      }
+    ],
+    "component_results": [
+      {
+        "id": "A",
+        "primary_family": "LAT",
+        "capable_under": {
+          "HASH": true,
+          "LAT": false
+        }
+      },
+      {
+        "id": "B",
+        "primary_family": "HASH",
+        "capable_under": {
+          "HASH": false,
+          "LAT": true
+        }
+      },
+      {
+        "id": "C",
+        "primary_family": "LAT",
+        "capable_under": {
+          "HASH": true,
+          "LAT": true
+        }
+      }
+    ],
+    "warnings": [
+      "v0.1.0 assumption: no alternative implementation paths modeled"
+    ],
+    "taxonomy_version": "0.1.0-draft",
+    "taxonomy_status": "draft",
+    "tool_version": "0.1.0"
+  },
+  "C8": {
+    "configuration_id": "C8",
+    "hhi": 0.3333333333333333,
+    "family_impact": {
+      "COD": {
+        "family": "COD",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "B"
+        ]
+      },
+      "HASH": {
+        "family": "HASH",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "C"
+        ]
+      },
+      "LAT": {
+        "family": "LAT",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "A"
+        ]
+      }
+    },
+    "implementation_exposure": {
+      "build-a": {
+        "implementation": "build-a",
+        "exposure": 0.3333333333333333,
+        "dependent_components": [
+          "A"
+        ]
+      },
+      "build-b": {
+        "implementation": "build-b",
+        "exposure": 0.3333333333333333,
+        "dependent_components": [
+          "B"
+        ]
+      },
+      "build-c": {
+        "implementation": "build-c",
+        "exposure": 0.3333333333333333,
+        "dependent_components": [
+          "C"
+        ]
+      }
+    },
+    "implementation_impact": [
+      {
+        "implementation": "build-a",
+        "scope": "whole_library",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "A"
+        ]
+      },
+      {
+        "implementation": "build-b",
+        "scope": "whole_library",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "B"
+        ]
+      },
+      {
+        "implementation": "build-c",
+        "scope": "whole_library",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "C"
+        ]
+      }
+    ],
+    "component_results": [
+      {
+        "id": "A",
+        "primary_family": "LAT",
+        "capable_under": {
+          "COD": true,
+          "HASH": true,
+          "LAT": false
+        }
+      },
+      {
+        "id": "B",
+        "primary_family": "COD",
+        "capable_under": {
+          "COD": false,
+          "HASH": true,
+          "LAT": true
+        }
+      },
+      {
+        "id": "C",
+        "primary_family": "HASH",
+        "capable_under": {
+          "COD": true,
+          "HASH": false,
+          "LAT": true
+        }
+      }
+    ],
+    "warnings": [
+      "v0.1.0 assumption: no alternative implementation paths modeled"
+    ],
+    "taxonomy_version": "0.1.0-draft",
+    "taxonomy_status": "draft",
+    "tool_version": "0.1.0"
+  },
+  "C9": {
+    "configuration_id": "C9",
+    "hhi": 0.3333333333333333,
+    "family_impact": {
+      "COD": {
+        "family": "COD",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "B"
+        ]
+      },
+      "HASH": {
+        "family": "HASH",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "C"
+        ]
+      },
+      "LAT": {
+        "family": "LAT",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "A"
+        ]
+      }
+    },
+    "implementation_exposure": {
+      "liboqs-0.12.0-shared-build": {
+        "implementation": "liboqs-0.12.0-shared-build",
+        "exposure": 1.0,
+        "dependent_components": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    },
+    "implementation_impact": [
+      {
+        "implementation": "liboqs-0.12.0-shared-build",
+        "scope": "whole_library",
+        "impact": 1.0,
+        "incapable_components": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    ],
+    "component_results": [
+      {
+        "id": "A",
+        "primary_family": "LAT",
+        "capable_under": {
+          "COD": true,
+          "HASH": true,
+          "LAT": false
+        }
+      },
+      {
+        "id": "B",
+        "primary_family": "COD",
+        "capable_under": {
+          "COD": false,
+          "HASH": true,
+          "LAT": true
+        }
+      },
+      {
+        "id": "C",
+        "primary_family": "HASH",
+        "capable_under": {
+          "COD": true,
+          "HASH": false,
+          "LAT": true
+        }
+      }
+    ],
+    "warnings": [
+      "v0.1.0 assumption: no alternative implementation paths modeled"
+    ],
+    "taxonomy_version": "0.1.0-draft",
+    "taxonomy_status": "draft",
+    "tool_version": "0.1.0"
+  },
+  "C10": {
+    "configuration_id": "C10",
+    "hhi": 0.3333333333333333,
+    "family_impact": {
+      "COD": {
+        "family": "COD",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "B"
+        ]
+      },
+      "HASH": {
+        "family": "HASH",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "C"
+        ]
+      },
+      "LAT": {
+        "family": "LAT",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "A"
+        ]
+      }
+    },
+    "implementation_exposure": {
+      "liboqs-0.12.0-build-a": {
+        "implementation": "liboqs-0.12.0-build-a",
+        "exposure": 0.3333333333333333,
+        "dependent_components": [
+          "A"
+        ]
+      },
+      "liboqs-0.12.0-build-b": {
+        "implementation": "liboqs-0.12.0-build-b",
+        "exposure": 0.3333333333333333,
+        "dependent_components": [
+          "B"
+        ]
+      },
+      "liboqs-0.12.0-build-c": {
+        "implementation": "liboqs-0.12.0-build-c",
+        "exposure": 0.3333333333333333,
+        "dependent_components": [
+          "C"
+        ]
+      }
+    },
+    "implementation_impact": [
+      {
+        "implementation": "liboqs-0.12.0-build-a",
+        "scope": "whole_library",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "A"
+        ]
+      },
+      {
+        "implementation": "liboqs-0.12.0-build-b",
+        "scope": "whole_library",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "B"
+        ]
+      },
+      {
+        "implementation": "liboqs-0.12.0-build-c",
+        "scope": "whole_library",
+        "impact": 0.3333333333333333,
+        "incapable_components": [
+          "C"
+        ]
+      }
+    ],
+    "component_results": [
+      {
+        "id": "A",
+        "primary_family": "LAT",
+        "capable_under": {
+          "COD": true,
+          "HASH": true,
+          "LAT": false
+        }
+      },
+      {
+        "id": "B",
+        "primary_family": "COD",
+        "capable_under": {
+          "COD": false,
+          "HASH": true,
+          "LAT": true
+        }
+      },
+      {
+        "id": "C",
+        "primary_family": "HASH",
+        "capable_under": {
+          "COD": true,
+          "HASH": false,
+          "LAT": true
+        }
+      }
+    ],
+    "warnings": [
+      "v0.1.0 assumption: no alternative implementation paths modeled"
+    ],
+    "taxonomy_version": "0.1.0-draft",
+    "taxonomy_status": "draft",
+    "tool_version": "0.1.0"
+  }
+}

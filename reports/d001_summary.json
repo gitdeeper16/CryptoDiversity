@@ -1,0 +1,82 @@
+[
+  {
+    "config": "C1",
+    "hhi": 1.0,
+    "hhi_expected": 1.0,
+    "hhi_ok": true,
+    "impact_ok": true,
+    "status": "PASS"
+  },
+  {
+    "config": "C2",
+    "hhi": 1.0,
+    "hhi_expected": 1.0,
+    "hhi_ok": true,
+    "impact_ok": true,
+    "status": "PASS"
+  },
+  {
+    "config": "C3",
+    "hhi": 1.0,
+    "hhi_expected": 1.0,
+    "hhi_ok": true,
+    "impact_ok": true,
+    "status": "PASS"
+  },
+  {
+    "config": "C4",
+    "hhi": 1.0,
+    "hhi_expected": 1.0,
+    "hhi_ok": true,
+    "impact_ok": true,
+    "status": "PASS"
+  },
+  {
+    "config": "C5",
+    "hhi": 1.0,
+    "hhi_expected": 1.0,
+    "hhi_ok": true,
+    "impact_ok": true,
+    "status": "PASS"
+  },
+  {
+    "config": "C6",
+    "hhi": 0.5555555555555556,
+    "hhi_expected": 0.5555555555555556,
+    "hhi_ok": true,
+    "impact_ok": true,
+    "status": "PASS"
+  },
+  {
+    "config": "C7",
+    "hhi": 0.5555555555555556,
+    "hhi_expected": 0.5555555555555556,
+    "hhi_ok": true,
+    "impact_ok": true,
+    "status": "PASS"
+  },
+  {
+    "config": "C8",
+    "hhi": 0.3333333333333333,
+    "hhi_expected": 0.3333333333333333,
+    "hhi_ok": true,
+    "impact_ok": true,
+    "status": "PASS"
+  },
+  {
+    "config": "C9",
+    "hhi": 0.3333333333333333,
+    "hhi_expected": 0.3333333333333333,
+    "hhi_ok": true,
+    "impact_ok": true,
+    "status": "PASS"
+  },
+  {
+    "config": "C10",
+    "hhi": 0.3333333333333333,
+    "hhi_expected": 0.3333333333333333,
+    "hhi_ok": true,
+    "impact_ok": true,
+    "status": "PASS"
+  }
+]
