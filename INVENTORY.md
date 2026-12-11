@@ -145,7 +145,7 @@ Date: 2026-12-11
 
 | Resource | Identifier |
 |----------|-----------|
-| Zenodo (v0.3.0) | [10.5281/zenodo.25080175](https://doi.org/10.5281/zenodo.25080175) |
+| Zenodo (v0.3.0) | [10.5281/zenodo.25081572](https://doi.org/10.5281/zenodo.25081572) |
 | Zenodo (v0.1.0) | [10.5281/zenodo.25034665](https://doi.org/10.5281/zenodo.25034665) |
 | Figshare | [10.6084/m9.figshare.35273260](https://doi.org/10.6084/m9.figshare.35273260) |
 | OSF | [10.17605/OSF.IO/PJ7XE](https://doi.org/10.17605/OSF.IO/PJ7XE) |
