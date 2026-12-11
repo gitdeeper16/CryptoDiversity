@@ -1,0 +1,102 @@
+{
+  "name": "CryptoDiversity",
+  "full_name": "Cryptographic Assumption Concentration: Beyond Algorithm Counting",
+  "version": "0.1.0",
+  "date": "2026-12-10",
+  "author": "Samir Baladi",
+  "affiliation": "Ronin Institute / Rite of Renaissance",
+  "orcid": "0009-0003-8903-0029",
+  "email": "gitdeeper@gmail.com",
+  "website": "https://cryptodiversity.netlify.app",
+  "github": "https://github.com/gitdeeper16/CryptoDiversity",
+  "gitlab": "https://gitlab.com/gitdeeper16/CryptoDiversity",
+  "gitea": "https://gitea.com/gitdeeper16/CryptoDiversity",
+  "codeberg": "https://codeberg.org/gitdeeper16/CryptoDiversity",
+  "bitbucket": "https://bitbucket.org/gitdeeper16/CryptoDiversity",
+  "pypi": "https://pypi.org/project/cryptodiversity/",
+  "doi": "10.5281/zenodo.25034665",
+  "figshare": "10.6084/m9.figshare.35273260",
+  "osf": "10.17605/OSF.IO/PJ7XE",
+  "aspredicted": "https://aspredicted.org/vp7qa4.pdf",
+  "license": "MIT (code) + CC BY 4.0 (docs/paper)",
+  "status": "Research Draft v0.1.0 — 148 tests passing — Results frozen (D-001, D-002, D-003)",
+  "research_questions": 4,
+  "modules": 7,
+  "figures": 6,
+  "experiments": 3,
+  "tests": {
+    "total": 148,
+    "passing": 148,
+    "coverage": "94%"
+  },
+  "key_findings": [
+    "D-001: Two algorithms from the same family yield the same HHI as one algorithm. Count != diversity.",
+    "D-002: HHI remains constant (0.556) while Impact(LAT) drops from 0.667 to 0.333 with one cross-family substitute.",
+    "D-002: Adding a second substitute from the same family does not change Impact. Substitute family matters, not count.",
+    "D-003: Type A is identical across four configurations (HHI = 0.333) while Type B varies from 0.333 to 1.000.",
+    "D-003: Type A and Type B are structurally independent and each requires its own measurement.",
+    "Exposure and Impact_B are numerically equal in v0.1.0 by modeling assumption (no alternative implementation paths).",
+    "Scope limits are documented explicitly: synthetic configurations only, broad-family taxonomy only, whole-library scope for Type B."
+  ],
+  "modules_list": [
+    "__init__",
+    "taxonomy",
+    "config",
+    "validate",
+    "metrics",
+    "report",
+    "cli"
+  ],
+  "figures_list": [
+    "Figure_01_System_Model.png",
+    "Figure_02_HHI_vs_Impact_Baseline.png",
+    "Figure_03_Count_vs_Diversity.png",
+    "Figure_04_HHI_vs_Impact_C6.png",
+    "Figure_05_Type_A_vs_Type_B.png",
+    "Figure_06_Implementation_Exposure.png"
+  ],
+  "experiments_list": [
+    "D-001: Baseline HHI/Impact on C1-C10",
+    "D-002: Functional resilience (C6_0-C6_3)",
+    "D-003: Type B isolation (C8, C9, C10, C9_var)"
+  ],
+  "configurations": 18,
+  "related_works": {
+    "qmigrate": {
+      "doi": "10.5281/zenodo.24949611",
+      "title": "Q-Migrate: Dynamic Rescheduling for Quantum-Safe Data Migration",
+      "website": "https://qmigrate.netlify.app"
+    },
+    "quantguard_part1": {
+      "doi": "10.5281/zenodo.24766430",
+      "title": "QuantGuard Part I: TLS 1.3 handshake measurements",
+      "website": "https://quantguard.netlify.app"
+    },
+    "quantguard_part2": {
+      "doi": "10.5281/zenodo.24807085",
+      "title": "QuantGuard Part II: QUIC, 0-RTT, side channels"
+    },
+    "chronocert": {
+      "doi": "10.5281/zenodo.24852108",
+      "title": "ChronoCert: Measuring Quantum Exposure of Live TLS Certificate Chains",
+      "website": "https://chronocert.netlify.app",
+      "github": "https://github.com/gitdeeper16/ChronoCert"
+    }
+  },
+  "links": {
+    "github": "https://github.com/gitdeeper16/CryptoDiversity",
+    "gitlab": "https://gitlab.com/gitdeeper16/CryptoDiversity",
+    "gitea": "https://gitea.com/gitdeeper16/CryptoDiversity",
+    "codeberg": "https://codeberg.org/gitdeeper16/CryptoDiversity",
+    "bitbucket": "https://bitbucket.org/gitdeeper16/CryptoDiversity",
+    "pypi": "https://pypi.org/project/cryptodiversity/",
+    "zenodo": "https://doi.org/10.5281/zenodo.25034665",
+    "figshare": "https://doi.org/10.6084/m9.figshare.35273260",
+    "osf": "https://doi.org/10.17605/OSF.IO/PJ7XE",
+    "aspredicted": "https://aspredicted.org/vp7qa4.pdf"
+  },
+  "citation": {
+    "apa": "Baladi, S. (2026). Cryptographic Assumption Concentration: Beyond Algorithm Counting (Version 0.1.0). Zenodo. https://doi.org/10.5281/zenodo.25034665",
+    "bibtex": "@software{baladi2026cryptodiversity, author = {Baladi, Samir}, title = {Cryptographic Assumption Concentration: Beyond Algorithm Counting}, year = {2026}, version = {0.1.0}, publisher = {Zenodo}, doi = {10.5281/zenodo.25034665}, url = {https://doi.org/10.5281/zenodo.25034665}}"
+  }
+}

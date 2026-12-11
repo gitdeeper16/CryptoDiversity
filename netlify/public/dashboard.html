@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141923">
+  <meta name="description" content="CryptoDiversity v0.4.0 research dashboard: dependency correlation, deterministic V4-01 hidden-loss scenario, uncertainty bounds, and cumulative experimental programme.">
+  <title>Research Dashboard — CryptoDiversity v0.4.0</title>
+  <style>
+    :root{
+      --night:#141923;--night-2:#1c2330;--paper:#f4f3ec;--paper-2:#eae9e0;--white:#fffefa;
+      --ink:#171b24;--muted:#646a73;--muted-dark:#a8afba;--line:rgba(20,25,35,.13);
+      --acid:#d5fb57;--violet:#8b78ff;--orange:#ff775e;--cyan:#7ee2da;--max:1240px;
+      --serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:82px}
+    body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .wrap{width:min(var(--max),calc(100% - 48px));margin:0 auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(244,243,236,.94);border-bottom:1px solid rgba(20,25,35,.09);backdrop-filter:blur(14px)}
+    .nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:850;letter-spacing:-.045em;font-size:1rem}
+    .brand-mark{position:relative;width:31px;height:31px;border-radius:9px;background:var(--night);display:grid;place-items:center;overflow:hidden}
+    .brand-mark:before,.brand-mark:after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--acid);border-radius:50%}
+    .brand-mark:before{left:5px;top:5px}.brand-mark:after{right:4px;bottom:4px;border-color:var(--violet)}
+    .brand-mark i{z-index:1;width:5px;height:5px;border-radius:50%;background:var(--orange)}
+    .nav-links{display:flex;align-items:center;gap:23px}
+    .nav-links a{font-size:.72rem;font-weight:700;text-decoration:none;color:#555c65}
+    .nav-links a:hover,.nav-links a[aria-current="page"]{color:#6553d7}
+    .nav-links .nav-cta{padding:9px 13px;border-radius:999px;background:var(--night);color:var(--acid)}
+    .hero{position:relative;overflow:hidden;background:var(--night);color:var(--white);padding:67px 0 72px}
+    .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,transparent,black 48%,black)}
+    .hero:after{content:"";position:absolute;width:570px;height:570px;right:-155px;top:-330px;border-radius:50%;background:radial-gradient(circle,rgba(139,120,255,.27),transparent 68%);pointer-events:none}
+    .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;align-items:end;gap:45px}
+    .eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 16px;color:var(--acid);font:800 .64rem var(--mono);letter-spacing:.15em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:19px;height:2px;background:var(--acid)}
+    h1{max-width:740px;margin:0;font:500 clamp(3rem,6vw,5.8rem)/.96 var(--serif);letter-spacing:-.065em}
+    h1 em{color:var(--acid);font-weight:400;font-style:normal}
+    .hero-copy{max-width:650px;margin:20px 0 0;color:#c1c6cf;font-size:.88rem}
+    .hero-note{align-self:center;padding:19px 20px;border:1px solid rgba(255,255,255,.15);border-radius:12px;background:rgba(255,255,255,.045)}
+    .note-top{display:flex;justify-content:space-between;gap:15px;color:#aab2bd;font:700 .57rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .status{color:var(--acid)}
+    .hero-note strong{display:block;margin-top:13px;color:#f1f0e9;font:500 1.45rem/1.2 var(--serif)}
+    .hero-note p{margin:8px 0 0;color:#aeb6c2;font-size:.68rem}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:24px;color:#9ca5b2;font-size:.64rem}
+    .hero-meta span{display:flex;align-items:center;gap:7px}.meta-dot{width:6px;height:6px;border-radius:50%;background:var(--acid)}.hero-meta b{color:#f3f4ed}
+    .kpi-band{position:relative;z-index:2;margin-top:-24px}
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .kpi{min-height:114px;padding:19px 20px;border:1px solid rgba(20,25,35,.1);border-radius:12px;background:var(--white);box-shadow:0 10px 28px rgba(20,25,35,.055)}
+    .kpi-top{display:flex;justify-content:space-between;align-items:center;color:#7b828c;font:750 .54rem var(--mono);letter-spacing:.12em;text-transform:uppercase}
+    .kpi-icon{width:22px;height:22px;display:grid;place-items:center;border-radius:7px;background:rgba(213,251,87,.3);color:#46521a;font:800 .75rem var(--mono)}
+    .kpi strong{display:block;margin-top:9px;color:var(--night);font:500 2.05rem/.95 var(--serif);letter-spacing:-.05em}
+    .kpi p{margin:6px 0 0;color:#6c737d;font-size:.61rem}
+    .section{padding:75px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin-bottom:26px}
+    .section-label{margin:0 0 9px;color:#6654d8;font:800 .61rem var(--mono);letter-spacing:.15em;text-transform:uppercase}
+    .section-head h2{max-width:730px;margin:0;font:500 clamp(2rem,4vw,3.6rem)/1.02 var(--serif);letter-spacing:-.055em}
+    .section-head>p{max-width:450px;margin:0;color:var(--muted);font-size:.72rem}
+    .dark-section{background:var(--night);color:var(--white)}
+    .dark-section .section-label{color:var(--acid)}
+    .dark-section .section-head>p{color:#abb2be}
+    .axis-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .axis-card{position:relative;overflow:hidden;min-height:228px;padding:22px;border:1px solid rgba(255,255,255,.13);border-radius:13px;background:rgba(255,255,255,.045)}
+    .axis-card.a{border-top:3px solid var(--acid)}.axis-card.b{border-top:3px solid var(--violet)}
+    .axis-kicker{display:flex;justify-content:space-between;color:#aab2bd;font:750 .56rem var(--mono);letter-spacing:.11em;text-transform:uppercase}
+    .axis-num{color:#778190}.axis-card h3{margin:17px 0 6px;font:500 1.6rem/1.05 var(--serif);letter-spacing:-.04em}
+    .axis-card>p{max-width:540px;margin:0;color:#aeb6c2;font-size:.69rem}
+    .metric-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+    .metric-chip{padding:10px 11px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:rgba(0,0,0,.12)}
+    .metric-chip b{display:block;font:800 .67rem var(--mono);color:var(--acid)}.axis-card.b .metric-chip b{color:#b7aaff}
+    .metric-chip span{display:block;margin-top:4px;color:#929cab;font-size:.57rem}
+    .method-note{display:flex;gap:10px;margin-top:14px;padding:12px 14px;border:1px solid rgba(213,251,87,.2);border-radius:9px;background:rgba(213,251,87,.055);color:#c5cbd3;font-size:.64rem}
+    .method-note b{color:var(--acid);white-space:nowrap}
+    .section-intro{max-width:770px;margin:-10px 0 24px;color:#636b75;font-size:.75rem}
+    .timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}
+    .milestone{position:relative;padding:19px 18px 17px;border:1px solid var(--line);border-radius:11px;background:var(--white)}
+    .milestone.current{border-color:rgba(101,83,215,.36);box-shadow:0 8px 24px rgba(101,83,215,.08)}
+    .milestone .version{color:#6553d7;font:850 .62rem var(--mono);letter-spacing:.09em}
+    .milestone h3{margin:12px 0 7px;font:500 1.18rem/1.15 var(--serif)}
+    .milestone p{margin:0;color:#686f79;font-size:.64rem}
+    .milestone ul{display:grid;gap:5px;margin:11px 0 0;padding-left:17px;color:#4e5560;font-size:.61rem}
+    .data-panel{border:1px solid var(--line);border-radius:13px;background:var(--white);overflow:hidden}
+    .panel-head{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:17px 19px;border-bottom:1px solid var(--line)}
+    .panel-head h3{margin:0;font:500 1.25rem var(--serif);letter-spacing:-.03em}
+    .panel-head span{color:#777f89;font:700 .53rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    .panel-body{padding:17px 19px 20px}
+    .chart-legend{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:13px;color:#68707a;font-size:.59rem}
+    .legend-item{display:flex;align-items:center;gap:6px}.swatch{width:8px;height:8px;border-radius:2px;background:var(--violet)}.swatch.green{background:#9ac72a}.swatch.gray{background:#aab0ba}
+    .bounds-figure{margin:0;padding:18px 16px 14px;border:1px solid rgba(20,25,35,.08);border-radius:10px;background:#faf9f3}
+    .bounds-track-wrap{position:relative;margin:26px 14px 33px}
+    .bounds-track{height:18px;border:1px solid #bbc0c7;border-radius:999px;background:linear-gradient(90deg,rgba(20,25,35,.05),rgba(20,25,35,.11) 50%,rgba(20,25,35,.05));overflow:hidden}
+    .bounds-span{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,var(--violet),var(--acid));}
+    .bound-point{position:absolute;top:50%;width:15px;height:29px;transform:translate(-50%,-50%);border:3px solid var(--night);border-radius:5px;background:var(--white)}
+    .bound-point.min{left:0}.bound-point.max{left:100%}
+    .bound-label{position:absolute;top:28px;color:#343a44;font:800 .58rem var(--mono);white-space:nowrap}
+    .bound-label.min{left:0;transform:translateX(-4%)}.bound-label.max{right:0;transform:translateX(4%);text-align:right}
+    .bound-ticks{display:flex;justify-content:space-between;margin-top:-13px;color:#727983;font:700 .52rem var(--mono)}
+    .bounds-caption{margin:13px 0 0;color:#59616b;font-size:.63rem}
+    .bounds-caption strong{color:#242a34}
+    .bounds-table{width:100%;margin-top:14px;border-collapse:collapse;font-size:.63rem}
+    .bounds-table th,.bounds-table td{padding:9px 8px;text-align:left;border-bottom:1px solid rgba(20,25,35,.08)}
+    .bounds-table th{color:#727983;font:750 .51rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+    .bounds-table td:last-child{font:800 .62rem var(--mono);white-space:nowrap}
+    .caveat{margin-top:13px;padding:12px 14px;border-radius:8px;background:#f4f2eb;color:#606873;font-size:.63rem}
+    .caveat strong{color:#303640}
+    .historical{padding:25px;border-radius:13px;background:var(--white);border:1px solid var(--line)}
+    .historical-heading{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:12px}
+    .historical-heading h3{margin:0;font:500 1.48rem var(--serif)}
+    .historical-heading span{color:#6553d7;font:800 .58rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    .historical>p{margin:0 0 16px;color:#69717b;font-size:.68rem}
+    .tables-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}
+    .compact-table{width:100%;border-collapse:collapse;font-size:.59rem}
+    .compact-table th{padding:9px 8px;text-align:left;color:#7a828c;font:750 .49rem var(--mono);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+    .compact-table td{padding:9px 8px;border-bottom:1px solid rgba(20,25,35,.06);color:#424751;vertical-align:top}
+    .compact-table tbody tr:last-child td{border-bottom:0}
+    .compact-table td.num{font:800 .59rem var(--mono);white-space:nowrap;color:#262b35}
+    .yes{color:#4c6316!important}.no{color:#ad4e3e!important}
+    .chart-foot{display:flex;justify-content:space-between;gap:15px;margin-top:13px;padding-top:11px;border-top:1px solid var(--line);color:#747b85;font-size:.57rem}
+    .chart-foot strong{color:#3c414b}
+    .equality-note{margin-top:14px;padding:13px 15px;border-left:3px solid var(--violet);background:#f3f1ff;color:#4e4b66;font-size:.65rem}
+    .limit-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .limit-card{padding:20px;border:1px solid rgba(255,255,255,.13);border-radius:11px;background:rgba(255,255,255,.04)}
+    .limit-card h3{margin:0 0 11px;font:500 1.25rem var(--serif)}
+    .limit-card p{margin:0;color:#aeb6c2;font-size:.67rem}
+    .limit-card ul{display:grid;gap:7px;margin:0;padding:0;list-style:none;color:#b4bdc8;font-size:.63rem}
+    .limit-card li{display:flex;gap:8px}.limit-card li:before{content:"—";color:var(--orange);font:800 .75rem var(--mono)}
+    .scope-note{margin-top:14px;padding:13px 15px;border:1px solid rgba(213,251,87,.22);border-radius:9px;color:#c7ced7;background:rgba(213,251,87,.045);font-size:.64rem}
+    .scope-note strong{color:var(--acid)}
+    .citation{padding:31px 0;background:var(--acid);color:var(--night)}
+    .citation-inner{display:flex;justify-content:space-between;align-items:center;gap:24px}
+    .citation-inner small{display:block;margin-bottom:6px;color:#626f26;font:800 .55rem var(--mono);letter-spacing:.13em;text-transform:uppercase}
+    .citation-inner p{max-width:800px;margin:0;font:500 .95rem/1.4 var(--serif)}
+    .citation-inner a{flex:none;padding:10px 13px;border-radius:7px;background:var(--night);color:var(--acid);font-size:.62rem;font-weight:800;text-decoration:none}
+    footer{padding:45px 0 20px;background:#0c1017;color:#ced2d7}
+    .footer-grid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:40px;padding-bottom:27px}
+    .footer-col h4{margin:0 0 13px;color:#f1f0e9;font-size:.75rem}
+    .footer-col ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+    .footer-col a{color:#9ea7b2;font-size:.66rem;text-decoration:none}.footer-col a:hover{color:var(--acid)}
+    .archive-links{display:flex;flex-wrap:wrap;gap:8px 15px;margin:0 0 17px;padding:0;list-style:none}
+    .archive-links a{color:#c6cbd2;font-size:.65rem}.archive-links a:hover{color:var(--acid)}
+    .figure-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+    .figure-card{margin:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:#faf9f3}
+    .figure-card img{display:block;width:100%;height:190px;object-fit:contain;border-radius:6px;background:#fff}
+    .figure-card figcaption{margin-top:8px;color:#626a74;font-size:.58rem;line-height:1.45}
+    .figure-card figcaption strong{display:block;margin-bottom:3px;color:#343a44;font:800 .53rem var(--mono);letter-spacing:.04em}
+    .copyright{margin:0;padding-top:15px;border-top:1px solid rgba(255,255,255,.12);color:#7d8794;font-size:.61rem}
+    a:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+    @media(max-width:900px){.hero-inner{grid-template-columns:1fr .8fr;gap:25px}.timeline{grid-template-columns:repeat(2,1fr)}.footer-grid{gap:25px}}
+    @media(max-width:900px){.figure-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:700px){.wrap{width:min(100% - 32px,var(--max))}.nav{min-height:62px}.nav-links{gap:12px}.nav-links a:not(.nav-cta){display:none}.hero{padding:52px 0 60px}.hero-inner{grid-template-columns:1fr}.hero-note{margin-top:6px}.hero h1{font-size:clamp(3.1rem,13vw,5rem)}.kpi-grid{grid-template-columns:repeat(2,1fr)}.section{padding:59px 0}.section-head{align-items:flex-start;flex-direction:column}.section-head>p{max-width:600px}.axis-grid,.tables-grid,.limit-grid{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}.panel-head{align-items:flex-start;flex-direction:column}.panel-body{padding:13px}.historical{padding:18px}.historical-heading{flex-direction:column}.citation-inner{align-items:flex-start;flex-direction:column}.footer-grid{grid-template-columns:1fr 1fr;gap:23px}.footer-col:last-child{grid-column:span 2}}
+    @media(max-width:430px){.wrap{width:calc(100% - 26px)}.kpi{min-height:105px;padding:14px}.kpi strong{font-size:1.75rem}.axis-card{padding:17px}.metric-pair{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:1fr}.bounds-figure{padding:16px 11px 13px}.bound-label{font-size:.51rem}.bound-label.min{transform:translateX(-3%)}.bound-label.max{transform:translateX(3%)}.bounds-table th,.bounds-table td{padding:8px 5px}.footer-grid{grid-template-columns:1fr 1fr;gap:22px}.footer-col:last-child{grid-column:span 2}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="CryptoDiversity home"><span class="brand-mark" aria-hidden="true"><i></i></span><span>CryptoDiversity</span></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a><a href="documentation.html">Documentation</a><a href="dashboard.html" aria-current="page">Dashboard</a><a href="reports.html">Reports</a><a class="nav-cta" href="https://doi.org/10.5281/zenodo.25082790" target="_blank" rel="noopener">Current research record ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <p class="eyebrow">Research dashboard · CryptoDiversity v0.4.0</p>
+          <h1>Read both axes.<br><em>Bound the unknown.</em></h1>
+          <p class="hero-copy">A cumulative view of cryptographic assumption concentration and dependency risk research—from the v0.1.0 baseline and v0.3.0 uncertainty bounds to v0.4.0 Dependency Correlation.</p>
+          <div class="hero-meta"><span><i class="meta-dot"></i><b>v0.4.0</b> current release</span><span><i class="meta-dot"></i><b>18</b> synthetic configurations</span><span><i class="meta-dot"></i><b>458 / 458</b> tests passing</span></div>
+        </div>
+        <aside class="hero-note" aria-label="Current release and evidence status">
+          <div class="note-top"><span>Current release</span><span class="status">● v0.4.0</span></div>
+          <strong>Dependency correlation.<br>Deterministic scenario evidence.</strong>
+          <p>Current DOI: 10.5281/zenodo.25082790 · 458/458 tests passing · 91% coverage. V4-01 computes a hidden loss of 0.5 in its stated scenario; this is not a probability.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="kpi-band" aria-label="Current project summary">
+      <div class="wrap kpi-grid">
+        <article class="kpi"><div class="kpi-top"><span>Current version</span><i class="kpi-icon" aria-hidden="true">V</i></div><strong>0.4.0</strong><p>Dependency Correlation</p></article>
+        <article class="kpi"><div class="kpi-top"><span>Cumulative configurations</span><i class="kpi-icon" aria-hidden="true">N</i></div><strong>18</strong><p>Synthetic scenarios; not a generalization claim</p></article>
+        <article class="kpi"><div class="kpi-top"><span>Automated tests</span><i class="kpi-icon" aria-hidden="true">✓</i></div><strong>458/458</strong><p>Passing in the current release</p></article>
+        <article class="kpi"><div class="kpi-top"><span>Test coverage</span><i class="kpi-icon" aria-hidden="true">%</i></div><strong>91%</strong><p>Reported coverage</p></article>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="framework">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">01 / Metric map</p><h2>Two independent axes.<br>Metrics stay distinct.</h2></div><p>Type A describes mathematical assumption dependencies; Type B describes software implementation dependencies. The framework does not collapse them into a single score.</p></div>
+        <div class="axis-grid">
+          <article class="axis-card a">
+            <div class="axis-kicker"><span>Type A · Assumption dependency</span><span class="axis-num">01</span></div>
+            <h3>Which mathematical families are relied upon?</h3>
+            <p>Components identify mathematical-family dependencies and functional requirements. The framework measures family concentration and modeled family-failure impact; v0.3.0 adds uncertainty bounds and v0.4.0 adds declared shared-failure correlation.</p>
+            <div class="metric-pair"><div class="metric-chip"><b>HHI</b><span>Primary-family concentration</span></div><div class="metric-chip"><b>Impact</b><span>Impact_min / Impact_max (v0.3.0); Impact_corr (v0.4.0)</span></div></div>
+          </article>
+          <article class="axis-card b">
+            <div class="axis-kicker"><span>Type B · Implementation dependency</span><span class="axis-num">02</span></div>
+            <h3>How are software implementations shared?</h3>
+            <p>Implementation dependencies describe shared implementation structure. Type B remains whole-library scope in v0.1.0; the cumulative programme also models declared dependency scenarios and shared-failure correlation.</p>
+            <div class="metric-pair"><div class="metric-chip"><b>Exposure</b><span>Implementation concentration</span></div><div class="metric-chip"><b>ImplImpact</b><span>Implementation-failure impact</span></div></div>
+          </article>
+        </div>
+        <div class="method-note"><b>Interpretation</b><span>Dependency and correlation groups are declared inputs, not automatically discovered. Bounds are deterministic scenario-based analytical outputs—not estimated probabilities, deployment measurements, correlation coefficients, or a composite security rating.</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="programme">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">02 / Cumulative programme</p><h2>Five releases.<br>A widening model boundary.</h2></div><p>The research scope is cumulative across releases. Experiment labels and focus are shown below; no unreported D-004, D-005, D-006, or BETA-05 result is inferred.</p></div>
+        <div class="timeline" aria-label="Cumulative CryptoDiversity release progression">
+          <article class="milestone">
+            <span class="version">v0.1.0</span><h3>Baseline and two-axis metrics</h3>
+            <p>Original experimental series.</p>
+            <ul><li>D-001: baseline HHI / Impact</li><li>D-002: functional resilience</li><li>D-003: Type B implementation concentration</li></ul>
+          </article>
+          <article class="milestone">
+            <span class="version">v0.2.0-alpha</span><h3>Alternative implementation paths</h3>
+            <p>D-004 adds alternative implementation paths to the model scope.</p>
+          </article>
+          <article class="milestone">
+            <span class="version">v0.2.0-beta</span><h3>Dependency-aware resilience</h3>
+            <p>Dependency-aware resilience; named experiments:</p>
+            <ul><li>D-005: total implementation failure</li><li>D-006: shared dependencies</li><li>BETA-05</li></ul>
+          </article>
+          <article class="milestone">
+            <span class="version">v0.3.0</span><h3>Dependency uncertainty</h3>
+            <p>Introduces <code>Impact_min</code> / <code>Impact_max</code>; V3-05 reproduces the full 0-to-1 uncertainty gap.</p>
+          </article>
+          <article class="milestone current">
+            <span class="version">v0.4.0 · CURRENT</span><h3>Dependency Correlation</h3>
+            <p>Introduces <code>Impact_corr</code> for declared shared-failure groups; V4-01 computes a 0.5 hidden-loss gap.</p>
+          </article>
+        </div>
+        <p class="section-intro" style="margin-top:17px">The cumulative evidence uses 18 synthetic configurations. Results for D-001 to D-003 below are explicitly v0.1.0; this page does not infer findings for D-004, D-005, D-006, or BETA-05.</p>
+      </div>
+    </section>
+
+    <section class="section" id="uncertainty">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">03 / v0.3.0 · Dependency uncertainty</p><h2>Show the full interval,<br>not a false point estimate.</h2></div><p>V3-05 reproduces the complete 0-to-1 uncertainty gap using the new lower and upper Impact bounds. This visualization reports the stated endpoints only; it does not assign probabilities to possible dependencies.</p></div>
+        <article class="data-panel">
+          <div class="panel-head"><h3>V3-05 · Impact uncertainty bounds</h3><span>Impact_min to Impact_max · scale 0 to 1</span></div>
+          <div class="panel-body">
+            <div class="chart-legend" aria-label="Chart legend"><span class="legend-item"><i class="swatch" aria-hidden="true"></i>Impact_min endpoint</span><span class="legend-item"><i class="swatch green" aria-hidden="true"></i>Impact_max endpoint</span><span class="legend-item"><i class="swatch gray" aria-hidden="true"></i>Possible full interval</span></div>
+            <figure class="bounds-figure" role="img" aria-label="V3-05 uncertainty interval: Impact_min is 0 and Impact_max is 1 on a 0-to-1 scale, reproducing the complete uncertainty gap.">
+              <div class="bounds-track-wrap" aria-hidden="true">
+                <div class="bounds-track"><div class="bounds-span"></div></div>
+                <span class="bound-point min"></span><span class="bound-point max"></span>
+                <span class="bound-label min">Impact_min = 0</span><span class="bound-label max">Impact_max = 1</span>
+              </div>
+              <div class="bound-ticks" aria-hidden="true"><span>0.00</span><span>0.25</span><span>0.50</span><span>0.75</span><span>1.00</span></div>
+              <figcaption class="bounds-caption"><strong>V3-05 reproduces the full 0-to-1 gap.</strong> The interval spans the complete displayed scale between the lower and upper impact bounds.</figcaption>
+            </figure>
+            <table class="bounds-table" aria-label="V3-05 uncertainty bound endpoints">
+              <thead><tr><th>Experiment</th><th>Lower bound</th><th>Upper bound</th><th>Reported span</th></tr></thead>
+              <tbody><tr><td>V3-05</td><td>Impact_min = 0</td><td>Impact_max = 1</td><td>Full 0-to-1 gap</td></tr></tbody>
+            </table>
+            <div class="caveat"><strong>Dependency inputs:</strong> the bounds distinguish declared vs possible dependencies. Possible dependencies are not assigned probabilities. This is not dependency discovery: the current inputs are declared/possible lists.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="correlation">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">04 / v0.4.0 · Dependency Correlation</p><h2>Correlation changes<br>the deterministic bound.</h2></div><p>V4-01 contrasts two specified failure models. These are computed scenario outcomes, not a probabilistic estimate or a measured real-world event rate.</p></div>
+        <article class="data-panel">
+          <div class="panel-head"><h3>V4-01 · Independent model vs true correlated bound</h3><span><code>Impact_corr</code> · deterministic comparison</span></div>
+          <div class="panel-body">
+            <table class="bounds-table" aria-label="V4-01 deterministic independent and correlated impact comparison">
+              <thead><tr><th>Specified model / failure</th><th>Computed impact bound</th><th>Interpretation</th></tr></thead>
+              <tbody>
+                <tr><td>Independent model · runtime-A alone</td><td>0.5</td><td>Single-failure impact bound under the independent model</td></tr>
+                <tr><td>Independent model · runtime-B alone</td><td>0.5</td><td>Single-failure impact bound under the independent model</td></tr>
+                <tr><td>Correlated model · one shared-runtime group failure</td><td>1.0</td><td>True bound for the specified shared failure event</td></tr>
+                <tr><td>Hidden loss (1.0 − 0.5)</td><td><strong>0.5</strong></td><td>Deterministically computed difference between the bounds</td></tr>
+              </tbody>
+            </table>
+            <div class="caveat"><strong>Interpretation:</strong> A reader using only the independent model bounds this scenario at 0.5; the declared correlated group yields a bound of 1.0, so the hidden loss is 0.5. This is an exact scenario comparison—not a probability, estimated correlation coefficient, or statistical result. Correlation groups are declared; the system does not discover them automatically.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="v010-results">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">04 / Historical results · v0.1.0 only</p><h2>Keep the baseline<br>inside its release boundary.</h2></div><p>The numeric findings below are reported only for the original v0.1.0 experiments D-001 through D-003. They are not generalized to later releases or other scenarios; no findings for D-004, D-005, D-006, or BETA-05 are asserted here.</p></div>
+        <article class="historical">
+          <div class="historical-heading"><h3>v0.1.0 · D-001, D-002, D-003</h3><span>Historical baseline · scope closed</span></div>
+          <p>Reported results on the v0.1.0 synthetic scenarios. D-001 is summarized qualitatively where the README provides no numeric HHI value.</p>
+          <div class="tables-grid">
+            <div>
+              <table class="compact-table"><thead><tr><th>Experiment</th><th>Reported v0.1.0 finding</th></tr></thead><tbody>
+                <tr><td>D-001</td><td>C4 and C5: two algorithms in one family have the same HHI as a one-algorithm case.</td></tr>
+                <tr><td>D-002</td><td>HHI stays at 0.556; Impact(LAT) drops from 0.667 to 0.333 with one cross-family substitute.</td></tr>
+                <tr><td>D-003</td><td>HHI is 0.333 across the four listed configurations; Exposure per build ranges from 0.333 to 1.000.</td></tr>
+              </tbody></table>
+            </div>
+            <div>
+              <table class="compact-table"><thead><tr><th>D-002 config</th><th>HHI</th><th>Impact (LAT)</th><th>C capable (LAT)</th></tr></thead><tbody>
+                <tr><td>C6_0</td><td class="num">0.556</td><td class="num">0.667</td><td class="no">False</td></tr>
+                <tr><td>C6_1</td><td class="num">0.556</td><td class="num">0.333</td><td class="yes">True</td></tr>
+                <tr><td>C6_2</td><td class="num">0.556</td><td class="num">0.333</td><td class="yes">True</td></tr>
+                <tr><td>C6_3</td><td class="num">0.556</td><td class="num">0.333</td><td class="yes">True</td></tr>
+              </tbody></table>
+              <div class="chart-foot"><span><strong>D-003:</strong> same Type A HHI; varying Type B build structure.</span><span>v0.1.0 only</span></div>
+            </div>
+          </div>
+          <div style="margin-top:17px">
+            <h4 style="margin:0 0 8px;color:#6553d7;font:800 .56rem var(--mono);letter-spacing:.08em;text-transform:uppercase">D-003 · v0.1.0 Type B values · whole-library scope</h4>
+            <table class="compact-table" aria-label="D-003 Type A HHI and Type B Exposure values in v0.1.0">
+              <thead><tr><th>Config</th><th>HHI</th><th>Exposure structure</th><th>Exposure</th></tr></thead>
+              <tbody>
+                <tr><td>C8</td><td class="num">0.333</td><td>3 independent builds</td><td class="num">0.333</td></tr>
+                <tr><td>C9</td><td class="num">0.333</td><td>1 shared build</td><td class="num">1.000</td></tr>
+                <tr><td>C10</td><td class="num">0.333</td><td>3 independent builds</td><td class="num">0.333</td></tr>
+                <tr><td>C9_var</td><td class="num">0.333</td><td>1 shared + 1 independent build</td><td class="num">0.667 + 0.333</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4 style="margin:22px 0 0;color:#6553d7;font:800 .56rem var(--mono);letter-spacing:.08em;text-transform:uppercase">Archived v0.1.0 figures</h4>
+          <div class="figure-grid" aria-label="Six v0.1.0 research figures">
+            <figure class="figure-card"><img src="assets/Figure_01_System_Model.png" alt="Figure 1: System model" loading="lazy"><figcaption><strong>Figure 1 · System model</strong>Two independent axes: Type A mathematical-family concentration and Type B software-implementation concentration.</figcaption></figure>
+            <figure class="figure-card"><img src="assets/Figure_02_HHI_vs_Impact_Baseline.png" alt="Figure 2: HHI vs Impact baseline" loading="lazy"><figcaption><strong>Figure 2 · HHI vs Impact baseline</strong>D-001: HHI vs mean Impact on 10 configurations; C6 and C7 show divergence due to functional substitutes.</figcaption></figure>
+            <figure class="figure-card"><img src="assets/Figure_03_Count_vs_Diversity.png" alt="Figure 3: Count vs diversity" loading="lazy"><figcaption><strong>Figure 3 · Count vs diversity</strong>Five algorithms from one family give the same HHI as one algorithm; three algorithms from three families give a different HHI.</figcaption></figure>
+            <figure class="figure-card"><img src="assets/Figure_04_HHI_vs_Impact_C6.png" alt="Figure 4: HHI vs Impact on C6 variants" loading="lazy"><figcaption><strong>Figure 4 · HHI vs Impact on C6 variants</strong>D-002: HHI stays 0.556 across C6_0–C6_3 while Impact(LAT) changes from 0.667 to 0.333 with one cross-family substitute.</figcaption></figure>
+            <figure class="figure-card"><img src="assets/Figure_05_Type_A_vs_Type_B.png" alt="Figure 5: Type A vs Type B" loading="lazy"><figcaption><strong>Figure 5 · Type A vs Type B</strong>D-003: Type A is identical across four configurations (HHI = 0.333) while Type B varies from 0.333 per build to 1.000 shared.</figcaption></figure>
+            <figure class="figure-card"><img src="assets/Figure_06_Implementation_Exposure.png" alt="Figure 6: Implementation exposure" loading="lazy"><figcaption><strong>Figure 6 · Implementation exposure</strong>D-003: C9 (one shared build, exposure = 1.0) vs C10 (three independent builds, exposure = 0.333 each).</figcaption></figure>
+          </div>
+          <div class="equality-note"><strong>Release-specific caveat:</strong> Exposure = Impact by construction in v0.1.0 only, when alternative implementation paths were not modeled. This equality is not asserted for the cumulative programme or later versions.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="scope">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">05 / Scope and limits</p><h2>Read the boundary<br>with every result.</h2></div><p>All configurations remain synthetic. Findings are tied to the named experiments and stated scenarios; the cumulative count is not evidence of external validity.</p></div>
+        <div class="limit-grid">
+          <article class="limit-card"><h3>Current model scope</h3><p>v0.3.0 adds <code>Impact_min</code> / <code>Impact_max</code> for dependency uncertainty and V3-05 demonstrates the full 0-to-1 gap. v0.4.0 adds <code>Impact_corr</code> for declared shared-failure units; V4-01 computes the difference between independent and correlated bounds.</p></article>
+          <article class="limit-card"><h3>Not yet represented</h3><ul>
+            <li>Real institutional data</li>
+            <li>Automatic dependency or correlation-group discovery (lists/groups are declared)</li>
+            <li>Probabilities on possible dependencies or statistical correlation estimates / coefficients</li>
+            <li>Partial implementation failure</li>
+            <li>Dynamic dependency changes</li>
+            <li>Security independence proofs</li>
+            <li>Composite security score</li>
+            <li>Scaling or generalization beyond N=18 synthetic configurations</li>
+          </ul></article>
+        </div>
+        <div class="scope-note"><strong>Scope note:</strong> All 18 configurations are synthetic, scenario-specific, and not generalized beyond their stated scope. There is no institutional data, no configuration is labeled “more secure,” and V4-01 is a deterministic scenario—not a probability estimate.</div>
+        <div class="caveat" style="margin-top:14px"><strong>Additional validity boundaries:</strong> broad-family taxonomy only (subtypes such as Module-LWE vs NTRU are not separated); Type B is whole-library scope in v0.1.0; Exposure equals Impact by construction in v0.1.0 only; the framework does not claim HHI should be abandoned, family independence in every mathematical sense, capture of all risk concentration, a CRQC date forecast, production readiness, or a general-purpose inventory tool. Results come from one tool implementation and are not real-world validation.</div>
+      </div>
+    </section>
+
+    <section class="citation" aria-label="Current citation">
+      <div class="wrap citation-inner"><div><small>Current research record · Version 0.4.0</small><p>Baladi, S. (2026). <em>CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis</em>. Zenodo. DOI: 10.5281/zenodo.25082790.</p></div><a href="https://doi.org/10.5281/zenodo.25082790" target="_blank" rel="noopener">Open v0.4.0 record ↗</a></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="documentation.html">Documentation</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="reports.html">Reports</a></li></ul></div>
+        <div class="footer-col"><h4>Repositories</h4><ul><li><a href="https://github.com/gitdeeper16/CryptoDiversity">GitHub</a></li><li><a href="https://gitlab.com/gitdeeper16/CryptoDiversity">GitLab</a></li><li><a href="https://gitea.com/gitdeeper16/CryptoDiversity">Gitea</a></li><li><a href="https://codeberg.org/gitdeeper16/CryptoDiversity">Codeberg</a></li><li><a href="https://bitbucket.org/gitdeeper16/CryptoDiversity">Bitbucket</a></li></ul></div>
+        <div class="footer-col"><h4>Resources</h4><ul><li><a href="https://pypi.org/project/cryptodiversity/">PyPI Package</a></li><li><a href="https://doi.org/10.5281/zenodo.25082790">Current Zenodo DOI · v0.4.0</a></li><li><a href="https://doi.org/10.5281/zenodo.25081572">Historical Zenodo DOI · v0.3.0</a></li><li><a href="https://doi.org/10.6084/m9.figshare.35273260">Figshare DOI</a></li><li><a href="https://doi.org/10.17605/OSF.IO/PJ7XE">OSF Preregistration</a></li><li><a href="https://aspredicted.org/vp7qa4.pdf">AsPredicted</a></li><li><a href="https://orcid.org/0009-0003-8903-0029">ORCID</a></li></ul></div>
+      </div>
+      <h4>Archived releases</h4>
+      <ul class="archive-links"><li><a href="https://doi.org/10.5281/zenodo.25082790">Zenodo v0.4.0 · current</a></li><li><a href="https://doi.org/10.5281/zenodo.25081572">Zenodo v0.3.0</a></li><li><a href="https://doi.org/10.5281/zenodo.25034665">Zenodo v0.1.0</a></li><li><a href="https://github.com/gitdeeper16/CryptoDiversity/blob/main/docs/v0.2.0/paper_v0.2.0.md">v0.2.0-alpha paper (Markdown)</a></li><li><a href="https://doi.org/10.5281/zenodo.25080175">Zenodo v0.2.0-beta</a></li><li><a href="https://github.com/gitdeeper16/CryptoDiversity/blob/main/docs/v0.2.0/paper_v0.2.0-beta.md">v0.2.0-beta paper (Markdown)</a></li><li><a href="https://doi.org/10.5281/zenodo.25034664">Zenodo all versions</a></li></ul>
+      <p class="copyright">© 2026 CryptoDiversity | Samir Baladi | CC-BY-4.0</p>
+    </div>
+  </footer>
+</body>
+</html>

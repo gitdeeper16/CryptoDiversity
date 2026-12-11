@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141923">
+    <meta name="description" content="CryptoDiversity documentation: two-axis framework, dependency uncertainty bounds, declared shared failure units, versioned experiments, reproducibility, and citation.">
+  <title>Documentation — CryptoDiversity</title>
+  <style>
+    :root{
+      --night:#141923;--night-2:#1c2330;--paper:#f4f3ec;--paper-2:#eae9e0;--white:#fffefa;
+      --ink:#171b24;--muted:#646a73;--muted-dark:#a8afba;--line:rgba(20,25,35,.13);
+      --acid:#d5fb57;--violet:#8b78ff;--orange:#ff775e;--cyan:#7ee2da;--max:1240px;
+      --serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:86px}
+    body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .wrap{width:min(var(--max),calc(100% - 48px));margin:0 auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(244,243,236,.94);border-bottom:1px solid rgba(20,25,35,.09);backdrop-filter:blur(14px)}
+    .nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:850;letter-spacing:-.045em;font-size:1rem}
+    .brand-mark{position:relative;width:31px;height:31px;border-radius:9px;background:var(--night);display:grid;place-items:center;overflow:hidden}
+    .brand-mark:before,.brand-mark:after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--acid);border-radius:50%}
+    .brand-mark:before{left:5px;top:5px}.brand-mark:after{right:4px;bottom:4px;border-color:var(--violet)}
+    .brand-mark i{z-index:1;width:5px;height:5px;border-radius:50%;background:var(--orange)}
+    .nav-links{display:flex;align-items:center;gap:23px}
+    .nav-links a{font-size:.72rem;font-weight:700;text-decoration:none;color:#555c65}
+    .nav-links a:hover,.nav-links a[aria-current="page"]{color:#6553d7}
+    .nav-links .nav-cta{padding:9px 13px;border-radius:999px;background:var(--night);color:var(--acid)}
+    .hero{position:relative;overflow:hidden;background:var(--night);color:var(--white);padding:67px 0 70px}
+    .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,transparent,black 48%,black)}
+    .hero:after{content:"";position:absolute;width:570px;height:570px;right:-155px;top:-330px;border-radius:50%;background:radial-gradient(circle,rgba(139,120,255,.27),transparent 68%);pointer-events:none}
+    .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;align-items:end;gap:45px}
+    .eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 16px;color:var(--acid);font:800 .64rem var(--mono);letter-spacing:.15em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:19px;height:2px;background:var(--acid)}
+    h1{max-width:760px;margin:0;font:500 clamp(3rem,6vw,5.8rem)/.96 var(--serif);letter-spacing:-.065em}
+    h1 em{color:var(--acid);font-weight:400;font-style:normal}
+    .hero-copy{max-width:650px;margin:20px 0 0;color:#c1c6cf;font-size:.88rem}
+    .hero-note{align-self:center;padding:19px 20px;border:1px solid rgba(255,255,255,.15);border-radius:12px;background:rgba(255,255,255,.045)}
+    .hero-note .note-top{display:flex;justify-content:space-between;gap:15px;color:#aab2bd;font:700 .57rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .status{color:var(--acid)}
+    .hero-note strong{display:block;margin-top:13px;color:#f1f0e9;font:500 1.45rem/1.2 var(--serif)}
+    .hero-note p{margin:8px 0 0;color:#aeb6c2;font-size:.68rem}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:24px;color:#9ca5b2;font-size:.64rem}
+    .hero-meta span{display:flex;align-items:center;gap:7px}.meta-dot{width:6px;height:6px;border-radius:50%;background:var(--acid)}.hero-meta b{color:#f3f4ed}
+    .toc-band{position:relative;z-index:2;margin-top:-18px}
+    .toc-row{display:flex;flex-wrap:wrap;gap:7px;padding:12px;border:1px solid rgba(20,25,35,.1);border-radius:12px;background:var(--white);box-shadow:0 10px 28px rgba(20,25,35,.055)}
+    .toc-row a{padding:7px 10px;border-radius:6px;color:#59616c;font-size:.62rem;font-weight:750;text-decoration:none}
+    .toc-row a:hover{background:var(--night);color:var(--acid)}
+    .section{padding:72px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin-bottom:26px}
+    .section-label{margin:0 0 9px;color:#6654d8;font:800 .61rem var(--mono);letter-spacing:.15em;text-transform:uppercase}
+    .section-head h2{max-width:730px;margin:0;font:500 clamp(2rem,4vw,3.6rem)/1.02 var(--serif);letter-spacing:-.055em}
+    .section-head>p{max-width:405px;margin:0;color:var(--muted);font-size:.72rem}
+    .dark-section{background:var(--night);color:var(--white)}
+    .dark-section .section-label{color:var(--acid)}
+    .dark-section .section-head>p{color:#abb2be}
+    .intro-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:15px;align-items:stretch}
+    .intro-copy{padding:23px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+    .intro-copy h3{margin:0 0 10px;font:500 1.55rem/1.15 var(--serif);letter-spacing:-.035em}
+    .intro-copy p{margin:0;color:#5f6671;font-size:.72rem}
+    .intro-copy p+p{margin-top:11px}
+    .question-card{display:flex;flex-direction:column;justify-content:space-between;padding:23px;border-radius:12px;background:var(--night);color:var(--white)}
+    .question-card small{color:var(--acid);font:800 .56rem var(--mono);letter-spacing:.12em;text-transform:uppercase}
+    .question-card blockquote{margin:16px 0 0;font:500 clamp(1.5rem,2.7vw,2.2rem)/1.14 var(--serif);letter-spacing:-.04em}
+    .question-card p{margin:15px 0 0;color:#acb4c0;font-size:.63rem}
+    .model-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .model-card{padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+    .model-card.a{border-top:4px solid var(--acid)}.model-card.b{border-top:4px solid var(--violet)}
+    .model-kicker{display:flex;justify-content:space-between;color:#727a84;font:750 .56rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .model-kicker b{color:#b0b6bd}
+    .model-card h3{margin:15px 0 7px;font:500 1.55rem/1.08 var(--serif);letter-spacing:-.035em}
+    .model-card>p{margin:0;color:#666d77;font-size:.67rem}
+    .fields{display:grid;gap:7px;margin-top:17px}
+    .field{display:grid;grid-template-columns:132px 1fr;gap:10px;padding:9px 10px;border-radius:7px;background:#f4f3ec;font-size:.59rem}
+    .field code{color:#5445bb;font:750 .57rem var(--mono)}.field span{color:#606772}
+    .taxonomy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}
+    .taxonomy-card{padding:15px;border:1px solid var(--line);border-radius:10px;background:#f8f7f1}
+    .taxonomy-card small{color:#7a828c;font:750 .5rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .taxonomy-card strong{display:block;margin-top:5px;font:500 1.28rem var(--serif)}
+    .taxonomy-card p{margin:5px 0 0;color:#6a717a;font-size:.58rem}
+    .algorithm-strip{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+    .algorithm-strip span{padding:6px 9px;border:1px solid rgba(20,25,35,.1);border-radius:6px;background:var(--white);color:#4e5560;font:700 .55rem var(--mono)}
+    .metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .metric-card{min-height:185px;padding:17px;border:1px solid rgba(255,255,255,.13);border-radius:11px;background:rgba(255,255,255,.045)}
+    .metric-card .metric-axis{color:#a9b1bc;font:750 .52rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .metric-card h3{margin:12px 0 5px;color:var(--acid);font:800 1.05rem var(--mono)}
+    .metric-card:nth-child(3) h3,.metric-card:nth-child(4) h3{color:#b9adff}
+    .metric-card p{margin:0;color:#b1b9c4;font-size:.62rem}
+    .metric-card small{display:block;margin-top:13px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);color:#8e99a7;font-size:.54rem}
+    .metric-note{display:flex;gap:10px;margin-top:13px;padding:12px 14px;border:1px solid rgba(213,251,87,.2);border-radius:9px;background:rgba(213,251,87,.055);color:#c5cbd3;font-size:.63rem}
+    .metric-note b{color:var(--acid);white-space:nowrap}
+    .dependency-note{display:flex;gap:10px;margin-top:13px;padding:12px 14px;border:1px solid rgba(139,120,255,.24);border-radius:9px;background:#f0efff;color:#55516e;font-size:.63rem}
+    .dependency-note b{color:#5e4dc8;white-space:nowrap}
+    .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:step}
+    .process-card{position:relative;min-height:170px;padding:17px;border:1px solid var(--line);border-radius:10px;background:var(--white);counter-increment:step}
+    .process-card:before{content:"0" counter(step);display:block;color:#6d5bdf;font:800 .58rem var(--mono);letter-spacing:.08em}
+    .process-card h3{margin:12px 0 6px;font-size:.77rem}
+    .process-card p{margin:0;color:#6a717a;font-size:.6rem}
+    .validation-box{display:grid;grid-template-columns:.85fr 1.15fr;gap:14px;margin-top:13px;padding:18px;border-radius:11px;background:var(--night);color:var(--white)}
+    .validation-box h3{margin:0 0 6px;color:var(--acid);font:500 1.35rem var(--serif)}
+    .validation-box p{margin:0;color:#afb7c2;font-size:.62rem}
+    .validation-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .validation-fact{padding:10px;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:rgba(255,255,255,.04)}
+    .validation-fact strong{display:block;color:#f2f1eb;font:700 .68rem var(--mono)}
+    .validation-fact span{display:block;margin-top:4px;color:#9fa9b6;font-size:.53rem}
+    .experiment-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:var(--white)}
+    .experiment-table{width:100%;min-width:720px;border-collapse:collapse}
+    .experiment-table th{padding:12px 14px;text-align:left;background:#ecebe3;color:#69717a;font:750 .53rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    .experiment-table td{padding:13px 14px;border-top:1px solid rgba(20,25,35,.08);color:#505762;font-size:.63rem;vertical-align:top}
+    .experiment-table td:first-child{color:#5e4dc8;font:800 .63rem var(--mono)}
+    .experiment-table td strong{color:#262b34}
+    .status-pill{display:inline-block;padding:4px 7px;border-radius:999px;background:rgba(213,251,87,.3);color:#4a5b18;font:800 .48rem var(--mono)}
+    .result-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}
+    .result-card{padding:16px;border-left:3px solid var(--violet);border-radius:8px;background:#f0efff}
+    .result-card small{color:#6b5bd2;font:800 .52rem var(--mono);letter-spacing:.1em}
+    .result-card p{margin:8px 0 0;color:#55516e;font-size:.61rem}
+    .code-panel{overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:11px;background:#10151d}
+    .code-top{display:flex;justify-content:space-between;gap:12px;padding:11px 15px;border-bottom:1px solid rgba(255,255,255,.1);color:#a4adba;font:700 .53rem var(--mono);letter-spacing:.07em;text-transform:uppercase}
+    pre{overflow:auto;margin:0;padding:16px;color:#e0e3e8;font: .63rem/1.65 var(--mono);tab-size:2}
+    code{font-family:var(--mono)}
+    .repro-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .repro-copy{padding:20px;border:1px solid var(--line);border-radius:11px;background:var(--white)}
+    .repro-copy h3{margin:0 0 9px;font:500 1.35rem var(--serif)}
+    .repro-copy p{margin:0;color:#626a74;font-size:.65rem}
+    .repro-copy p+p{margin-top:9px}
+    .scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .scope-card{padding:19px;border:1px solid rgba(255,255,255,.13);border-radius:11px;background:rgba(255,255,255,.04)}
+    .scope-card h3{margin:0 0 10px;font:500 1.28rem var(--serif)}
+    .scope-card ul{display:grid;gap:7px;margin:0;padding:0;list-style:none;color:#b4bdc8;font-size:.62rem}
+    .scope-card li{display:flex;gap:8px}.scope-card li:before{content:"+";color:var(--acid);font:800 .75rem var(--mono)}
+    .scope-card.out{border-color:rgba(255,119,94,.2);background:rgba(255,119,94,.035)}
+    .scope-card.out li:before{content:"—";color:var(--orange)}
+    .figure-card{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;align-items:center;margin:14px 0 0;padding:15px;border:1px solid var(--line);border-radius:11px;background:var(--white)}
+    .figure-card img{display:block;width:100%;max-height:250px;object-fit:contain;background:#fff;border-radius:7px}
+    .figure-card figcaption{color:#666e78;font-size:.63rem}
+    .figure-card figcaption strong{display:block;margin-bottom:6px;color:#242a34;font:500 1.23rem var(--serif)}
+    .figure-card figcaption span{display:block;margin-top:8px;color:#6654d8;font:750 .51rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .author-citation{display:grid;grid-template-columns:.8fr 1.2fr;gap:13px}
+    .author-block,.citation-block{min-width:0;padding:21px;border:1px solid var(--line);border-radius:11px;background:var(--white)}
+    .author-block h3,.citation-block h3{margin:0 0 12px;font:500 1.55rem var(--serif);letter-spacing:-.03em}
+    .author-block p{margin:0;color:#59616b;font-size:.68rem}
+    .author-block ul{display:grid;gap:8px;margin:15px 0 0;padding:14px 0 0;border-top:1px solid var(--line);list-style:none;color:#626a74;font-size:.62rem}
+    .author-block a,.citation-block a{color:#5c4bcc;text-decoration:none;overflow-wrap:anywhere}
+    .author-block a:hover,.citation-block a:hover{text-decoration:underline}
+    .citation-block h4{margin:13px 0 5px;color:#707782;font:800 .53rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .citation-block h4:first-of-type{margin-top:0}
+    .citation-block p{margin:0;color:#59616b;font-size:.64rem}
+    .citation-block pre{margin-top:7px;border-radius:8px;background:#141923;color:#e2e4e8;font-size:.57rem}
+    .citation-block pre code{white-space:pre}
+    .resource-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .resource-pill{padding:8px 11px;border:1px solid rgba(255,255,255,.17);border-radius:6px;color:#d4d9e0;font-size:.6rem;font-weight:700;text-decoration:none}
+    .resource-pill:hover{border-color:var(--acid);color:var(--acid)}
+    footer{padding:45px 0 20px;background:#0c1017;color:#ced2d7}
+    .footer-grid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:40px;padding-bottom:27px}
+    .footer-col h4{margin:0 0 13px;color:#f1f0e9;font-size:.75rem}
+    .footer-col ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+    .footer-col a{color:#9ea7b2;font-size:.66rem;text-decoration:none}.footer-col a:hover{color:var(--acid)}
+    .copyright{margin:0;padding-top:15px;border-top:1px solid rgba(255,255,255,.12);color:#7d8794;font-size:.61rem}
+    .copyright a{color:#bfc7d1;text-decoration:none}.copyright a:hover{color:var(--acid)}
+    a:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+    @media(max-width:900px){.hero-inner{grid-template-columns:1fr .8fr;gap:25px}.metric-grid,.process-grid{grid-template-columns:repeat(2,1fr)}.field{grid-template-columns:115px 1fr}.validation-box{grid-template-columns:1fr}.author-citation{grid-template-columns:1fr}}
+    @media(max-width:700px){.wrap{width:min(100% - 32px,var(--max))}.nav{min-height:62px}.nav-links{gap:12px}.nav-links a:not(.nav-cta){display:none}.hero{padding:52px 0 60px}.hero-inner{grid-template-columns:1fr}.hero-note{margin-top:6px}.hero h1{font-size:clamp(3.1rem,13vw,5rem)}.section{padding:58px 0}.section-head{align-items:flex-start;flex-direction:column}.section-head>p{max-width:600px}.toc-row{gap:3px}.toc-row a{padding:6px 7px;font-size:.57rem}.intro-grid,.model-grid,.repro-grid,.scope-grid,.figure-card{grid-template-columns:1fr}.taxonomy-grid{grid-template-columns:1fr}.metric-grid{grid-template-columns:repeat(2,1fr)}.process-grid{grid-template-columns:repeat(2,1fr)}.validation-facts{grid-template-columns:1fr 1fr}.result-cards{grid-template-columns:1fr}.figure-card img{max-height:220px}.footer-grid{gap:23px}}
+    @media(max-width:430px){.wrap{width:calc(100% - 26px)}.hero h1{font-size:clamp(2.9rem,14vw,4rem)}.hero-meta{gap:8px 12px}.metric-grid{grid-template-columns:1fr 1fr;gap:7px}.metric-card{padding:13px;min-height:175px}.metric-card h3{font-size:.9rem}.process-grid{grid-template-columns:1fr}.process-card{min-height:0}.validation-facts{grid-template-columns:1fr}.field{grid-template-columns:1fr;gap:3px}.author-block,.citation-block{padding:16px}.footer-grid{grid-template-columns:1fr 1fr;gap:22px}.footer-col:last-child{grid-column:span 2}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="CryptoDiversity home"><span class="brand-mark" aria-hidden="true"><i></i></span><span>CryptoDiversity</span></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="dashboard.html">Dashboard</a><a href="reports.html">Reports</a><a class="nav-cta" href="https://doi.org/10.5281/zenodo.25082790" target="_blank" rel="noopener">Research record ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <p class="eyebrow">Documentation · framework, metrics, methods</p>
+          <h1>Measure the<br><em>dependencies.</em></h1>
+        <p class="hero-copy">CryptoDiversity documents a two-axis method for examining cryptographic assumption concentration and software implementation dependency during post-quantum migration, now including declared dependency correlation.</p>
+          <div class="hero-meta"><span><i class="meta-dot"></i><b>v0.4.0</b> current</span><span><i class="meta-dot"></i><b>458</b> tests · 91% coverage</span><span><i class="meta-dot"></i><b>18</b> synthetic configurations</span></div>
+        </div>
+        <aside class="hero-note" aria-label="Documentation scope">
+          <div class="note-top"><span>Read this guide</span><span class="status">● Methods</span></div>
+          <strong>Separate the family profile from the implementation profile.</strong>
+          <p>Find the configuration model, metric definitions, experimental protocol, result limits, and citation in one place.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="toc-band"><nav class="wrap toc-row" aria-label="On this page"><a href="#purpose">Purpose</a><a href="#model">Two-axis model</a><a href="#metrics">Metrics</a><a href="#validation">Validation</a><a href="#experiments">Experiments</a><a href="#reproduction">Reproduction</a><a href="#limits">Scope</a><a href="#author">Author & citation</a></nav></div>
+
+    <section class="section" id="purpose">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">01 / Purpose</p><h2>A question about dependencies, not inventory size.</h2></div><p>The framework asks whether algorithm counts or family concentration alone capture diversity and resilience in cryptographic configurations.</p></div>
+        <div class="intro-grid">
+          <article class="intro-copy"><h3>What CryptoDiversity measures</h3><p>CryptoDiversity studies cryptographic diversity during the post-quantum migration of PKI-related data. It separates mathematical assumption families from software implementation dependencies.</p><p>A configuration can keep the same Type A family score while changing the way components share implementations. Each axis therefore has its own metrics and interpretation.</p></article>
+          <aside class="question-card"><div><small>Central question</small><blockquote>Does deploying multiple algorithms actually reduce risk concentration?</blockquote></div><p>Core contribution: Two-Axis Cryptographic Dependency Measurement.</p></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="model" style="background:var(--paper-2)">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">02 / Configuration model</p><h2>Two axes describe different dependencies.</h2></div><p>The model records the family supporting a component and the implementation identifier used by that component. These are structurally independent views.</p></div>
+        <div class="model-grid">
+          <article class="model-card a">
+            <div class="model-kicker"><span>Type A</span><b>Mathematical assumptions</b></div>
+            <h3>Family dependency</h3>
+            <p>Each component names its primary assumption family and functional requirements. A requirement can include a primary algorithm and optional substitutes.</p>
+            <div class="fields"><div class="field"><code>primary_family</code><span>Primary assumption family: LAT, COD, or HASH.</span></div><div class="field"><code>requirements</code><span>Functional needs such as <code>kem</code> or <code>sig</code>.</span></div><div class="field"><code>substitutes</code><span>Optional alternative algorithms attached to a requirement.</span></div></div>
+          </article>
+          <article class="model-card b">
+            <div class="model-kicker"><span>Type B</span><b>Software implementation</b></div>
+            <h3>Implementation dependency</h3>
+            <p>Each component also declares an implementation identifier. Type B metrics examine the concentration and modeled impact associated with that implementation.</p>
+            <div class="fields"><div class="field"><code>implementation</code><span>Identifier for the software build or library used.</span></div><div class="field"><code>scope</code><span>Historical v0.1.0 only: Type B used <code>whole_library</code> scope.</span></div><div class="field"><code>independence</code><span>Shared and independent builds create different exposure profiles.</span></div></div>
+          </article>
+        </div>
+        <div class="dependency-note"><b>Dependency records</b><span>v0.3.0 distinguishes <strong>declared</strong> dependencies from <strong>possible</strong> dependencies. In v0.4.0, shared failure units are explicitly declared in the input; correlation groups are <strong>not discovered</strong>. No probabilities or statistical correlation coefficients are inferred or estimated.</span></div>
+        <div class="taxonomy-grid" aria-label="Taxonomy summary">
+          <article class="taxonomy-card"><small>Assumption families</small><strong>3 broad families</strong><p>LAT · COD · HASH</p></article>
+          <article class="taxonomy-card"><small>Operational algorithms</small><strong>6 algorithms</strong><p>Subtypes are documented but not separated in metrics.</p></article>
+          <article class="taxonomy-card"><small>Function bindings</small><strong>6 bindings</strong><p>Functions include KEM and signature requirements.</p></article>
+        </div>
+        <div class="algorithm-strip" aria-label="Operational algorithms"><span>ML-KEM</span><span>ML-DSA</span><span>FN-DSA</span><span>HQC</span><span>Classic McEliece</span><span>SLH-DSA</span></div>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="metrics">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">03 / Metrics</p><h2>Core measures, uncertainty bounds, and declared correlation.</h2></div><p>HHI and Impact describe Type A; Exposure and ImplImpact describe Type B. v0.3.0 adds dependency uncertainty bounds; v0.4.0 adds scenario-based correlation impact.</p></div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-axis">Type A · Family concentration</div><h3>HHI</h3><p>Measures primary-family concentration across the configuration.</p><small>Question: how concentrated is the family profile?</small></article>
+          <article class="metric-card"><div class="metric-axis">Type A · Family consequence</div><h3>Impact</h3><p>Measures the consequence of a modeled family-failure scenario.</p><small>Functional substitutes can change the modeled impact.</small></article>
+          <article class="metric-card"><div class="metric-axis">Type B · Implementation concentration</div><h3>Exposure</h3><p>Measures concentration across software implementation identifiers.</p><small>whole_library scope belongs to historical v0.1.0 only.</small></article>
+          <article class="metric-card"><div class="metric-axis">Type B · Implementation consequence</div><h3>ImplImpact</h3><p>Measures the modeled consequence associated with implementation failure.</p><small>Later releases add alternative paths and dependency scenarios.</small></article>
+          <article class="metric-card"><div class="metric-axis">v0.3.0 · Dependency uncertainty</div><h3>Impact_min / max</h3><p>Reports lower and upper Impact bounds under declared versus possible dependencies.</p><small>V3-05 reproduces the full 0-to-1 uncertainty gap.</small></article>
+          <article class="metric-card"><div class="metric-axis">v0.4.0 · Declared correlation</div><h3>Impact_corr</h3><p>Computes Impact for a declared shared failure unit, alongside the independent-failure scenario.</p><small>Scenario result, not a probability or statistical correlation coefficient.</small></article>
+        </div>
+        <div class="metric-note"><b>Version boundary</b><span>In historical v0.1.0, Exposure and Impact are numerically equal by construction: alternative implementation paths were not modeled. Do not generalize that limitation to later versions. `Impact_corr` is deterministic scenario arithmetic for declared shared failures—not an estimated probability, statistical correlation coefficient, or discovered dependency relationship.</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="validation">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">04 / Validation and evaluation</p><h2>Validate the structure before comparing metrics.</h2></div><p>The package combines a configuration model, structural and semantic validation, metric computation, and report generation.</p></div>
+        <div class="process-grid">
+          <article class="process-card"><h3>Declare the configuration</h3><p>Provide components, families, requirements, algorithms, substitutes, and implementation identifiers; v0.3.0 distinguishes declared from possible dependencies, and v0.4.0 accepts declared shared failure units.</p></article>
+          <article class="process-card"><h3>Run validation</h3><p>Structural and semantic checks report issues through a validation layer with 17 error codes.</p></article>
+          <article class="process-card"><h3>Compute the metrics</h3><p>Calculate HHI, Impact, Exposure, ImplImpact, uncertainty bounds, and—when requested—Impact_corr for declared correlated failure scenarios.</p></article>
+          <article class="process-card"><h3>Compare versioned records</h3><p>Interpret each result within its release, modeled scenario, and stated limits; the historic D-series and later experiments are distinct.</p></article>
+        </div>
+        <div class="validation-box"><div><h3>Evaluation protocol</h3><p>The protocol uses exact deterministic comparison. Failure and shared failure are modeled scenarios. `correlation_groups` declares a shared failure unit; it does not discover correlation, assign probabilities, or estimate a statistical coefficient.</p></div><div class="validation-facts"><div class="validation-fact"><strong>17 codes</strong><span>Validation layer</span></div><div class="validation-fact"><strong>JSON</strong><span>Frozen experiment records</span></div><div class="validation-fact"><strong>458 tests</strong><span>91% coverage</span></div></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="experiments" style="background:var(--paper-2)">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">05 / Experimental programme</p><h2>A versioned programme, from baseline to dependency correlation.</h2></div><p>Results are tied to their release and modeled scenario. Quantitative findings are limited to the specific synthetic scenarios documented below; no quantitative results are asserted here for D-004–D-006 or BETA-05.</p></div>
+        <div class="experiment-table-wrap"><table class="experiment-table"><thead><tr><th>Release</th><th>Experiment</th><th>Focus</th><th>Reported result or scope</th></tr></thead><tbody>
+          <tr><td>v0.1.0</td><td>D-001</td><td>Baseline HHI and Impact</td><td><strong>C4 and C5</strong> have two algorithms in one family and the same HHI as a one-algorithm case.</td></tr>
+          <tr><td>v0.1.0</td><td>D-002</td><td>Functional resilience</td><td>Across C6_0–C6_3, HHI is <strong>0.556</strong>; Impact(LAT) falls from <strong>0.667 to 0.333</strong> with one cross-family substitute.</td></tr>
+          <tr><td>v0.1.0</td><td>D-003</td><td>Type B isolation</td><td>Across C8, C9, C10, and C9_var, HHI is <strong>0.333</strong>; Exposure per build varies from <strong>0.333 to 1.000</strong>.</td></tr>
+          <tr><td>v0.2.0-alpha</td><td>D-004</td><td>Alternative implementation paths</td><td>Alternative implementation paths; no quantitative result is asserted in this overview.</td></tr>
+          <tr><td>v0.2.0-beta</td><td>D-005</td><td>Total implementation failure</td><td>Dependency-aware resilience and total implementation failure; no quantitative result is asserted in this overview.</td></tr>
+          <tr><td>v0.2.0-beta</td><td>D-006</td><td>Shared dependencies</td><td>Dependency-aware resilience and shared dependency failure; no quantitative result is asserted in this overview.</td></tr>
+          <tr><td>v0.2.0-beta</td><td>BETA-05</td><td>Dependency-aware resilience</td><td>Beta-series experiment; no quantitative result is asserted in this overview.</td></tr>
+          <tr><td>v0.3.0</td><td>V3-05</td><td>Dependency uncertainty</td><td>Uses declared and possible dependency lists and reproduces the full <strong>0-to-1 Impact uncertainty gap</strong>; reports <code>Impact_min</code> / <code>Impact_max</code>.</td></tr>
+          <tr><td>v0.4.0</td><td>V4-01</td><td>Dependency correlation</td><td>For the stated scenarios, the independent-failure bound is <strong>0.5</strong> and the declared shared-failure-unit bound is <strong>1.0</strong>, a computed difference of <strong>0.5</strong>. This is deterministic scenario arithmetic—not a probability or statistical correlation estimate.</td></tr>
+        </tbody></table></div>
+        <div class="result-cards"><article class="result-card"><small>v0.1.0 · D-001–D-003</small><p>Algorithm counts can miss family concentration; cross-family substitutes can lower Impact; and identical Type A concentration can coexist with different Type B exposure.</p></article><article class="result-card"><small>v0.2.0 · ALPHA / BETA</small><p>The series adds alternative implementation paths, dependency-aware resilience, total implementation failure, and shared-dependency scenarios. No quantitative results for D-004–D-006 or BETA-05 are stated here.</p></article><article class="result-card"><small>v0.3.0 · V3-05</small><p>Bounded Impact makes dependency uncertainty visible; V3-05 reproduces the complete 0-to-1 gap.</p></article><article class="result-card"><small>v0.4.0 · V4-01</small><p>A declared shared failure unit changes the scenario bound from 0.5 (independent) to 1.0 (correlated), a computed loss of 0.5—not a probability or statistical coefficient.</p></article></div>
+        <figure class="figure-card"><img src="assets/Figure_01_System_Model.png" alt="System model linking a cryptographic configuration to independent Type A and Type B measurement axes" loading="lazy" decoding="async"><figcaption><strong>Figure 01 · Two-axis system model</strong>The framework maps a configuration to Type A family dependency and Type B implementation dependency. Each axis has its own metrics.<span>Figure path: assets/Figure_01_System_Model.png</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section" id="reproduction">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">06 / Reproduction</p><h2>Reproducibility across versioned work.</h2></div><p>The commands shown reproduce the original v0.1.0 D-001–D-003 scripts. Current project verification reports 458 passing tests and 91% coverage.</p></div>
+        <div class="repro-grid">
+          <article class="repro-copy"><h3>Historical v0.1.0 experiment commands</h3><p>Run these original D-001–D-003 commands from the repository root. Python 3.10 or later is required. They are not presented as reproduction commands for the later v0.2, v0.3, or v0.4 experiments.</p><p>Current verification: <strong>458 / 458 tests passed; 91% coverage.</strong> The project package is listed on PyPI.</p><p><a href="https://pypi.org/project/cryptodiversity/" target="_blank" rel="noopener">Open the CryptoDiversity package on PyPI ↗</a></p></article>
+          <div class="code-panel"><div class="code-top"><span>Shell · repository root</span><span>Python 3.10+</span></div><pre><code>PYTHONPATH=src python3 scripts/run_d001_baseline.py
+PYTHONPATH=src python3 scripts/run_d002_resilience.py
+PYTHONPATH=src python3 scripts/run_d003_type_b.py
+
+PYTHONPATH=src pytest tests/ -q
+# 458 passed</code></pre></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="limits">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">07 / Scope boundary</p><h2>Use each result within its version and limits.</h2></div><p>The current v0.4.0 release adds dependency correlation scenarios to the versioned work. The 18-configuration study remains synthetic and no deployment generalization is claimed.</p></div>
+        <div class="scope-grid">
+          <article class="scope-card"><h3>Covered across releases</h3><ul><li>Two-axis family and implementation dependency framework</li><li>v0.1.0 D-001–D-003 baseline results; v0.2.0-alpha D-004 alternative paths</li><li>v0.2.0-beta dependency-aware resilience, D-005 total implementation failure, D-006 shared dependencies, and BETA-05</li><li>v0.3.0 Impact_min / Impact_max bounds and V3-05 uncertainty-gap reproduction</li><li>v0.4.0 declared shared failure units, Impact_corr, and V4-01</li><li>Current verification: 458 automated tests, 91% coverage, and 18 synthetic configurations</li></ul></article>
+          <article class="scope-card out"><h3>Not yet addressed / not claimed</h3><ul><li>Real institutional data, production deployment, operational readiness, or claims that a configuration is more secure</li><li>Dependency or correlation-group discovery: shared failure groups are declared, not discovered</li><li>Probabilities on possible dependencies or inferential/statistical correlation; no probability or correlation coefficient is estimated</li><li>Partial implementation failure, dynamic dependency changes, or scaling beyond the 18 synthetic configurations</li><li>Security independence proofs, a composite security score, or modeling every form of risk concentration</li><li>A CRQC date forecast or a general-purpose cryptographic inventory tool</li><li>That HHI should be abandoned, or that the three families are independent in all mathematical senses</li><li>Exposure and Impact being numerically independent in v0.1.0 (they are equal by construction); <code>whole_library</code> is Type B's scope only in v0.1.0</li><li>Subtype-level separation such as Module-LWE versus NTRU in the metrics</li><li>Results beyond the stated modeled scenarios or the 18 synthetic configurations</li></ul></article>
+        </div>
+        <div class="resource-row"><a class="resource-pill" href="https://doi.org/10.5281/zenodo.25082790" target="_blank" rel="noopener">Zenodo v0.4.0 ↗</a><a class="resource-pill" href="https://doi.org/10.5281/zenodo.25081572" target="_blank" rel="noopener">Zenodo v0.3.0 ↗</a><a class="resource-pill" href="https://doi.org/10.5281/zenodo.25080175" target="_blank" rel="noopener">Zenodo v0.2.0-beta ↗</a><a class="resource-pill" href="https://doi.org/10.5281/zenodo.25034665" target="_blank" rel="noopener">Zenodo v0.1.0 ↗</a><a class="resource-pill" href="https://doi.org/10.5281/zenodo.25034664" target="_blank" rel="noopener">All versions ↗</a><a class="resource-pill" href="https://doi.org/10.6084/m9.figshare.35273260" target="_blank" rel="noopener">Figshare ↗</a><a class="resource-pill" href="https://doi.org/10.17605/OSF.IO/PJ7XE" target="_blank" rel="noopener">OSF registration ↗</a><a class="resource-pill" href="https://aspredicted.org/vp7qa4.pdf" target="_blank" rel="noopener">AsPredicted ↗</a></div>
+      </div>
+    </section>
+
+    <section class="section" id="author">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">08 / Attribution</p><h2>Author and citation.</h2></div><p>Use the APA reference or BibTeX record when citing the current CryptoDiversity v0.4.0 release.</p></div>
+        <div class="author-citation">
+          <div class="author-block">
+            <h3>Author</h3>
+            <p><strong>Samir Baladi</strong><br>Principal Investigator, Lead Developer<br>Ronin Institute / Rite of Renaissance</p>
+            <ul><li>Email: <a href="mailto:gitdeeper@gmail.com">gitdeeper@gmail.com</a></li><li>ORCID: <a href="https://orcid.org/0009-0003-8903-0029" target="_blank" rel="noopener">0009-0003-8903-0029</a></li></ul>
+          </div>
+          <div class="citation-block">
+            <h3>Citation</h3>
+            <h4>APA</h4>
+            <p>Baladi, S. (2026). <em>CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis</em> (Version 0.4.0). Zenodo. <a href="https://doi.org/10.5281/zenodo.25082790" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25082790</a></p>
+            <h4>BibTeX</h4>
+            <pre><code>@misc{baladi2026cryptodiversity,
+  author    = {Baladi, Samir},
+  title     = {CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis},
+  year      = {2026},
+  version   = {0.4.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25082790},
+  url       = {https://doi.org/10.5281/zenodo.25082790}
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="documentation.html">Documentation</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="reports.html">Reports</a></li></ul></div>
+        <div class="footer-col"><h4>Repositories</h4><ul><li><a href="https://github.com/gitdeeper16/CryptoDiversity">GitHub</a></li><li><a href="https://gitlab.com/gitdeeper16/CryptoDiversity">GitLab</a></li><li><a href="https://gitea.com/gitdeeper16/CryptoDiversity">Gitea</a></li><li><a href="https://codeberg.org/gitdeeper16/CryptoDiversity">Codeberg</a></li><li><a href="https://bitbucket.org/gitdeeper16/CryptoDiversity">Bitbucket</a></li></ul></div>
+        <div class="footer-col"><h4>Resources</h4><ul><li><a href="https://pypi.org/project/cryptodiversity/">PyPI Package</a></li><li><a href="https://doi.org/10.5281/zenodo.25082790">Zenodo v0.4.0 DOI</a></li><li><a href="https://doi.org/10.5281/zenodo.25081572">Zenodo v0.3.0 DOI</a></li><li><a href="https://doi.org/10.5281/zenodo.25080175">Zenodo v0.2.0-beta archive</a></li><li><a href="https://doi.org/10.5281/zenodo.25034665">Zenodo v0.1.0 archive</a></li><li><a href="https://doi.org/10.5281/zenodo.25034664">Zenodo all versions</a></li><li><a href="https://doi.org/10.6084/m9.figshare.35273260">Figshare DOI</a></li><li><a href="https://doi.org/10.17605/OSF.IO/PJ7XE">OSF Preregistration</a></li><li><a href="https://aspredicted.org/vp7qa4.pdf">AsPredicted</a></li><li><a href="https://orcid.org/0009-0003-8903-0029">ORCID</a></li></ul></div>
+      </div>
+      <p class="copyright">© 2026 CryptoDiversity | Samir Baladi | CC-BY-4.0</p>
+    </div>
+  </footer>
+</body>
+</html>
