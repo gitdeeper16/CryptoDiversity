@@ -1,0 +1,15 @@
+{
+  "config_id": "V3_FULL_GAP",
+  "scenario": {
+    "failed_implementations": [],
+    "failed_dependencies": [
+      "shared-dep"
+    ]
+  },
+  "impact_min": 0.0,
+  "impact_max": 1.0,
+  "incapable_min": [],
+  "incapable_max": [
+    "A"
+  ]
+}

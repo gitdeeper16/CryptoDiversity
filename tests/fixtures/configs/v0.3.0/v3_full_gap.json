@@ -1,0 +1,38 @@
+{
+  "id": "V3_FULL_GAP",
+  "description": "v0.3.0: full 0-to-1 uncertainty gap",
+  "implementation_dependencies": {
+    "Lib-A": [],
+    "Lib-B": []
+  },
+  "dependency_uncertainty": {
+    "Lib-A": {
+      "declared": [],
+      "possible": ["shared-dep"]
+    },
+    "Lib-B": {
+      "declared": [],
+      "possible": ["shared-dep"]
+    }
+  },
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "test",
+      "implementation": "Lib-A",
+      "requirements": [
+        {
+          "function": "kem",
+          "primary": ["ML-KEM"],
+          "substitutes": [],
+          "implementation_paths": [
+            {"algorithm": "ML-KEM", "implementation": "Lib-A"},
+            {"algorithm": "ML-KEM", "implementation": "Lib-B"}
+          ]
+        }
+      ]
+    }
+  ]
+}
