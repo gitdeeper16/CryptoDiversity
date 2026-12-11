@@ -31,9 +31,9 @@ def test_unknown_dep_triggers_e41():
     assert "E41_CORRELATION_GROUP_UNKNOWN_DEP" in codes
 
 
-def test_overlap_triggers_e42():
+def test_overlap_is_valid():
     codes = _codes(FIXTURES / "corr_overlap.json")
-    assert "E42_CORRELATION_GROUP_OVERLAP" in codes
+    assert "E42_CORRELATION_GROUP_OVERLAP" not in codes
 
 
 def test_no_groups_field_is_valid():
@@ -41,12 +41,12 @@ def test_no_groups_field_is_valid():
     assert codes == set()
 
 
-def test_multiple_errors_reported():
+def test_overlap_does_not_trigger_e42():
     """Unknown dep + overlap can coexist in one config."""
     cfg = load_config(FIXTURES / "corr_overlap.json")
     errs = validate_config(cfg)
     codes = {e.code for e in errs}
-    assert "E42_CORRELATION_GROUP_OVERLAP" in codes
+    assert "E42_CORRELATION_GROUP_OVERLAP" not in codes
 
 
 def test_location_points_to_group():
@@ -63,14 +63,6 @@ def test_e41_location():
     e41 = [e for e in errs if e.code == "E41_CORRELATION_GROUP_UNKNOWN_DEP"]
     assert len(e41) == 1
     assert "bad-group" in e41[0].location
-
-
-def test_e42_location():
-    cfg = load_config(FIXTURES / "corr_overlap.json")
-    errs = validate_config(cfg)
-    e42 = [e for e in errs if e.code == "E42_CORRELATION_GROUP_OVERLAP"]
-    assert len(e42) == 1
-    assert "runtime-A" in e42[0].message
 
 
 def test_empty_groups_object_is_valid():

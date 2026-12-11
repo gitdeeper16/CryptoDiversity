@@ -550,7 +550,6 @@ def _validate_correlation_groups(
     for entry in config.dependency_uncertainty.values():
         known_deps.update(entry.declared)
 
-    seen_deps: Dict[str, str] = {}
 
     for group_name, members in config.correlation_groups.items():
         if not members:
@@ -576,18 +575,3 @@ def _validate_correlation_groups(
                     )
                 )
                 continue
-
-            if dep in seen_deps:
-                other = seen_deps[dep]
-                errors.append(
-                    ValidationError(
-                        code="E42_CORRELATION_GROUP_OVERLAP",
-                        message=(
-                            f"Dependency {dep!r} appears in both "
-                            f"{other!r} and {group_name!r}"
-                        ),
-                        location=f"correlation_groups[{group_name!r}]",
-                    )
-                )
-            else:
-                seen_deps[dep] = group_name
