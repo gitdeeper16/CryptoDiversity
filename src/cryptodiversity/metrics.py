@@ -343,3 +343,143 @@ def compute_impact_alpha_as_scenario(
         failed_dependencies=[],
     )
     return compute_impact_scenario(config, scenario)
+
+
+# ---------------------------------------------------------------------------
+# v0.3.0: Dependency Uncertainty — bounds
+# ---------------------------------------------------------------------------
+
+
+def _dependencies_min(config: Configuration, implementation: str) -> set:
+    """Declared dependencies only (lower-bound knowledge)."""
+    return set(config.implementation_dependencies.get(implementation, []))
+
+
+def _dependencies_max(config: Configuration, implementation: str) -> set:
+    """Declared plus possible dependencies (upper-bound knowledge)."""
+    declared = _dependencies_min(config, implementation)
+    entry = config.dependency_uncertainty.get(implementation)
+    if entry is None:
+        return declared
+    return declared | set(entry.possible)
+
+
+def _affected_for_dependencies(
+    config: Configuration,
+    scenario: Scenario,
+    deps_fn,
+) -> set:
+    """Generic affected set, parameterized by the dependency lookup.
+
+    `deps_fn(config, impl) -> set` returns the dependency set to use
+    (min = declared only; max = declared + possible).
+    """
+    failed_impls = set(scenario.failed_implementations)
+    failed_deps = set(scenario.failed_dependencies)
+
+    all_impls: set = set()
+    for c in config.components:
+        all_impls.add(c.implementation)
+        for r in c.requirements:
+            for path in r.implementation_paths:
+                all_impls.add(path.implementation)
+
+    affected: set = set()
+    for impl in all_impls:
+        if impl in failed_impls:
+            affected.add(impl)
+        elif deps_fn(config, impl) & failed_deps:
+            affected.add(impl)
+    return affected
+
+
+def affected_implementations_min(config: Configuration, scenario: Scenario) -> set:
+    """Affected implementations under declared-only knowledge."""
+    return _affected_for_dependencies(config, scenario, _dependencies_min)
+
+
+def affected_implementations_max(config: Configuration, scenario: Scenario) -> set:
+    """Affected implementations under declared-plus-possible knowledge."""
+    return _affected_for_dependencies(config, scenario, _dependencies_max)
+
+
+def _component_capable_under_affected(
+    component: Component,
+    affected: set,
+) -> bool:
+    """AND over requirements of an available path outside `affected`."""
+    for r in component.requirements:
+        available = any(
+            p.implementation not in affected
+            for p in r.implementation_paths
+        )
+        if not available:
+            return False
+    return True
+
+
+def compute_impact_min(config: Configuration, scenario: Scenario) -> Dict:
+    """Impact under declared-only knowledge (lower bound)."""
+    n = len(config.components)
+    if n == 0:
+        return {
+            "scenario": scenario,
+            "impact_min": 0.0,
+            "incapable_components": [],
+        }
+
+    affected = affected_implementations_min(config, scenario)
+    incapable = [
+        c.id for c in config.components
+        if not _component_capable_under_affected(c, affected)
+    ]
+    return {
+        "scenario": scenario,
+        "impact_min": len(incapable) / n,
+        "incapable_components": incapable,
+    }
+
+
+def compute_impact_max(config: Configuration, scenario: Scenario) -> Dict:
+    """Impact under declared-plus-possible knowledge (upper bound)."""
+    n = len(config.components)
+    if n == 0:
+        return {
+            "scenario": scenario,
+            "impact_max": 0.0,
+            "incapable_components": [],
+        }
+
+    affected = affected_implementations_max(config, scenario)
+    incapable = [
+        c.id for c in config.components
+        if not _component_capable_under_affected(c, affected)
+    ]
+    return {
+        "scenario": scenario,
+        "impact_max": len(incapable) / n,
+        "incapable_components": incapable,
+    }
+
+
+def compute_uncertainty_bounds(config: Configuration, scenario: Scenario) -> Dict:
+    """Compute both bounds and return them together.
+
+    Returns:
+        {
+            "scenario": scenario,
+            "impact_min": float,
+            "impact_max": float,
+            "incapable_min": list[str],
+            "incapable_max": list[str],
+        }
+    """
+    lo = compute_impact_min(config, scenario)
+    hi = compute_impact_max(config, scenario)
+    return {
+        "scenario": scenario,
+        "impact_min": lo["impact_min"],
+        "impact_max": hi["impact_max"],
+        "incapable_min": lo["incapable_components"],
+        "incapable_max": hi["incapable_components"],
+    }
