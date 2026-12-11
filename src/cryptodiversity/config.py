@@ -27,7 +27,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, List, Optional, Union
+from typing import Any, Dict, List, Optional, Union
 
 
 # ---------------------------------------------------------------------------
@@ -63,6 +63,7 @@ class Configuration:
     id: str
     description: str
     components: List[Component]
+    implementation_dependencies: Dict[str, List[str]] = field(default_factory=dict)
 
 
 @dataclass
@@ -93,7 +94,7 @@ class ConfigFormatError(Exception):
 # Loader
 # ---------------------------------------------------------------------------
 
-_ALLOWED_TOP_KEYS = {"id", "description", "components"}
+_ALLOWED_TOP_KEYS = {"id", "description", "components", "implementation_dependencies"}
 _ALLOWED_COMPONENT_KEYS = {
     "id",
     "primary_requirement",
@@ -264,6 +265,34 @@ def load_config(path: Union[str, Path]) -> Configuration:
     # At this point types are guaranteed by _require_* checks
     assert cid is not None and description is not None
 
+    # v0.2.0-beta: load implementation_dependencies (optional)
+    impl_deps_raw = raw.get("implementation_dependencies", {})
+    if not isinstance(impl_deps_raw, dict):
+        errors.append("top-level.implementation_dependencies: expected object, "
+                      f"got {type(impl_deps_raw).__name__}")
+        impl_deps_raw = {}
+    implementation_dependencies: Dict[str, List[str]] = {}
+    for impl_name, deps in impl_deps_raw.items():
+        if not isinstance(impl_name, str):
+            errors.append(f"top-level.implementation_dependencies: key must be string, "
+                          f"got {type(impl_name).__name__}")
+            continue
+        if not isinstance(deps, list):
+            errors.append(f"top-level.implementation_dependencies[{impl_name!r}]: "
+                          f"expected list, got {type(deps).__name__}")
+            continue
+        valid_deps: List[str] = []
+        for j, d in enumerate(deps):
+            if not isinstance(d, str):
+                errors.append(f"top-level.implementation_dependencies[{impl_name!r}][{j}]: "
+                              f"expected str, got {type(d).__name__}")
+                continue
+            valid_deps.append(d)
+        implementation_dependencies[impl_name] = valid_deps
+
+    if errors:
+        raise ConfigFormatError(errors)
+
     # v0.2.0 normalization: inherit component-level implementation
     # into requirements that have no explicit implementation_paths.
     for comp in components:
@@ -283,4 +312,5 @@ def load_config(path: Union[str, Path]) -> Configuration:
         id=cid,
         description=description,
         components=components,
+        implementation_dependencies=implementation_dependencies,
     )

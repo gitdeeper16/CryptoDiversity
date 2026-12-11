@@ -1,0 +1,62 @@
+{
+  "id": "v2b-deps-valid",
+  "description": "v0.2.0-beta: valid implementation_dependencies",
+  "implementation_dependencies": {
+    "Lib-A": ["common-crypto-core"],
+    "Lib-B": ["common-crypto-core"],
+    "Lib-C": ["independent-runtime"]
+  },
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "test",
+      "implementation": "Lib-A",
+      "requirements": [
+        {
+          "function": "kem",
+          "primary": ["ML-KEM"],
+          "substitutes": [],
+          "implementation_paths": [
+            {"algorithm": "ML-KEM", "implementation": "Lib-A"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "test",
+      "implementation": "Lib-B",
+      "requirements": [
+        {
+          "function": "kem",
+          "primary": ["ML-KEM"],
+          "substitutes": [],
+          "implementation_paths": [
+            {"algorithm": "ML-KEM", "implementation": "Lib-B"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "primary_requirement": "sig",
+      "primary_family": "LAT",
+      "primary_family_rationale": "test",
+      "implementation": "Lib-C",
+      "requirements": [
+        {
+          "function": "sig",
+          "primary": ["ML-DSA"],
+          "substitutes": [],
+          "implementation_paths": [
+            {"algorithm": "ML-DSA", "implementation": "Lib-C"}
+          ]
+        }
+      ]
+    }
+  ]
+}

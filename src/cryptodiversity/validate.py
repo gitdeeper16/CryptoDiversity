@@ -50,6 +50,9 @@ def validate_config(config: Configuration) -> List[ValidationError]:
         ))
         return errors  # no point checking further
 
+    # --- v0.2.0-beta: implementation dependencies ---
+    _validate_implementation_dependencies(config, errors)
+
     # --- Duplicate component IDs ---
     seen_ids = {}
     for i, c in enumerate(config.components):
@@ -308,3 +311,44 @@ def _validate_implementation_paths(
             ))
         else:
             seen_pairs.add(pair)
+
+
+def _validate_implementation_dependencies(
+    config: Configuration,
+    errors: List[ValidationError],
+) -> None:
+    """Validate v0.2.0-beta implementation_dependencies."""
+    deps = config.implementation_dependencies
+    if not deps:
+        return
+
+    used_implementations = {c.implementation for c in config.components}
+
+    for impl_name, dep_list in deps.items():
+        if impl_name not in used_implementations:
+            errors.append(ValidationError(
+                code="IMPLEMENTATION_DEPENDENCIES_UNKNOWN_IMPLEMENTATION",
+                message=f"Implementation {impl_name!r} is declared in "
+                        f"implementation_dependencies but is not used by any component",
+                location=f"implementation_dependencies[{impl_name!r}]",
+            ))
+            continue
+
+        seen: set = set()
+        for j, dep in enumerate(dep_list):
+            if not dep or not dep.strip():
+                errors.append(ValidationError(
+                    code="IMPLEMENTATION_DEPENDENCIES_INVALID_NAME",
+                    message=f"Dependency identifier must be non-empty",
+                    location=f"implementation_dependencies[{impl_name!r}][{j}]",
+                ))
+                continue
+            if dep in seen:
+                errors.append(ValidationError(
+                    code="IMPLEMENTATION_DEPENDENCIES_DUPLICATE",
+                    message=f"Duplicate dependency {dep!r} under "
+                            f"implementation {impl_name!r}",
+                    location=f"implementation_dependencies[{impl_name!r}][{j}]",
+                ))
+            else:
+                seen.add(dep)
