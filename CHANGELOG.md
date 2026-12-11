@@ -1,3 +1,49 @@
+## [0.2.0-alpha] - 2026-12-10
+
+### Added
+
+- **Path-Aware Implementation Resilience** (v0.2.0 core feature).
+- `ImplementationPath` dataclass: `(algorithm, implementation)` pairs.
+- `implementation_paths` field on `Requirement` (optional, per requirement).
+- Normalization: configurations without explicit paths inherit the
+  component-level `implementation` as a single path.
+- 6 new validation error codes:
+  - `IMPLEMENTATION_PATHS_EMPTY`
+  - `IMPLEMENTATION_PATH_MISSING_ALGORITHM`
+  - `IMPLEMENTATION_PATH_MISSING_IMPLEMENTATION`
+  - `IMPLEMENTATION_PATH_UNKNOWN_ALGORITHM`
+  - `IMPLEMENTATION_PATH_DUPLICATE`
+  - `IMPLEMENTATION_PATH_FUNCTION_MISMATCH`
+- `component_is_capable_under_impl` (AND over all requirements).
+- `compute_impl_impact` is now path-aware: `Exposure != Impact_B` is possible.
+- `compute_impl_resilience`: `R(i) = 1 - Impact_B(i)`.
+- `ImplementationResilience` dataclass in `Report`.
+- JSON/CSV serialization of resilience.
+- 21 new tests (`tests/test_implementation_paths.py`).
+- Spec: `docs/v0.2.0/implementation_paths_spec.md` (522 lines).
+- **D-004** experiment: Alternative Implementation Paths.
+  - D004_A: single path, Exposure == Impact_B (v0.1.0 degeneracy).
+  - D004_B: two paths, Exposure = 1.0, Impact_B = 0.0.
+  - D004_C: KEM has alternative, SIG does not -> Impact_B = 1.0.
+
+### Changed
+
+- `_WARNING_NO_ALT_IMPL` updated to reflect v0.2.0 behavior.
+- `tests/test_edge_cases.py` updated (`v0.1.0` -> `v0.2.0` in scope error messages).
+
+### Preserved
+
+- Full backward compatibility: v0.1.0 configurations produce identical
+  metrics in v0.2.0 (single-path degeneracy).
+- All 148 v0.1.0 tests pass unchanged.
+
+### Test count
+
+- v0.1.0: 148 tests, 94% coverage.
+- v0.2.0-alpha: **169 tests, 94% coverage**.
+
+---
+
 ## [Unreleased]
 
 ### Experimental series D-001 .. D-003 (CLOSED)

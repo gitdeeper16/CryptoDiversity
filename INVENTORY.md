@@ -30,7 +30,8 @@ Date: 2026-12-10
 | `test_cli.py` | CLI commands (subprocess) | 14 |
 | `test_cli_inprocess.py` | CLI commands (in-process, coverage) | 20 |
 | `test_taxonomy_consistency.py` | Taxonomy consistency | 50 |
-| **Total** | | **144** (plus parametrized variants: **148** total) |
+| `test_implementation_paths.py` | v0.2.0 paths, validation, metrics | 21 |
+| **Total** | | **165** (plus parametrized variants: **169** total) |
 
 ## Fixtures (tests/fixtures/configs/)
 
@@ -38,6 +39,13 @@ Date: 2026-12-10
 - `C1.json` through `C10.json` (D-001 baseline)
 - `C6_0.json`, `C6_1.json`, `C6_2.json`, `C6_3.json` (D-002)
 - `C9_var.json` (D-003)
+
+### v0.2.0 configurations (tests/fixtures/configs/v0.2.0/)
+- `alt_paths_single.json`
+- `alt_paths_multi_req.json`
+- `d004_a_single.json`
+- `d004_b_alt.json`
+- `d004_c_mixed.json`
 
 ### Invalid configurations (tests/fixtures/configs/invalid/)
 14 files exercising the validation error codes.
@@ -58,6 +66,7 @@ Date: 2026-12-10
 | `d001_frozen.md` + `d001_baseline.json` + `d001_summary.json` | D-001 frozen record |
 | `d002_frozen.md` + `d002_baseline.json` + `d002_summary.json` | D-002 frozen record |
 | `d003_frozen.md` + `d003_baseline.json` + `d003_summary.json` | D-003 frozen record |
+| `d004_frozen.md` + `d004_summary.json` | D-004 frozen record (v0.2.0) |
 
 ## Documentation (docs/)
 
@@ -66,6 +75,8 @@ Date: 2026-12-10
 | `crypto_taxonomy.md` | Families, algorithms, configurations, metrics |
 | `tool_spec.md` | API, CLI, validation, test plan |
 | `paper_cryptodiversity.md` | Draft paper |
+| `paper_cryptodiversity_v0.1.0.pdf` | Paper PDF (v0.1.0) |
+| `v0.2.0/implementation_paths_spec.md` | v0.2.0 specification |
 | `AsPredicted #330842.pdf` | Pre-registration record |
 
 ## OSF registration (root)

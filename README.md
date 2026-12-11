@@ -6,14 +6,14 @@
 
 *Beyond Algorithm Counting: measuring what algorithm counts miss*
 
-[![Version](https://img.shields.io/badge/Version-0.1.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-0.2.0--alpha-orange)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://python.org)
 [![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25034665-blue)](https://doi.org/10.5281/zenodo.25034665)
 [![Figshare DOI](https://img.shields.io/badge/Figshare-10.6084%2Fm9.figshare.35273260-blue)](https://doi.org/10.6084/m9.figshare.35273260)
 [![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FPJ7XE-purple)](https://doi.org/10.17605/OSF.IO/PJ7XE)
 [![PyPI](https://img.shields.io/badge/PyPI-cryptodiversity-blue?logo=pypi&logoColor=white)](https://pypi.org/project/cryptodiversity/)
 [![AsPredicted](https://img.shields.io/badge/AsPredicted-330842-blue)](https://aspredicted.org/vp7qa4.pdf)
-[![Tests](https://img.shields.io/badge/tests-148%20passed-brightgreen)](#testing-and-verification)
+[![Tests](https://img.shields.io/badge/tests-169%20passed-brightgreen)](#testing-and-verification)
 [![License: CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--8903--0029-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-8903-0029)
@@ -26,7 +26,7 @@
 ---
 
 > [!IMPORTANT]
-> **Status (v0.1.0):** the paper draft, code, figures and frozen records are published, with **148 automated tests passing**.
+> **Status (v0.2.0-alpha):** v0.1.0 is complete and published. v0.2.0-alpha adds **Path-Aware Implementation Resilience** and the **D-004** experiment, with **169 automated tests passing** (94% coverage).
 >
 > **What exists in v0.1.0 (experimental scope, CLOSED):**
 > D-001 (baseline HHI/Impact), D-002 (functional resilience),
@@ -106,7 +106,7 @@ The two axes are structurally independent. Configurations with identical HHI can
 - A two-axis framework (Type A + Type B) for cryptographic dependency.
 - A taxonomy of 3 broad families, 6 operational algorithms, 6 function bindings.
 - Four metrics (HHI, Impact, Exposure, ImplImpact).
-- A Python package (`cryptodiversity` 0.1.0) with 148 tests.
+- A Python package (`cryptodiversity` 0.1.0) with 169 tests.
 - Three frozen experiments (D-001, D-002, D-003) on 18 synthetic configurations.
 - Six publication figures.
 
@@ -126,7 +126,7 @@ The two axes are structurally independent. Configurations with identical HHI can
 
 - Three experiments: D-001, D-002, D-003.
 - 18 synthetic configurations (10 baseline + 4 D-002 variants + 1 D-003 variant + 3 reused).
-- 148 automated tests passing.
+- 169 automated tests passing.
 
 **Analytical (computed, not measured)**
 
@@ -249,7 +249,7 @@ All figures are stored in `figures/`.
 | Metrics | HHI, Impact, Exposure, ImplImpact |
 | Failure model | Family failure = modeled scenario, not a claim |
 | Scope (Type B) | `whole_library` only in v0.1.0 |
-| Reproducibility | JSON records, 148 tests |
+| Reproducibility | JSON records, 169 tests |
 
 ## Experimental programme
 
@@ -273,7 +273,7 @@ See [reports/README.md](reports/README.md) for per-experiment results, frozen fi
 
 | Check | Result |
 |---|---|
-| Test suite | `148 / 148 passed` |
+| Test suite | `169 / 169 passed` |
 | Figure scripts | Deterministic (JSON records) |
 | Paper PDF | Generated from Markdown |
 | DOI | `10.5281/zenodo.25034665` |
@@ -403,7 +403,7 @@ CryptoDiversity/
 | D-001 | Executed (CLOSED) |
 | D-002 | Executed (CLOSED) |
 | D-003 | Executed (CLOSED) |
-| Automated tests | 148 / 148 passed |
+| Automated tests | 169 / 169 passed |
 | Figures 1 to 6 | Generated |
 | Paper (Markdown draft) | Written |
 | Pre-registration (AsPredicted #330,842) | Published |
@@ -411,7 +411,7 @@ CryptoDiversity/
 
 ```bash
 PYTHONPATH=src pytest tests/ -q
-# 148 passed
+# 169 passed
 ```
 
 ## What this repository does not claim
