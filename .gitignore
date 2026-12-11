@@ -45,3 +45,5 @@ Thumbs.db
 
 # Local config exports (not part of the study)
 md/
+upload_cryptodiversity.py
+upload_*.py
