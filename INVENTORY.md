@@ -46,6 +46,12 @@ Date: 2026-12-10
 - `d004_a_single.json`
 - `d004_b_alt.json`
 - `d004_c_mixed.json`
+- `d005_a_ref.json`
+- `d005_b_shared.json`
+- `d005_c_multi_req.json`
+- `d006_a_independent.json`
+- `d006_b_shared.json`
+- `d006_c_third_independent.json`
 
 ### Invalid configurations (tests/fixtures/configs/invalid/)
 14 files exercising the validation error codes.
@@ -57,6 +63,9 @@ Date: 2026-12-10
 | `run_d001_baseline.py` | D-001: HHI/Impact on C1-C10 |
 | `run_d002_resilience.py` | D-002: Functional Resilience |
 | `run_d003_type_b.py` | D-003: Type B Isolation |
+| `run_d004_impl_paths.py` | D-004: Alternative Implementation Paths |
+| `run_d005_total_failure.py` | D-005: Total Implementation Failure |
+| `run_d006_shared_deps.py` | D-006: Shared Dependency Failure |
 
 ## Reports (reports/)
 
@@ -67,6 +76,8 @@ Date: 2026-12-10
 | `d002_frozen.md` + `d002_baseline.json` + `d002_summary.json` | D-002 frozen record |
 | `d003_frozen.md` + `d003_baseline.json` + `d003_summary.json` | D-003 frozen record |
 | `d004_frozen.md` + `d004_summary.json` | D-004 frozen record (v0.2.0) |
+| `d005_frozen.md` + `d005_summary.json` | D-005 frozen record (v0.2.0) |
+| `d006_frozen.md` + `d006_summary.json` | D-006 frozen record (v0.2.0) |
 
 ## Documentation (docs/)
 
@@ -77,6 +88,8 @@ Date: 2026-12-10
 | `paper_cryptodiversity.md` | Draft paper |
 | `paper_cryptodiversity_v0.1.0.pdf` | Paper PDF (v0.1.0) |
 | `v0.2.0/implementation_paths_spec.md` | v0.2.0 specification |
+| `v0.2.0/paper_v0.2.0.md` | v0.2.0 paper (Markdown) |
+| `v0.2.0/paper_v0.2.0.pdf` | v0.2.0 paper (PDF, 14 pages) |
 | `AsPredicted #330842.pdf` | Pre-registration record |
 
 ## OSF registration (root)

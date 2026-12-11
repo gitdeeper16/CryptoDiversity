@@ -44,6 +44,43 @@
 
 ---
 
+### D-004: Alternative Implementation Paths
+
+- Three configurations: D004_A (single path), D004_B (two paths),
+  D004_C (KEM alt, SIG no alt).
+- Result: Exposure = 1.0 for all three, Impact_B differs (1.0 vs 0.0).
+- AND semantics confirmed: D004_C loses capability despite KEM
+  alternative.
+- Frozen record: `reports/d004_frozen.md`.
+- Results: `reports/d004_summary.json`.
+
+### D-005: Total Implementation Failure
+
+- Three configurations: D005_A (reference), D005_B (shared impl,
+  partial alternatives), D005_C (multi-requirement AND).
+- Result: Exposure = 1.0 throughout; Impact_B = 1.0, 0.333, 1.0.
+- Model boundary documented: partial implementation failure and shared
+  dependencies are not represented.
+- Frozen record: `reports/d005_frozen.md`.
+- Results: `reports/d005_summary.json`.
+
+### D-006: Shared Dependency Failure
+
+- Three configurations: D006_A (independent), D006_B (shared
+  dependency), D006_C (third independent path).
+- Result: Impact_alpha = 0.0 throughout; Impact_shared = 0.0, 1.0, 0.0.
+- Gap of 1.0 in D006_B: Apparent Implementation Resilience disappears
+  under Dependency-Aware analysis.
+- Distinguishes *Apparent* vs *Dependency-Aware* Resilience.
+- Frozen record: `reports/d006_frozen.md`.
+- Results: `reports/d006_summary.json`.
+
+### Paper
+
+- `docs/v0.2.0/paper_v0.2.0.md` — Path-Aware Implementation Resilience.
+- `docs/v0.2.0/paper_v0.2.0.pdf` — 14 pages, generated via pandoc +
+  weasyprint.
+
 ## [Unreleased]
 
 ### Experimental series D-001 .. D-003 (CLOSED)

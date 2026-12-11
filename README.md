@@ -19,7 +19,7 @@
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--8903--0029-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-8903-0029)
 [![Status](https://img.shields.io/badge/Status-v0.1.0%20experimental%20scope%20closed-orange)](CHANGELOG.md)
 
-[Paper (PDF)](docs/paper_cryptodiversity_v0.1.0.pdf) · [Paper (Markdown)](docs/paper_cryptodiversity.md) · [Zenodo](https://doi.org/10.5281/zenodo.25034665) · [Figshare](https://doi.org/10.6084/m9.figshare.35273260) · [OSF](https://doi.org/10.17605/OSF.IO/PJ7XE) · [PyPI](https://pypi.org/project/cryptodiversity/) · [GitHub](https://github.com/gitdeeper16/CryptoDiversity) · [GitLab](https://gitlab.com/gitdeeper16/CryptoDiversity) · [Gitea](https://gitea.com/gitdeeper16/CryptoDiversity) · [Codeberg](https://codeberg.org/gitdeeper16/CryptoDiversity) · [Bitbucket](https://bitbucket.org/gitdeeper16/CryptoDiversity)
+[Paper v0.2.0 (PDF)](docs/v0.2.0/paper_v0.2.0.pdf) · [Paper v0.2.0 (Markdown)](docs/v0.2.0/paper_v0.2.0.md) · [Paper v0.1.0 (PDF)](docs/paper_cryptodiversity_v0.1.0.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25034665) · [Figshare](https://doi.org/10.6084/m9.figshare.35273260) · [OSF](https://doi.org/10.17605/OSF.IO/PJ7XE) · [PyPI](https://pypi.org/project/cryptodiversity/) · [GitHub](https://github.com/gitdeeper16/CryptoDiversity) · [GitLab](https://gitlab.com/gitdeeper16/CryptoDiversity) · [Gitea](https://gitea.com/gitdeeper16/CryptoDiversity) · [Codeberg](https://codeberg.org/gitdeeper16/CryptoDiversity) · [Bitbucket](https://bitbucket.org/gitdeeper16/CryptoDiversity)
 
 </div>
 
@@ -524,6 +524,9 @@ The experimental series **D-001 .. D-003 is CLOSED**. For per-experiment scope, 
 | D-001 | CLOSED | [reports/README.md](reports/README.md#d-001) |
 | D-002 | CLOSED | [reports/README.md](reports/README.md#d-002) |
 | D-003 | CLOSED | [reports/README.md](reports/README.md#d-003) |
+| D-004 | CLOSED | [reports/README.md](reports/README.md#d-004--alternative-implementation-paths-v020) |
+| D-005 | CLOSED | [reports/README.md](reports/README.md#d-005--total-implementation-failure-model-boundary-analysis-v020) |
+| D-006 | CLOSED | [reports/README.md](reports/README.md#d-006--shared-dependency-failure-model-boundary-analysis-v020) |
 
 No reopening of D-001..D-003. The open questions listed in [reports/README.md](reports/README.md) are independent research opportunities, not commitments.
 
