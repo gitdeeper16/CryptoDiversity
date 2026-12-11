@@ -1,0 +1,147 @@
+{
+  "configuration_id": "V501-DISJOINT",
+  "hhi": 1.0,
+  "family_impact": {
+    "LAT": {
+      "family": "LAT",
+      "impact": 1.0,
+      "incapable_components": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  },
+  "implementation_exposure": {
+    "liboqs-A": {
+      "implementation": "liboqs-A",
+      "exposure": 0.3333333333333333,
+      "dependent_components": [
+        "A"
+      ]
+    },
+    "liboqs-B": {
+      "implementation": "liboqs-B",
+      "exposure": 0.3333333333333333,
+      "dependent_components": [
+        "B"
+      ]
+    },
+    "liboqs-C": {
+      "implementation": "liboqs-C",
+      "exposure": 0.3333333333333333,
+      "dependent_components": [
+        "C"
+      ]
+    }
+  },
+  "implementation_impact": [
+    {
+      "implementation": "liboqs-A",
+      "scope": "whole_library",
+      "impact": 0.3333333333333333,
+      "incapable_components": [
+        "A"
+      ]
+    },
+    {
+      "implementation": "liboqs-B",
+      "scope": "whole_library",
+      "impact": 0.3333333333333333,
+      "incapable_components": [
+        "B"
+      ]
+    },
+    {
+      "implementation": "liboqs-C",
+      "scope": "whole_library",
+      "impact": 0.3333333333333333,
+      "incapable_components": [
+        "C"
+      ]
+    }
+  ],
+  "implementation_resilience": [
+    {
+      "implementation": "liboqs-A",
+      "scope": "whole_library",
+      "resilience": 0.6666666666666667
+    },
+    {
+      "implementation": "liboqs-B",
+      "scope": "whole_library",
+      "resilience": 0.6666666666666667
+    },
+    {
+      "implementation": "liboqs-C",
+      "scope": "whole_library",
+      "resilience": 0.6666666666666667
+    }
+  ],
+  "scenario_impact": null,
+  "uncertainty_bounds": null,
+  "correlation": {
+    "num_groups": 2,
+    "max_impact": 0.6666666666666666,
+    "max_group": "runtime-stack",
+    "combined_impact": 1.0,
+    "combined_incapable": [
+      "A",
+      "B",
+      "C"
+    ],
+    "per_group": [
+      {
+        "group": "runtime-stack",
+        "impact": 0.6666666666666666,
+        "failed_dependencies": [
+          "runtime-A",
+          "runtime-B"
+        ],
+        "incapable_components": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "group": "provider-stack",
+        "impact": 0.3333333333333333,
+        "failed_dependencies": [
+          "provider-C"
+        ],
+        "incapable_components": [
+          "C"
+        ]
+      }
+    ]
+  },
+  "component_results": [
+    {
+      "id": "A",
+      "primary_family": "LAT",
+      "capable_under": {
+        "LAT": false
+      }
+    },
+    {
+      "id": "B",
+      "primary_family": "LAT",
+      "capable_under": {
+        "LAT": false
+      }
+    },
+    {
+      "id": "C",
+      "primary_family": "LAT",
+      "capable_under": {
+        "LAT": false
+      }
+    }
+  ],
+  "warnings": [
+    "v0.2.0: implementation paths are modeled. If a configuration has no explicit implementation_paths, the component-level implementation is inherited (single path)."
+  ],
+  "taxonomy_version": "0.1.0-draft",
+  "taxonomy_status": "draft",
+  "tool_version": "0.1.0"
+}

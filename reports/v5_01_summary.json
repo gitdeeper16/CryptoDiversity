@@ -1,0 +1,37 @@
+{
+  "experiment": "V5-01",
+  "description": "Disjoint vs overlapping correlation groups",
+  "A_disjoint": {
+    "id": "V501-DISJOINT",
+    "num_groups": 2,
+    "max_impact": 0.6666666666666666,
+    "max_group": "runtime-stack",
+    "combined_impact": 1.0,
+    "provider_stack": {
+      "impact": 0.3333333333333333,
+      "incapable_components": [
+        "C"
+      ]
+    }
+  },
+  "B_overlapping": {
+    "id": "V501-OVERLAP",
+    "num_groups": 2,
+    "max_impact": 0.6666666666666666,
+    "max_group": "runtime-stack",
+    "combined_impact": 1.0,
+    "provider_stack": {
+      "impact": 0.6666666666666666,
+      "incapable_components": [
+        "B",
+        "C"
+      ]
+    }
+  },
+  "gap": {
+    "provider_stack_A": 0.3333333333333333,
+    "provider_stack_B": 0.6666666666666666,
+    "delta": 0.3333333333333333,
+    "note": "Overlap allows provider-stack to disable runtime-B, which cannot be represented by disjoint groups. The combined impact (union) is the same in both."
+  }
+}
