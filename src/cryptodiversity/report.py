@@ -21,6 +21,7 @@ from .metrics import (
     compute_all_impacts,
     compute_capable_under,
     compute_hhi,
+    compute_impact_scenario,
 )
 from .taxonomy import TAXONOMY_STATUS, TAXONOMY_VERSION
 
@@ -61,6 +62,14 @@ class ImplementationResilience:
 
 
 @dataclass
+class ScenarioImpact:
+    failed_implementations: List[str]
+    failed_dependencies: List[str]
+    impact: float
+    incapable_components: List[str]
+
+
+@dataclass
 class ComponentResult:
     id: str
     primary_family: str
@@ -75,6 +84,7 @@ class Report:
     implementation_exposure: Dict[str, ImplementationExposure]
     implementation_impact: List[ImplementationImpact]
     implementation_resilience: List[ImplementationResilience]
+    scenario_impact: Optional[ScenarioImpact]
     component_results: List[ComponentResult]
     warnings: List[str]
     taxonomy_version: str
@@ -154,6 +164,16 @@ def analyze(
         )
         for d in impl_resilience_raw
     ]
+
+    scenario_impact = None
+    if scenario is not None:
+        scenario_result = compute_impact_scenario(config, scenario)
+        scenario_impact = ScenarioImpact(
+            failed_implementations=list(scenario.failed_implementations),
+            failed_dependencies=list(scenario.failed_dependencies),
+            impact=scenario_result["impact"],
+            incapable_components=list(scenario_result["incapable_components"]),
+        )
     component_results = [
         ComponentResult(
             id=c.id,
@@ -170,6 +190,7 @@ def analyze(
         implementation_exposure=implementation_exposure,
         implementation_impact=implementation_impact,
         implementation_resilience=implementation_resilience,
+        scenario_impact=scenario_impact,
         component_results=component_results,
         warnings=[_WARNING_NO_ALT_IMPL],
         taxonomy_version=TAXONOMY_VERSION,
@@ -232,6 +253,16 @@ def report_to_dict(report: Report) -> Dict[str, Any]:
             }
             for ir in report.implementation_resilience
         ],
+        "scenario_impact": (
+            {
+                "failed_implementations": report.scenario_impact.failed_implementations,
+                "failed_dependencies": report.scenario_impact.failed_dependencies,
+                "impact": report.scenario_impact.impact,
+                "incapable_components": report.scenario_impact.incapable_components,
+            }
+            if report.scenario_impact is not None
+            else None
+        ),
         "component_results": [
             {
                 "id": cr.id,
@@ -274,4 +305,8 @@ def report_to_csv_rows(report: Report) -> List[Dict[str, Any]]:
         rows.append({"config_id": cid, "metric": "impl_resilience",
                      "key": f"{ir.implementation}:{ir.scope}",
                      "value": ir.resilience})
+    if report.scenario_impact is not None:
+        rows.append({"config_id": cid, "metric": "scenario_impact",
+                     "key": "scenario",
+                     "value": report.scenario_impact.impact})
     return rows
