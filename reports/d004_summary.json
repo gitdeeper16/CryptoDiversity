@@ -1,0 +1,44 @@
+{
+  "D004_A": {
+    "exposures": {
+      "Lib-A": 1.0
+    },
+    "impacts": {
+      "Lib-A": 1.0
+    },
+    "resiliences": {
+      "Lib-A": 0.0
+    },
+    "report_resilience": {
+      "Lib-A": 0.0
+    }
+  },
+  "D004_B": {
+    "exposures": {
+      "Lib-A": 1.0
+    },
+    "impacts": {
+      "Lib-A": 0.0
+    },
+    "resiliences": {
+      "Lib-A": 1.0
+    },
+    "report_resilience": {
+      "Lib-A": 1.0
+    }
+  },
+  "D004_C": {
+    "exposures": {
+      "Lib-A": 1.0
+    },
+    "impacts": {
+      "Lib-A": 1.0
+    },
+    "resiliences": {
+      "Lib-A": 0.0
+    },
+    "report_resilience": {
+      "Lib-A": 0.0
+    }
+  }
+}

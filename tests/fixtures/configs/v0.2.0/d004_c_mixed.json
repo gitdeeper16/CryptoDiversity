@@ -1,0 +1,32 @@
+{
+  "id": "D004_C",
+  "description": "D-004: KEM has alternative path, SIG does not",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "primary KEM",
+      "implementation": "Lib-A",
+      "requirements": [
+        {
+          "function": "kem",
+          "primary": ["ML-KEM"],
+          "substitutes": [],
+          "implementation_paths": [
+            {"algorithm": "ML-KEM", "implementation": "Lib-A"},
+            {"algorithm": "ML-KEM", "implementation": "Lib-B"}
+          ]
+        },
+        {
+          "function": "sig",
+          "primary": ["ML-DSA"],
+          "substitutes": [],
+          "implementation_paths": [
+            {"algorithm": "ML-DSA", "implementation": "Lib-A"}
+          ]
+        }
+      ]
+    }
+  ]
+}

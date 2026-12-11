@@ -65,6 +65,24 @@ family concentration (Type A)?
 
 ---
 
+## D-004 — Alternative Implementation Paths (v0.2.0)
+
+**Status:** CLOSED (v0.2.0-alpha)
+**Focus:** Does path-aware modeling break the v0.1.0 equality
+Exposure(i) = Impact_B(i)?
+**Sample:** 3 configurations (D004_A, D004_B, D004_C).
+
+**Files:**
+- [`d004_frozen.md`](d004_frozen.md)
+- [`d004_summary.json`](d004_summary.json)
+
+**Key finding:** Two configurations with identical Exposure (1.0) have
+different Impact_B (1.0 vs 0.0) because of alternative implementation
+paths. A component with an alternative path for KEM but not for SIG
+still loses capability (AND semantics confirmed).
+
+---
+
 ## Generalization limits
 
 All results in this directory apply **only** to the 18 synthetic

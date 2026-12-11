@@ -1,0 +1,23 @@
+{
+  "id": "D004_A",
+  "description": "D-004: single implementation path per requirement",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "primary KEM",
+      "implementation": "Lib-A",
+      "requirements": [
+        {
+          "function": "kem",
+          "primary": ["ML-KEM"],
+          "substitutes": [],
+          "implementation_paths": [
+            {"algorithm": "ML-KEM", "implementation": "Lib-A"}
+          ]
+        }
+      ]
+    }
+  ]
+}
