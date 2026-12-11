@@ -261,7 +261,14 @@ def affected_implementations(
     failed_impls = set(scenario.failed_implementations)
     failed_deps = set(scenario.failed_dependencies)
 
-    all_impls = {c.implementation for c in config.components}
+    # Collect all implementations used anywhere (component-level and paths)
+    all_impls: set = set()
+    for c in config.components:
+        all_impls.add(c.implementation)
+        for r in c.requirements:
+            for path in r.implementation_paths:
+                all_impls.add(path.implementation)
+
     affected: set = set()
     for impl in all_impls:
         if impl in failed_impls:

@@ -1,0 +1,47 @@
+{
+  "D006_A": {
+    "n_components": 1,
+    "alpha_impact_lib_a": 0.0,
+    "beta_impact_under_dep_failure": 0.0,
+    "scenario": {
+      "failed_implementations": [],
+      "failed_dependencies": []
+    },
+    "report_scenario_impact": {
+      "impact": 0.0,
+      "incapable": []
+    }
+  },
+  "D006_B": {
+    "n_components": 1,
+    "alpha_impact_lib_a": 0.0,
+    "beta_impact_under_dep_failure": 1.0,
+    "scenario": {
+      "failed_implementations": [],
+      "failed_dependencies": [
+        "common-crypto-core"
+      ]
+    },
+    "report_scenario_impact": {
+      "impact": 1.0,
+      "incapable": [
+        "A"
+      ]
+    }
+  },
+  "D006_C": {
+    "n_components": 1,
+    "alpha_impact_lib_a": 0.0,
+    "beta_impact_under_dep_failure": 0.0,
+    "scenario": {
+      "failed_implementations": [],
+      "failed_dependencies": [
+        "common-crypto-core"
+      ]
+    },
+    "report_scenario_impact": {
+      "impact": 0.0,
+      "incapable": []
+    }
+  }
+}

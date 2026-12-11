@@ -322,7 +322,15 @@ def _validate_implementation_dependencies(
     if not deps:
         return
 
-    used_implementations = {c.implementation for c in config.components}
+    # Collect all implementation labels used anywhere:
+    # - component-level `implementation`
+    # - any path's `implementation`
+    used_implementations: set = set()
+    for c in config.components:
+        used_implementations.add(c.implementation)
+        for r in c.requirements:
+            for path in r.implementation_paths:
+                used_implementations.add(path.implementation)
 
     for impl_name, dep_list in deps.items():
         if impl_name not in used_implementations:

@@ -1,0 +1,28 @@
+{
+  "id": "D006_A",
+  "description": "D-006 baseline: Lib-A and Lib-B are independent",
+  "implementation_dependencies": {
+    "Lib-A": [],
+    "Lib-B": []
+  },
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "test",
+      "implementation": "Lib-A",
+      "requirements": [
+        {
+          "function": "kem",
+          "primary": ["ML-KEM"],
+          "substitutes": [],
+          "implementation_paths": [
+            {"algorithm": "ML-KEM", "implementation": "Lib-A"},
+            {"algorithm": "ML-KEM", "implementation": "Lib-B"}
+          ]
+        }
+      ]
+    }
+  ]
+}
