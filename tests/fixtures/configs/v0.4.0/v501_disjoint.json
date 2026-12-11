@@ -1,0 +1,45 @@
+{
+  "id": "V501-DISJOINT",
+  "description": "Two disjoint correlation groups (v0.5.0 comparison)",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "ML-KEM",
+      "implementation": "liboqs-A",
+      "requirements": [
+        {"function": "kem", "primary": ["ML-KEM"], "substitutes": []}
+      ]
+    },
+    {
+      "id": "B",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "ML-KEM",
+      "implementation": "liboqs-B",
+      "requirements": [
+        {"function": "kem", "primary": ["ML-KEM"], "substitutes": []}
+      ]
+    },
+    {
+      "id": "C",
+      "primary_requirement": "sig",
+      "primary_family": "LAT",
+      "primary_family_rationale": "ML-DSA",
+      "implementation": "liboqs-C",
+      "requirements": [
+        {"function": "sig", "primary": ["ML-DSA"], "substitutes": []}
+      ]
+    }
+  ],
+  "implementation_dependencies": {
+    "liboqs-A": ["runtime-A"],
+    "liboqs-B": ["runtime-B"],
+    "liboqs-C": ["provider-C"]
+  },
+  "correlation_groups": {
+    "runtime-stack": ["runtime-A", "runtime-B"],
+    "provider-stack": ["provider-C"]
+  }
+}
