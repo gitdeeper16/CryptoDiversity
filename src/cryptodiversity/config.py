@@ -64,6 +64,7 @@ class Configuration:
     description: str
     components: List[Component]
     implementation_dependencies: Dict[str, List[str]] = field(default_factory=dict)
+    dependency_uncertainty: Dict[str, DependencyUncertaintyEntry] = field(default_factory=dict)
 
 
 @dataclass
@@ -81,6 +82,17 @@ class Scenario:
     """
     failed_implementations: List[str] = field(default_factory=list)
     failed_dependencies: List[str] = field(default_factory=list)
+
+
+@dataclass
+class DependencyUncertaintyEntry:
+    """Declared and possible dependencies for one implementation.
+
+    `declared` must match `implementation_dependencies` for the same
+    implementation when both are present.
+    """
+    declared: List[str] = field(default_factory=list)
+    possible: List[str] = field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------
@@ -104,7 +116,7 @@ class ConfigFormatError(Exception):
 # Loader
 # ---------------------------------------------------------------------------
 
-_ALLOWED_TOP_KEYS = {"id", "description", "components", "implementation_dependencies"}
+_ALLOWED_TOP_KEYS = {"id", "description", "components", "implementation_dependencies", "dependency_uncertainty"}
 _ALLOWED_COMPONENT_KEYS = {
     "id",
     "primary_requirement",
@@ -300,6 +312,51 @@ def load_config(path: Union[str, Path]) -> Configuration:
             valid_deps.append(d)
         implementation_dependencies[impl_name] = valid_deps
 
+    # v0.3.0: load dependency_uncertainty (optional)
+    unc_raw = raw.get("dependency_uncertainty", {})
+    if not isinstance(unc_raw, dict):
+        errors.append("top-level.dependency_uncertainty: expected object, "
+                      f"got {type(unc_raw).__name__}")
+        unc_raw = {}
+    dependency_uncertainty: Dict[str, DependencyUncertaintyEntry] = {}
+    for impl_name, entry in unc_raw.items():
+        if not isinstance(impl_name, str):
+            errors.append(f"top-level.dependency_uncertainty: key must be string, "
+                          f"got {type(impl_name).__name__}")
+            continue
+        if not isinstance(entry, dict):
+            errors.append(f"top-level.dependency_uncertainty[{impl_name!r}]: "
+                          f"expected object, got {type(entry).__name__}")
+            continue
+        declared_raw = entry.get("declared", [])
+        possible_raw = entry.get("possible", [])
+        if not isinstance(declared_raw, list):
+            errors.append(f"top-level.dependency_uncertainty[{impl_name!r}].declared: "
+                          f"expected list, got {type(declared_raw).__name__}")
+            declared_raw = []
+        if not isinstance(possible_raw, list):
+            errors.append(f"top-level.dependency_uncertainty[{impl_name!r}].possible: "
+                          f"expected list, got {type(possible_raw).__name__}")
+            possible_raw = []
+        declared: List[str] = []
+        for j, d in enumerate(declared_raw):
+            if not isinstance(d, str):
+                errors.append(f"top-level.dependency_uncertainty[{impl_name!r}].declared[{j}]: "
+                              f"expected str, got {type(d).__name__}")
+                continue
+            declared.append(d)
+        possible: List[str] = []
+        for j, d in enumerate(possible_raw):
+            if not isinstance(d, str):
+                errors.append(f"top-level.dependency_uncertainty[{impl_name!r}].possible[{j}]: "
+                              f"expected str, got {type(d).__name__}")
+                continue
+            possible.append(d)
+        dependency_uncertainty[impl_name] = DependencyUncertaintyEntry(
+            declared=declared,
+            possible=possible,
+        )
+
     if errors:
         raise ConfigFormatError(errors)
 
@@ -323,4 +380,5 @@ def load_config(path: Union[str, Path]) -> Configuration:
         description=description,
         components=components,
         implementation_dependencies=implementation_dependencies,
+        dependency_uncertainty=dependency_uncertainty,
     )

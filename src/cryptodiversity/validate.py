@@ -53,6 +53,9 @@ def validate_config(config: Configuration) -> List[ValidationError]:
     # --- v0.2.0-beta: implementation dependencies ---
     _validate_implementation_dependencies(config, errors)
 
+    # --- v0.3.0: dependency uncertainty ---
+    _validate_dependency_uncertainty(config, errors)
+
     # --- Duplicate component IDs ---
     seen_ids = {}
     for i, c in enumerate(config.components):
@@ -432,3 +435,87 @@ def validate_scenario(
             ))
 
     return errors
+
+
+def _validate_dependency_uncertainty(
+    config: Configuration,
+    errors: List[ValidationError],
+) -> None:
+    """Validate v0.3.0 dependency_uncertainty."""
+    unc = config.dependency_uncertainty
+    if not unc:
+        return
+
+    # Collect all implementations used anywhere
+    used_implementations: set = set()
+    for c in config.components:
+        used_implementations.add(c.implementation)
+        for r in c.requirements:
+            for path in r.implementation_paths:
+                used_implementations.add(path.implementation)
+
+    for impl_name, entry in unc.items():
+        # DEPENDENCY_UNCERTAINTY_UNKNOWN_IMPLEMENTATION
+        if impl_name not in used_implementations:
+            errors.append(ValidationError(
+                code="DEPENDENCY_UNCERTAINTY_UNKNOWN_IMPLEMENTATION",
+                message=f"Implementation {impl_name!r} is declared in "
+                        f"dependency_uncertainty but is not used by any "
+                        f"component or path",
+                location=f"dependency_uncertainty[{impl_name!r}]",
+            ))
+            continue
+
+        # DEPENDENCY_UNCERTAINTY_INVALID_NAME + DUPLICATE for declared
+        seen_declared: set = set()
+        for j, dep in enumerate(entry.declared):
+            if not dep or not dep.strip():
+                errors.append(ValidationError(
+                    code="DEPENDENCY_UNCERTAINTY_INVALID_NAME",
+                    message="Declared dependency identifier must be non-empty",
+                    location=f"dependency_uncertainty[{impl_name!r}].declared[{j}]",
+                ))
+                continue
+            if dep in seen_declared:
+                errors.append(ValidationError(
+                    code="DEPENDENCY_UNCERTAINTY_DUPLICATE",
+                    message=f"Duplicate declared dependency {dep!r} under "
+                            f"implementation {impl_name!r}",
+                    location=f"dependency_uncertainty[{impl_name!r}].declared[{j}]",
+                ))
+            else:
+                seen_declared.add(dep)
+
+        # DEPENDENCY_UNCERTAINTY_INVALID_NAME + DUPLICATE for possible
+        seen_possible: set = set()
+        for j, dep in enumerate(entry.possible):
+            if not dep or not dep.strip():
+                errors.append(ValidationError(
+                    code="DEPENDENCY_UNCERTAINTY_INVALID_NAME",
+                    message="Possible dependency identifier must be non-empty",
+                    location=f"dependency_uncertainty[{impl_name!r}].possible[{j}]",
+                ))
+                continue
+            if dep in seen_possible:
+                errors.append(ValidationError(
+                    code="DEPENDENCY_UNCERTAINTY_DUPLICATE",
+                    message=f"Duplicate possible dependency {dep!r} under "
+                            f"implementation {impl_name!r}",
+                    location=f"dependency_uncertainty[{impl_name!r}].possible[{j}]",
+                ))
+            else:
+                seen_possible.add(dep)
+
+        # DEPENDENCY_UNCERTAINTY_DECLARED_MISMATCH
+        if impl_name in config.implementation_dependencies:
+            beta_declared = set(config.implementation_dependencies[impl_name])
+            v3_declared = set(entry.declared)
+            if beta_declared != v3_declared:
+                errors.append(ValidationError(
+                    code="DEPENDENCY_UNCERTAINTY_DECLARED_MISMATCH",
+                    message=f"declared under dependency_uncertainty "
+                            f"({sorted(v3_declared)}) does not match "
+                            f"implementation_dependencies "
+                            f"({sorted(beta_declared)}) for {impl_name!r}",
+                    location=f"dependency_uncertainty[{impl_name!r}].declared",
+                ))

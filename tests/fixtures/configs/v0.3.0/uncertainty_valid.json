@@ -1,0 +1,38 @@
+{
+  "id": "v3-uncertainty-valid",
+  "description": "v0.3.0: valid dependency_uncertainty",
+  "implementation_dependencies": {
+    "Lib-A": ["common-crypto-core"],
+    "Lib-B": ["common-crypto-core"]
+  },
+  "dependency_uncertainty": {
+    "Lib-A": {
+      "declared": ["common-crypto-core"],
+      "possible": ["shared-runtime", "shared-compiler"]
+    },
+    "Lib-B": {
+      "declared": ["common-crypto-core"],
+      "possible": ["shared-runtime"]
+    }
+  },
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "test",
+      "implementation": "Lib-A",
+      "requirements": [
+        {
+          "function": "kem",
+          "primary": ["ML-KEM"],
+          "substitutes": [],
+          "implementation_paths": [
+            {"algorithm": "ML-KEM", "implementation": "Lib-A"},
+            {"algorithm": "ML-KEM", "implementation": "Lib-B"}
+          ]
+        }
+      ]
+    }
+  ]
+}
