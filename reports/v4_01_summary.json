@@ -1,0 +1,43 @@
+{
+  "experiment": "V4-01",
+  "description": "Independent vs correlated failure units",
+  "A": {
+    "id": "V401-A-INDEPENDENT",
+    "correlation": null,
+    "interpretation": "No shared failure unit modeled. Independent upper bound."
+  },
+  "B": {
+    "id": "V401-B-CORRELATED",
+    "correlation": {
+      "num_groups": 1,
+      "max_impact": 1.0,
+      "max_group": "shared-runtime",
+      "combined_impact": 1.0,
+      "combined_incapable": [
+        "Lib-A",
+        "Lib-B"
+      ],
+      "per_group": [
+        {
+          "group": "shared-runtime",
+          "impact": 1.0,
+          "failed_dependencies": [
+            "runtime-A",
+            "runtime-B"
+          ],
+          "incapable_components": [
+            "Lib-A",
+            "Lib-B"
+          ]
+        }
+      ]
+    },
+    "interpretation": "Declared shared failure unit. Correlated upper bound."
+  },
+  "gap": {
+    "independent_bound": 0.5,
+    "correlated_bound": 1.0,
+    "hidden_loss": 0.5,
+    "note": "A reader using only the independent model would bound single-failure impact at 0.5. The correlated model shows the true bound is 1.0 for one shared failure event."
+  }
+}

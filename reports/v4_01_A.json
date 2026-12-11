@@ -1,0 +1,85 @@
+{
+  "configuration_id": "V401-A-INDEPENDENT",
+  "hhi": 1.0,
+  "family_impact": {
+    "LAT": {
+      "family": "LAT",
+      "impact": 1.0,
+      "incapable_components": [
+        "Lib-A",
+        "Lib-B"
+      ]
+    }
+  },
+  "implementation_exposure": {
+    "liboqs-A": {
+      "implementation": "liboqs-A",
+      "exposure": 0.5,
+      "dependent_components": [
+        "Lib-A"
+      ]
+    },
+    "liboqs-B": {
+      "implementation": "liboqs-B",
+      "exposure": 0.5,
+      "dependent_components": [
+        "Lib-B"
+      ]
+    }
+  },
+  "implementation_impact": [
+    {
+      "implementation": "liboqs-A",
+      "scope": "whole_library",
+      "impact": 0.5,
+      "incapable_components": [
+        "Lib-A"
+      ]
+    },
+    {
+      "implementation": "liboqs-B",
+      "scope": "whole_library",
+      "impact": 0.5,
+      "incapable_components": [
+        "Lib-B"
+      ]
+    }
+  ],
+  "implementation_resilience": [
+    {
+      "implementation": "liboqs-A",
+      "scope": "whole_library",
+      "resilience": 0.5
+    },
+    {
+      "implementation": "liboqs-B",
+      "scope": "whole_library",
+      "resilience": 0.5
+    }
+  ],
+  "scenario_impact": null,
+  "uncertainty_bounds": null,
+  "correlation": null,
+  "component_results": [
+    {
+      "id": "Lib-A",
+      "primary_family": "LAT",
+      "capable_under": {
+        "LAT": false
+      }
+    },
+    {
+      "id": "Lib-B",
+      "primary_family": "LAT",
+      "capable_under": {
+        "LAT": false
+      }
+    }
+  ],
+  "warnings": [
+    "v0.2.0: implementation paths are modeled. If a configuration has no explicit implementation_paths, the component-level implementation is inherited (single path)."
+  ],
+  "taxonomy_version": "0.1.0-draft",
+  "taxonomy_status": "draft",
+  "tool_version": "0.1.0"
+}
