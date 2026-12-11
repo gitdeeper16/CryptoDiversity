@@ -65,6 +65,7 @@ class Configuration:
     components: List[Component]
     implementation_dependencies: Dict[str, List[str]] = field(default_factory=dict)
     dependency_uncertainty: Dict[str, DependencyUncertaintyEntry] = field(default_factory=dict)
+    correlation_groups: Dict[str, List[str]] = field(default_factory=dict)
 
 
 @dataclass
@@ -116,7 +117,7 @@ class ConfigFormatError(Exception):
 # Loader
 # ---------------------------------------------------------------------------
 
-_ALLOWED_TOP_KEYS = {"id", "description", "components", "implementation_dependencies", "dependency_uncertainty"}
+_ALLOWED_TOP_KEYS = {"id", "description", "components", "implementation_dependencies", "dependency_uncertainty", "correlation_groups"}
 _ALLOWED_COMPONENT_KEYS = {
     "id",
     "primary_requirement",
@@ -375,10 +376,40 @@ def load_config(path: Union[str, Path]) -> Configuration:
                     )
                 req.implementation_paths = default_paths
 
+    # v0.4.0: load correlation_groups (optional)
+    corr_raw = raw.get("correlation_groups", {})
+    if not isinstance(corr_raw, dict):
+        errors.append("top-level.correlation_groups: expected object, "
+                      f"got {type(corr_raw).__name__}")
+        corr_raw = {}
+    correlation_groups: Dict[str, List[str]] = {}
+    for group_name, members in corr_raw.items():
+        if not isinstance(group_name, str):
+            errors.append("top-level.correlation_groups: key must be string, "
+                          f"got {type(group_name).__name__}")
+            continue
+        if not isinstance(members, list):
+            errors.append(f"top-level.correlation_groups[{group_name!r}]: "
+                          f"expected list, got {type(members).__name__}")
+            continue
+        valid_members: List[str] = []
+        for j, m in enumerate(members):
+            if not isinstance(m, str):
+                errors.append(f"top-level.correlation_groups[{group_name!r}][{j}]: "
+                              f"expected str, got {type(m).__name__}")
+                continue
+            valid_members.append(m)
+        correlation_groups[group_name] = valid_members
+
+    if errors:
+        raise ConfigFormatError(errors)
+
+
     return Configuration(
         id=cid,
         description=description,
         components=components,
         implementation_dependencies=implementation_dependencies,
         dependency_uncertainty=dependency_uncertainty,
+        correlation_groups=correlation_groups,
     )

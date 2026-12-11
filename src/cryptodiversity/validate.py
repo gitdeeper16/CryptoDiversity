@@ -55,6 +55,7 @@ def validate_config(config: Configuration) -> List[ValidationError]:
 
     # --- v0.3.0: dependency uncertainty ---
     _validate_dependency_uncertainty(config, errors)
+    _validate_correlation_groups(config, errors)
 
     # --- Duplicate component IDs ---
     seen_ids = {}
@@ -529,3 +530,64 @@ def _validate_dependency_uncertainty(
                             f"({sorted(beta_declared)}) for {impl_name!r}",
                     location=f"dependency_uncertainty[{impl_name!r}].declared",
                 ))
+
+
+def _validate_correlation_groups(
+    config: Configuration, errors: List[ValidationError]
+) -> None:
+    """v0.4.0: validate declared correlation groups.
+
+    A correlation group declares a shared failure unit. Membership does
+    not assert statistical correlation, identical implementation, or any
+    probability. It asserts that all members fail together.
+    """
+    if not config.correlation_groups:
+        return
+
+    known_deps: set = set()
+    for deps in config.implementation_dependencies.values():
+        known_deps.update(deps)
+    for entry in config.dependency_uncertainty.values():
+        known_deps.update(entry.declared)
+
+    seen_deps: Dict[str, str] = {}
+
+    for group_name, members in config.correlation_groups.items():
+        if not members:
+            errors.append(
+                ValidationError(
+                    code="E40_CORRELATION_GROUP_EMPTY",
+                    message=f"Correlation group {group_name!r} has no members",
+                    location=f"correlation_groups[{group_name!r}]",
+                )
+            )
+            continue
+
+        for dep in members:
+            if dep not in known_deps:
+                errors.append(
+                    ValidationError(
+                        code="E41_CORRELATION_GROUP_UNKNOWN_DEP",
+                        message=(
+                            f"Dependency {dep!r} in group {group_name!r} "
+                            f"is not declared in any implementation"
+                        ),
+                        location=f"correlation_groups[{group_name!r}]",
+                    )
+                )
+                continue
+
+            if dep in seen_deps:
+                other = seen_deps[dep]
+                errors.append(
+                    ValidationError(
+                        code="E42_CORRELATION_GROUP_OVERLAP",
+                        message=(
+                            f"Dependency {dep!r} appears in both "
+                            f"{other!r} and {group_name!r}"
+                        ),
+                        location=f"correlation_groups[{group_name!r}]",
+                    )
+                )
+            else:
+                seen_deps[dep] = group_name

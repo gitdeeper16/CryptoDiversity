@@ -1,0 +1,26 @@
+{
+  "id": "CORR-UNKNOWN-DEP",
+  "description": "Unknown dependency in group",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "ML-KEM",
+      "implementation": "liboqs",
+      "requirements": [
+        {
+          "function": "kem",
+          "primary": ["ML-KEM"],
+          "substitutes": []
+        }
+      ]
+    }
+  ],
+  "implementation_dependencies": {
+    "liboqs": ["runtime-A"]
+  },
+  "correlation_groups": {
+    "bad-group": ["runtime-A", "does-not-exist"]
+  }
+}

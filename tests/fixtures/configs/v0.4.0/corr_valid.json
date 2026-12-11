@@ -1,0 +1,41 @@
+{
+  "id": "CORR-VALID",
+  "description": "Two valid correlation groups",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "ML-KEM",
+      "implementation": "liboqs",
+      "requirements": [
+        {
+          "function": "kem",
+          "primary": ["ML-KEM"],
+          "substitutes": []
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "primary_requirement": "sig",
+      "primary_family": "LAT",
+      "primary_family_rationale": "ML-DSA",
+      "implementation": "liboqs",
+      "requirements": [
+        {
+          "function": "sig",
+          "primary": ["ML-DSA"],
+          "substitutes": []
+        }
+      ]
+    }
+  ],
+  "implementation_dependencies": {
+    "liboqs": ["runtime-A", "runtime-B", "crypto-core"]
+  },
+  "correlation_groups": {
+    "runtime-stack": ["runtime-A", "runtime-B"],
+    "crypto-stack": ["crypto-core"]
+  }
+}
