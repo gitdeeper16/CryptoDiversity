@@ -2,7 +2,7 @@
 
 **Feature:** Shared dependency representation and Dependency-Aware Resilience
 **Version:** v0.2.0-beta (specification)
-**Status:** Draft specification
+**Status:** Draft specification (revised)
 **Date:** 2026-12-11
 **Author:** Samir Baladi
 
@@ -36,7 +36,26 @@ The question is not whether the gap exists (D-006 showed it does),
 but whether the model can represent it, compute it, and preserve the
 alpha results when no dependencies are shared.
 
-### 1.3 What beta adds
+### 1.3 Dependency semantics: direct vs transitive
+
+`implementation_dependencies` declares the **full set of dependencies**
+that the model uses for an implementation. This set is to be
+interpreted as the **transitive closure** of the implementation's
+dependencies, as declared by whoever prepares the configuration.
+
+Example. If Lib-A depends on Core-X, and Core-X depends on
+Runtime-Z, then Lib-A's declared dependency list in the configuration
+must contain both `Core-X` and `Runtime-Z`.
+
+Consequence: Beta does not build a dependency graph and does not
+compute a transitive closure. A failure of `Runtime-Z` affects Lib-A
+only if `Runtime-Z` is explicitly listed under Lib-A in
+`implementation_dependencies`.
+
+This is a deliberate limit. Expanding the declared list is the
+responsibility of the configuration author, not of the engine.
+
+### 1.4 What beta adds
 
 - `implementation_dependencies`: a mapping from implementation labels
   to their declared transitive dependencies, in the configuration.
@@ -46,10 +65,11 @@ alpha results when no dependencies are shared.
 - A new capability relation `Capable_B+(c, d)` that uses
   `Available(p, d)` instead of `Implementation(p) != i`.
 
-### 1.4 What beta does not do
+### 1.5 What beta does not do
 
 - It does not model partial implementation failure.
 - It does not discover dependencies automatically.
+- It does not compute transitive closures.
 - It does not model dynamic dependency changes over time.
 - It does not model probabilistic failure.
 - It does not prove security independence between implementations.
@@ -64,38 +84,9 @@ are kept separate for regression purposes.
 ## 2. Data model
 
 ### 2.1 Dependencies: `implementation_dependencies`
+### 2.2 Failure scenario: `failure_scenario`
 
-At the **top level** of the configuration, an optional mapping from
-implementation labels to a list of dependency identifiers:
-
-```json
-{
-  "id": "config-id",
-  "description": "...",
-  "implementation_dependencies": {
-    "Lib-A": ["common-crypto-core"],
-    "Lib-B": ["common-crypto-core"],
-    "Lib-C": ["independent-runtime"]
-  },
-  "components": [ ... ]
-}
-```
-
-Semantics:
-
-· A key names an implementation label used by at least one component.
-· A value is a list of dependency identifiers (non-empty strings).
-· An implementation not present as a key has no declared dependencies.
-· An implementation with an empty list has no declared dependencies.
-· Dependencies are structural statements: "this implementation
-  relies on that dependency".
-· Dependencies are not security claims. Two implementations that
-  share a dependency are structurally coupled in the model. Whether
-  they are coupled in reality is outside the model.
-
-2.2 Failure scenario: failure_scenario
-
-The failure scenario is part of the analysis request, not of the
+The failure scenario is part of the **analysis request**, not of the
 configuration. It names:
 
 ```json
@@ -131,21 +122,335 @@ The configuration does not fail. The scenario does.
 
 ---
 
+3. Failure semantics
+
+3.1 Affected implementations
+
+For a failure scenario d, let F_I(d) be the set of implementation
+labels named in d.failed_implementations, and F_D(d) the set of
+dependency identifiers named in d.failed_dependencies. An
+implementation i is affected by d if and only if it is named
+in F_I(d) or it declares a dependency in F_D(d):
+
+```
+Affected(i, d) :=
+    [ i ∈ F_I(d) ]
+    ∨
+    [ Dependencies(i) ∩ F_D(d) ≠ ∅ ]
+```
+
+where Dependencies(i) is the set declared under
+implementation_dependencies[i], treated as empty if absent.
+
+3.2 Properties of Affected
+
+1. No double counting. If i is named in F_I(d) and one of
+   its dependencies is named in F_D(d), Affected(i, d) is true
+   once.
+2. Dependency alone is sufficient. If i is not named in
+   F_I(d) but declares a failed dependency, Affected(i, d) is
+   true.
+3. Independent implementations are unaffected. If i declares
+   no dependencies in F_D(d) and is not named in F_I(d),
+   Affected(i, d) is false.
+4. Multiple dependencies: OR semantics. If i declares
+   dependencies A and B, and only A fails, i is affected.
+5. No declared dependencies. If implementation_dependencies is
+   absent or i is not a key, Dependencies(i) = ∅.
+6. Union of failure causes. The two causes are not prioritized
+   and do not compose.
+
+3.3 Available paths
+
+```
+Available(p, d) := ¬Affected(Implementation(p), d)
+```
+
+3.4 Capability under scenario d
+
+```
+Capable_B+(c, d) :=
+    ∧_{r ∈ Requirements(c)}
+        [ ∃ p ∈ Paths(r) : Available(p, d) ]
+```
+
+3.5 Impact under scenario d
+
+```
+Impact_B+(d) := |{ c ∈ Components : ¬Capable_B+(c, d) }| / N
+```
+
+3.6 Exposure in beta reports
+
+Exposure remains a property of an implementation:
+
+```
+Exposure(i) :=
+    |{ c ∈ Components :
+         ∃ r ∈ Requirements(c),
+         ∃ p ∈ Paths(r) : Implementation(p) = i }|
+    / N
+```
+
+There is no Exposure_B+(d). The report lists Exposure(i) for each
+implementation relevant to the scenario (named in F_I(d) or
+declared under a dependency in F_D(d)). The list is informational
+and is not combined into a single number.
+
+---
+
+4. Relationship to alpha metrics
+
+4.1 Impact_B(i) is retained
+
+```
+Capable_B(c, i) :=
+    ∧_{r ∈ Requirements(c)}
+        [ ∃ p ∈ Paths(r) : Implementation(p) ≠ i ]
+
+Impact_B(i) := |{ c : ¬Capable_B(c, i) }| / N
+```
+
+4.2 Regression invariant
+
+For every configuration C and every implementation i present in
+C:
+
+```
+Impact_B+( { failed_implementations: [i],
+              failed_dependencies: [] } )
+=
+Impact_B(i)
+```
+
+4.3 Scenario with no failure
+
+For a scenario with both lists empty:
+
+```
+Impact_B+(d) = 0
+```
+
+4.4 Combined scenario
+
+If a scenario names both an implementation i and a dependency dep:
+
+```
+Affected(j, d) = (j = i) ∨ (dep ∈ Dependencies(j))
+```
+
+No priority is assigned between the two causes.
+
+---
+
+5. Validation rules
+
+5.1 New error codes (configuration)
+
+Code Trigger
+IMPLEMENTATION_DEPENDENCIES_INVALID_TYPE implementation_dependencies is present but not an object.
+IMPLEMENTATION_DEPENDENCIES_UNKNOWN_IMPLEMENTATION A key is not used by any component.
+IMPLEMENTATION_DEPENDENCIES_INVALID_LIST A value is not a list.
+IMPLEMENTATION_DEPENDENCIES_INVALID_NAME An element is not a valid non-empty string.
+IMPLEMENTATION_DEPENDENCIES_DUPLICATE A dependency identifier appears twice under the same implementation.
+
+5.2 New error codes (scenario)
+
+Code Trigger
+FAILURE_SCENARIO_INVALID_TYPE A scenario field is not a list of strings.
+FAILURE_SCENARIO_UNKNOWN_IMPLEMENTATION failed_implementations names an unknown implementation.
+FAILURE_SCENARIO_UNKNOWN_DEPENDENCY failed_dependencies names an unknown dependency.
+FAILURE_SCENARIO_EMPTY_NAME A name is empty or whitespace-only.
+FAILURE_SCENARIO_NON_STRING A name is not a string.
+
+5.3 Backward compatibility
+
+A configuration without implementation_dependencies is valid. A
+scenario with both lists empty is valid. All v0.1.0 and
+v0.2.0-alpha tests pass unchanged.
+
+---
+
+6. Test plan
+
+6.1 Regression
+
+· All 169 existing tests must pass.
+· For every configuration in tests/fixtures/configs/ and every
+  implementation i in it:
+  ```
+  Impact_B+( { failed_implementations: [i],
+                failed_dependencies: [] } )
+  =
+  Impact_B(i)
+  ```
+
+6.2 Dependency semantics
+
+Case Expected behavior
+Scenario with empty lists Impact_B+ = 0
+Dependency fails, implementation not named Affected iff it declares the dependency
+Two dependencies, one fails Affected (OR)
+Two dependencies, both fail Affected (once)
+Named in failed_implementations and declares failed dependency Affected once
+Duplicate names in scenario list No additional effect
+Dependency declared under two implementations Both affected if it fails
+Transitive dependency not declared Not affected
+
+6.3 Validation
+
+Case Error code
+Unknown dependency in scenario FAILURE_SCENARIO_UNKNOWN_DEPENDENCY
+Unknown implementation in scenario FAILURE_SCENARIO_UNKNOWN_IMPLEMENTATION
+Empty name in scenario list FAILURE_SCENARIO_EMPTY_NAME
+Non-string in scenario list FAILURE_SCENARIO_NON_STRING
+Unknown implementation in deps IMPLEMENTATION_DEPENDENCIES_UNKNOWN_IMPLEMENTATION
+Duplicate dependency IMPLEMENTATION_DEPENDENCIES_DUPLICATE
+Empty or whitespace dependency IMPLEMENTATION_DEPENDENCIES_INVALID_NAME
+Non-string dependency IMPLEMENTATION_DEPENDENCIES_INVALID_NAME
+
+6.4 Invariants
+
+The following invariants must hold for every valid configuration
+and every valid scenario d:
+
+· 0 ≤ Impact_B+(d) ≤ 1.
+· Empty scenario → Impact_B+(d) = 0.
+· For every i:
+  ```
+  Impact_B+( { failed_implementations: [i],
+                failed_dependencies: [] } )
+  =
+  Impact_B(i)
+  ```
+  Both fields are written explicitly. A separate test checks that
+  the loader's normalization of a missing scenario field matches an
+  explicitly empty list.
+· Monotonicity. Let F_I(d) and F_D(d) be the sets of
+  implementation labels and dependency identifiers named by d. If
+  d₁ and d₂ satisfy F_I(d₁) ⊆ F_I(d₂) and
+  F_D(d₁) ⊆ F_D(d₂), then Impact_B+(d₁) ≤ Impact_B+(d₂).
+· AND over requirements: a component with two requirements remains
+  capable only if both requirements have at least one available path.
+
+6.5 Edge cases
+
+Case Expected
+implementation_dependencies absent Treated as empty mapping
+implementation_dependencies present but empty Same as absent
+Implementation with empty dependency list No dependencies
+failed_dependencies empty Only implementation failures apply
+failed_implementations empty Only dependency failures apply
+Unknown dependency Validation error
+Mixed case (Core-X vs core-x) Treated as distinct
+
+6.6 Combined failure test (explicit)
+
+A configuration with three implementations, all used as alternative
+paths for the same requirement of one component:
+
+Implementation Dependencies
+Lib-A Core-X
+Lib-B Core-X
+Lib-C Core-Y
+
+Failure scenario: failed_dependencies = ["Core-X"],
+failed_implementations = ["Lib-C"].
+
+Expected:
+
+· Lib-A is affected (depends on Core-X).
+· Lib-B is affected (depends on Core-X).
+· Lib-C is affected (named explicitly).
+· No path is available.
+· The component loses capability.
+· Impact_B+(d) = 1.0.
+
+---
+
+7. Beta roadmap
+
+Step Work
+BETA-01 Dependency schema (implementation_dependencies)
+BETA-02 Failure scenarios (failure_scenario)
+BETA-03 Dependency-aware metrics (Available, Capable_B+, Impact_B+)
+BETA-04 Regression and compatibility
+BETA-05 New experiments
+
+BETA-01 through BETA-04 are prerequisites for BETA-05.
+
+---
+
+8. What beta does not claim
+
+· That dependencies listed in a configuration are exhaustive.
+· That the absence of a declared dependency is evidence of
+  independence.
+· That the model represents security independence.
+· That Impact_B+(d) measures security.
+· That scenarios naming arbitrary combinations correspond to
+  realistic failures.
+· That transitive dependencies not declared are represented.
+
+The model represents declared structural dependencies and
+computes their consequences under declared failure scenarios.
+
+---
+
+9. Summary of decisions
+
+Question Decision
+Where dependencies are declared In the configuration, top-level
+Where failure is declared In the scenario, at analysis time
+Scenario shape Two optional lists
+Direct vs transitive Declared list is the full transitive set
+Case sensitivity Case-sensitive
+Metrics retained Impact_B(i) unchanged; Impact_B+(d) added
+Exposure for scenarios Not aggregated
+Regression invariant Impact_B+ with only i named equals Impact_B(i)
+Partial failure Out of scope
+Dynamic dependencies Out of scope
+Automatic discovery Out of scope
+Security independence Out of scope
+Composite score Out of scope
+Two failure causes Unified in Affected; not prioritized
+
+---
+
+Specification draft (revised). No code changes are made until this
+specification is reviewed and approved.
+
+- Both lists are optional. Missing lists are treated as empty.
+- A name in `failed_implementations` must be a valid implementation
+  label present in the configuration.
+- A name in `failed_dependencies` must be a valid dependency
+  identifier declared under `implementation_dependencies`.
+- Duplicate names in a list have no additional effect.
+- A scenario with both lists empty represents "no failure" and must
+  yield `Impact_B+(d) = 0`.
+
+### 2.3 Relationship between the two
+
+The configuration says: **which implementations depend on which
+dependencies**. The scenario says: **which implementations and
+dependencies fail in this analysis**.
+
+---
 
 ## 3. Failure semantics
 
 ### 3.1 Affected implementations
 
-For a failure scenario `d`, an implementation `i` is **affected** if
-and only if it is named in `d.failed_implementations` or it declares
-a dependency that is named in `d.failed_dependencies`:
+For a scenario `d`, let `F_I(d)` be the set of implementation labels
+named in `d.failed_implementations`, and `F_D(d)` the set of
+dependency identifiers named in `d.failed_dependencies`:
 
 ```
 
 Affected(i, d) :=
-[ i ∈ d.failed_implementations ]
+[ i ∈ F_I(d) ]
 ∨
-[ Dependencies(i) ∩ d.failed_dependencies ≠ ∅ ]
+[ Dependencies(i) ∩ F_D(d) ≠ ∅ ]
 
 ```
 
@@ -154,36 +459,15 @@ where `Dependencies(i)` is the set declared under
 
 ### 3.2 Properties of `Affected`
 
-The following properties are part of the specification and must be
-tested.
-
-1. **No double counting.** If `i` is named in
-   `d.failed_implementations` and one of its dependencies is named in
-   `d.failed_dependencies`, `Affected(i, d)` is true once. It is not
-   "twice affected". The boolean result is what matters.
-
-2. **Dependency alone is sufficient.** If `i` is not named in
-   `d.failed_implementations` but declares a failed dependency,
-   `Affected(i, d)` is true. Listing an implementation explicitly is
-   not required when a dependency it relies on fails.
-
-3. **Independent implementations are unaffected.** If `i` declares
-   no dependencies in `d.failed_dependencies` and is not named in
-   `d.failed_implementations`, `Affected(i, d)` is false.
-
-4. **Multiple dependencies: OR semantics.** If `i` declares
-   dependencies `A` and `B`, and only `A` fails, `i` is affected. The
-   failure of one declared dependency is sufficient; no AND across
-   dependencies is used.
-
-5. **No declared dependencies.** If `implementation_dependencies` is
-   absent or `i` is not a key, `Dependencies(i) = ∅`. Only
-   `d.failed_implementations` can affect `i`.
+1. **No double counting.** A name and a dependency that both affect
+   `i` yield `Affected(i, d) = true` once.
+2. **Dependency alone is sufficient.**
+3. **Independent implementations are unaffected.**
+4. **Multiple dependencies: OR semantics.**
+5. **No declared dependencies.** `Dependencies(i) = ∅`.
+6. **Union of failure causes.** Not prioritized, not composed.
 
 ### 3.3 Available paths
-
-A path `p` in requirement `r` is **available** under scenario `d` if
-its implementation is not affected:
 
 ```
 
@@ -193,9 +477,6 @@ Available(p, d) := ¬Affected(Implementation(p), d)
 
 ### 3.4 Capability under scenario `d`
 
-A component `c` is **capable** under scenario `d` if every
-requirement of `c` has at least one available path:
-
 ```
 
 Capable_B+(c, d) :=
@@ -203,10 +484,6 @@ Capable_B+(c, d) :=
 [ ∃ p ∈ Paths(r) : Available(p, d) ]
 
 ```
-
-This is the same AND-over-requirements structure as
-`Capable_B(c, i)` in alpha. Only the availability predicate has
-changed.
 
 ### 3.5 Impact under scenario `d`
 
@@ -216,9 +493,7 @@ Impact_B+(d) := |{ c ∈ Components : ¬Capable_B+(c, d) }| / N
 
 ```
 
-### 3.6 Exposure under scenario `d` (informational)
-
-Exposure remains a property of an implementation, not of a scenario:
+### 3.6 Exposure in beta reports
 
 ```
 
@@ -230,8 +505,8 @@ Exposure(i) :=
 
 ```
 
-It is reported alongside `Impact_B+(d)` for interpretive purposes.
-The two are not combined into a single number.
+No `Exposure_B+(d)`. Report lists `Exposure(i)` per relevant
+implementation; not aggregated.
 
 ---
 
@@ -239,15 +514,7 @@ The two are not combined into a single number.
 
 ### 4.1 `Impact_B(i)` is retained
 
-The alpha metric `Impact_B(i)` — impact of failure of a single
-implementation `i` — is retained in beta. Its definition does not
-change:
-
 ```
-
-Capable_B(c, i) :=
-∧_{r ∈ Requirements(c)}
-[ ∃ p ∈ Paths(r) : Implementation(p) ≠ i ]
 
 Impact_B(i) := |{ c : ¬Capable_B(c, i) }| / N
 
@@ -255,8 +522,7 @@ Impact_B(i) := |{ c : ¬Capable_B(c, i) }| / N
 
 ### 4.2 Regression invariant
 
-For every configuration `C` and every implementation `i` present in
-`C`:
+For every `i`:
 
 ```
 
@@ -267,33 +533,11 @@ Impact_B(i)
 
 ```
 
-That is: a failure scenario that names only `i` and no dependency
-must produce the same value as the alpha metric. This is the primary
-regression invariant of beta.
-
-The invariant relies on the semantics of `Affected` when no
-dependencies fail: `Affected(j, d) = (j = i)` for every
-implementation `j`, which reduces `Available(p, d)` to
-`Implementation(p) ≠ i`, matching alpha.
-
 ### 4.3 Scenario with no failure
 
-For a scenario with both lists empty:
+`Impact_B+(d) = 0`.
 
-```
-
-Capable_B+(c, d) = True for every component c
-Impact_B+(d) = 0
-
-```
-
-The model reports no impact when nothing fails. This is checked as an
-invariant.
-
-### 4.4 Scenario that combines implementation and dependency failure
-
-If a scenario names both an implementation `i` and a dependency `dep`
-that `i` relies on, the result is the union of the affected sets:
+### 4.4 Combined scenario
 
 ```
 
@@ -301,40 +545,36 @@ Affected(j, d) = (j = i) ∨ (dep ∈ Dependencies(j))
 
 ```
 
-No priority is assigned between the two causes. The component loses
-capability if either cause makes every path of some requirement
-unavailable.
+No priority between causes.
 
 ---
 
 ## 5. Validation rules
 
-The following rules extend the v0.1.0 and v0.2.0-alpha validation
-layers. All existing error codes remain in force.
-
 ### 5.1 New error codes (configuration)
 
 | Code | Trigger |
 |------|---------|
-| `IMPLEMENTATION_DEPENDENCIES_INVALID_TYPE` | `implementation_dependencies` is present but not an object. |
-| `IMPLEMENTATION_DEPENDENCIES_UNKNOWN_IMPLEMENTATION` | A key in `implementation_dependencies` is not used by any component. |
-| `IMPLEMENTATION_DEPENDENCIES_INVALID_LIST` | A value in `implementation_dependencies` is not a list. |
-| `IMPLEMENTATION_DEPENDENCIES_EMPTY_NAME` | A dependency identifier in `implementation_dependencies` is empty. |
-| `IMPLEMENTATION_DEPENDENCIES_DUPLICATE` | A dependency identifier appears twice under the same implementation. |
+| `IMPLEMENTATION_DEPENDENCIES_INVALID_TYPE` | Not an object. |
+| `IMPLEMENTATION_DEPENDENCIES_UNKNOWN_IMPLEMENTATION` | Key not used by any component. |
+| `IMPLEMENTATION_DEPENDENCIES_INVALID_LIST` | Value not a list. |
+| `IMPLEMENTATION_DEPENDENCIES_INVALID_NAME` | Element not a non-empty string. |
+| `IMPLEMENTATION_DEPENDENCIES_DUPLICATE` | Duplicate dependency under same implementation. |
 
 ### 5.2 New error codes (scenario)
 
 | Code | Trigger |
 |------|---------|
-| `FAILURE_SCENARIO_UNKNOWN_IMPLEMENTATION` | `failed_implementations` names an implementation not present in the configuration. |
-| `FAILURE_SCENARIO_UNKNOWN_DEPENDENCY` | `failed_dependencies` names a dependency not declared under any implementation. |
-| `FAILURE_SCENARIO_INVALID_TYPE` | A scenario field is not a list of strings. |
+| `FAILURE_SCENARIO_INVALID_TYPE` | Field not a list of strings. |
+| `FAILURE_SCENARIO_UNKNOWN_IMPLEMENTATION` | Unknown implementation. |
+| `FAILURE_SCENARIO_UNKNOWN_DEPENDENCY` | Unknown dependency. |
+| `FAILURE_SCENARIO_EMPTY_NAME` | Empty or whitespace-only name. |
+| `FAILURE_SCENARIO_NON_STRING` | Non-string name. |
 
 ### 5.3 Backward compatibility
 
-A configuration without `implementation_dependencies` is valid. A
-scenario with both lists empty is valid. In both cases, all v0.1.0
-and v0.2.0-alpha tests pass unchanged.
+Configurations without `implementation_dependencies` and scenarios
+with empty lists remain valid. All existing tests pass.
 
 ---
 
@@ -342,57 +582,85 @@ and v0.2.0-alpha tests pass unchanged.
 
 ### 6.1 Regression
 
-- All 169 existing tests must pass.
-- For every configuration in `tests/fixtures/configs/` and every
-  implementation `i` in it:
-  `Impact_B+({failed_implementations: [i], failed_dependencies: []})
-   = Impact_B(i)`.
+- All 169 existing tests pass.
+- For every configuration and every implementation `i`:
+```
+
+Impact_B+( { failed_implementations: [i],
+failed_dependencies: [] } )
+=
+Impact_B(i)
+
+```
 
 ### 6.2 Dependency semantics
 
-| Case | Expected behavior |
-|------|-------------------|
-| Scenario with empty lists | `Impact_B+ = 0` |
-| Implementation not declared, dependency fails | Implementation affected only if it declares the dependency |
-| Implementation declares two dependencies, one fails | Implementation affected (OR) |
-| Implementation declares two dependencies, both fail | Implementation affected (once) |
-| Implementation named in `failed_implementations` and declares a failed dependency | Affected once (no double counting) |
-| Duplicate names in a scenario list | No additional effect |
+| Case | Expected |
+|------|----------|
+| Empty lists | `Impact_B+ = 0` |
+| Dependency fails, implementation not named | Affected iff declared |
+| Two dependencies, one fails | Affected (OR) |
+| Two dependencies, both fail | Affected (once) |
+| Named + failed dependency | Affected once |
+| Duplicate names | No additional effect |
+| Dependency under two implementations | Both affected |
+| Transitive dependency not declared | Not affected |
 
 ### 6.3 Validation
 
-| Case | Error code |
-|------|-----------|
+| Case | Error |
+|------|-------|
 | Unknown dependency in scenario | `FAILURE_SCENARIO_UNKNOWN_DEPENDENCY` |
-| Unknown implementation in scenario | `FAILURE_SCENARIO_UNKNOWN_IMPLEMENTATION` |
-| Unknown implementation in `implementation_dependencies` | `IMPLEMENTATION_DEPENDENCIES_UNKNOWN_IMPLEMENTATION` |
-| Duplicate dependency under same implementation | `IMPLEMENTATION_DEPENDENCIES_DUPLICATE` |
-| Empty dependency identifier | `IMPLEMENTATION_DEPENDENCIES_EMPTY_NAME` |
+| Unknown implementation | `FAILURE_SCENARIO_UNKNOWN_IMPLEMENTATION` |
+| Empty name | `FAILURE_SCENARIO_EMPTY_NAME` |
+| Non-string | `FAILURE_SCENARIO_NON_STRING` |
+| Unknown impl in deps | `IMPLEMENTATION_DEPENDENCIES_UNKNOWN_IMPLEMENTATION` |
+| Duplicate dep | `IMPLEMENTATION_DEPENDENCIES_DUPLICATE` |
+| Empty/whitespace dep | `IMPLEMENTATION_DEPENDENCIES_INVALID_NAME` |
+| Non-string dep | `IMPLEMENTATION_DEPENDENCIES_INVALID_NAME` |
 
 ### 6.4 Invariants
 
-The following invariants must hold for every valid configuration
-and every valid scenario `d`:
-
 - `0 ≤ Impact_B+(d) ≤ 1`.
 - Empty scenario → `Impact_B+(d) = 0`.
-- For every `i`: `Impact_B+({failed_implementations: [i]}) =
-  Impact_B(i)`.
-- Monotonicity under scenario extension: if `d₁ ⊆ d₂` (as sets of
-  failed names), then `Impact_B+(d₁) ≤ Impact_B+(d₂)`.
-- AND over requirements: a component with two requirements remains
-  capable only if both requirements have at least one available path.
+- For every `i`:
+```
+
+Impact_B+( { failed_implementations: [i],
+failed_dependencies: [] } )
+=
+Impact_B(i)
+
+```
+- **Monotonicity.** If `F_I(d₁) ⊆ F_I(d₂)` and `F_D(d₁) ⊆ F_D(d₂)`,
+  then `Impact_B+(d₁) ≤ Impact_B+(d₂)`.
+- AND over requirements.
 
 ### 6.5 Edge cases
 
 | Case | Expected |
 |------|----------|
-| `implementation_dependencies` absent | Treated as empty mapping |
-| `implementation_dependencies` present but empty | Same as absent |
-| Implementation with empty dependency list | No dependencies |
-| `failed_dependencies` empty | Only implementation failures apply |
-| `failed_implementations` empty | Only dependency failures apply |
-| Dependency named but not declared by any implementation | Validation error |
+| `implementation_dependencies` absent | Empty mapping |
+| Present but empty | Same as absent |
+| Empty dependency list | No dependencies |
+| `failed_dependencies` empty | Only impl failures apply |
+| `failed_implementations` empty | Only dep failures apply |
+| Unknown dependency | Validation error |
+| Mixed case | Distinct |
+
+### 6.6 Combined failure test (explicit)
+
+| Implementation | Dependencies |
+|----------------|--------------|
+| Lib-A | Core-X |
+| Lib-B | Core-X |
+| Lib-C | Core-Y |
+
+Scenario: `failed_dependencies = ["Core-X"]`,
+`failed_implementations = ["Lib-C"]`.
+
+Expected: Lib-A, Lib-B, Lib-C all affected. No path available.
+Component loses capability. `Impact_B+(d) = 1.0`.
 
 ---
 
@@ -400,31 +668,25 @@ and every valid scenario `d`:
 
 | Step | Work |
 |------|------|
-| BETA-01 | Dependency schema (`implementation_dependencies`) |
-| BETA-02 | Failure scenarios (`failure_scenario`) |
-| BETA-03 | Dependency-aware metrics (`Available`, `Capable_B+`, `Impact_B+`) |
-| BETA-04 | Regression and compatibility (169 alpha tests + regression invariant) |
-| BETA-05 | New experiments (reproduce D-006 inside the engine; additional scenarios) |
-
-BETA-01 through BETA-04 are prerequisites for BETA-05. No new
-experiments are designed until the engine passes regression.
+| BETA-01 | Dependency schema |
+| BETA-02 | Failure scenarios |
+| BETA-03 | Dependency-aware metrics |
+| BETA-04 | Regression and compatibility |
+| BETA-05 | New experiments |
 
 ---
 
 ## 8. What beta does not claim
 
-- That dependencies listed in a configuration are exhaustive.
-- That the absence of a declared dependency is evidence of
-  independence.
+- That dependencies listed are exhaustive.
+- That absence of a declared dependency is evidence of independence.
 - That the model represents security independence.
 - That `Impact_B+(d)` measures security.
-- That scenarios naming arbitrary combinations of implementations and
-  dependencies correspond to realistic failures.
+- That scenarios correspond to realistic failures.
+- That undeclared transitive dependencies are represented.
 
-The model represents **declared structural dependencies** and
-computes their consequences under **declared failure scenarios**. It
-does not discover dependencies, prove independence, or predict
-failures.
+The model represents **declared structural dependencies** under
+**declared failure scenarios**.
 
 ---
 
@@ -432,19 +694,22 @@ failures.
 
 | Question | Decision |
 |----------|----------|
-| Where dependencies are declared | In the configuration, top-level |
-| Where failure is declared | In the scenario, at analysis time |
+| Where dependencies are declared | Configuration, top-level |
+| Where failure is declared | Scenario, at analysis time |
 | Scenario shape | Two optional lists |
-| Metrics retained | `Impact_B(i)` unchanged; `Impact_B+(d)` added |
-| Regression invariant | `Impact_B+` with only `i` named equals `Impact_B(i)` |
+| Direct vs transitive | Declared list is the full set |
+| Case sensitivity | Case-sensitive |
+| Metrics retained | `Impact_B(i)` + `Impact_B+(d)` |
+| Exposure for scenarios | Not aggregated |
+| Regression invariant | Single-impl scenario equals `Impact_B(i)` |
 | Partial failure | Out of scope |
 | Dynamic dependencies | Out of scope |
 | Automatic discovery | Out of scope |
 | Security independence | Out of scope |
 | Composite score | Out of scope |
-| Two failure causes | Unified in `Affected`; not prioritized |
+| Two failure causes | Unified, not prioritized |
 
 ---
 
-*Specification draft. No code changes are made until this
+*Specification draft (revised). No code changes are made until this
 specification is reviewed and approved.*
