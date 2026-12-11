@@ -1,8 +1,8 @@
 {
   "name": "CryptoDiversity",
-  "full_name": "Cryptographic Assumption Concentration: Beyond Algorithm Counting",
-  "version": "0.1.0",
-  "date": "2026-12-10",
+  "full_name": "Cryptographic Assumption Concentration and Dependency Risk Analysis",
+  "version": "0.5.0",
+  "date": "2026-12-11",
   "author": "Samir Baladi",
   "affiliation": "Ronin Institute / Rite of Renaissance",
   "orcid": "0009-0003-8903-0029",
@@ -14,20 +14,21 @@
   "codeberg": "https://codeberg.org/gitdeeper16/CryptoDiversity",
   "bitbucket": "https://bitbucket.org/gitdeeper16/CryptoDiversity",
   "pypi": "https://pypi.org/project/cryptodiversity/",
-  "doi": "10.5281/zenodo.25034665",
+  "doi": "10.5281/zenodo.25087474",
+  "doi_all_versions": "10.5281/zenodo.25034664",
   "figshare": "10.6084/m9.figshare.35273260",
   "osf": "10.17605/OSF.IO/PJ7XE",
   "aspredicted": "https://aspredicted.org/vp7qa4.pdf",
   "license": "MIT (code) + CC BY 4.0 (docs/paper)",
-  "status": "Research Draft v0.1.0 — 148 tests passing — Results frozen (D-001, D-002, D-003)",
-  "research_questions": 4,
+  "status": "v0.5.0 — 476 tests passing — Overlapping Dependency Correlation",
+  "research_questions": 5,
   "modules": 7,
   "figures": 6,
-  "experiments": 3,
+  "experiments": 9,
   "tests": {
-    "total": 148,
-    "passing": 148,
-    "coverage": "94%"
+    "total": 476,
+    "passing": 476,
+    "coverage": "91%"
   },
   "key_findings": [
     "D-001: Two algorithms from the same family yield the same HHI as one algorithm. Count != diversity.",
@@ -35,8 +36,9 @@
     "D-002: Adding a second substitute from the same family does not change Impact. Substitute family matters, not count.",
     "D-003: Type A is identical across four configurations (HHI = 0.333) while Type B varies from 0.333 to 1.000.",
     "D-003: Type A and Type B are structurally independent and each requires its own measurement.",
-    "Exposure and Impact_B are numerically equal in v0.1.0 by modeling assumption (no alternative implementation paths).",
-    "Scope limits are documented explicitly: synthetic configurations only, broad-family taxonomy only, whole-library scope for Type B."
+    "V3-05: Full 0-to-1 uncertainty gap reproduced inside the engine. Impact_min = 0.0, Impact_max = 1.0.",
+    "V4-01: Independent model bounds single-failure impact at 0.5. Correlated model shows true bound is 1.0. Hidden loss: 0.5.",
+    "V5-01: Overlap allows provider-stack to disable runtime-B (1/3 -> 2/3 per-group gain). Union Impact_corr(G) unchanged at 1.0."
   ],
   "modules_list": [
     "__init__",
@@ -58,9 +60,22 @@
   "experiments_list": [
     "D-001: Baseline HHI/Impact on C1-C10",
     "D-002: Functional resilience (C6_0-C6_3)",
-    "D-003: Type B isolation (C8, C9, C10, C9_var)"
+    "D-003: Type B isolation (C8, C9, C10, C9_var)",
+    "D-004: Alternative implementation paths (v0.2.0)",
+    "D-005: Total implementation failure (v0.2.0)",
+    "D-006: Shared dependency failure (v0.2.0)",
+    "V3-05: Full 0-to-1 uncertainty gap (v0.3.0)",
+    "V4-01: Independent vs correlated (v0.4.0)",
+    "V5-01: Disjoint vs overlapping (v0.5.0)"
   ],
   "configurations": 18,
+  "releases": [
+    {"version": "0.5.0", "doi": "10.5281/zenodo.25087474", "date": "2026-12-11", "title": "Overlapping Dependency Correlation"},
+    {"version": "0.4.0", "doi": "10.5281/zenodo.25082790", "date": "2026-12-11", "title": "Dependency Correlation"},
+    {"version": "0.3.0", "doi": "10.5281/zenodo.25081572", "date": "2026-12-11", "title": "Dependency Uncertainty"},
+    {"version": "0.2.0-beta", "doi": "10.5281/zenodo.25080175", "date": "2026-12-11", "title": "Dependency-Aware Resilience"},
+    {"version": "0.1.0", "doi": "10.5281/zenodo.25034665", "date": "2026-12-10", "title": "Initial Release"}
+  ],
   "related_works": {
     "qmigrate": {
       "doi": "10.5281/zenodo.24949611",
@@ -90,13 +105,14 @@
     "codeberg": "https://codeberg.org/gitdeeper16/CryptoDiversity",
     "bitbucket": "https://bitbucket.org/gitdeeper16/CryptoDiversity",
     "pypi": "https://pypi.org/project/cryptodiversity/",
-    "zenodo": "https://doi.org/10.5281/zenodo.25034665",
+    "zenodo": "https://doi.org/10.5281/zenodo.25087474",
+    "zenodo_all": "https://doi.org/10.5281/zenodo.25034664",
     "figshare": "https://doi.org/10.6084/m9.figshare.35273260",
     "osf": "https://doi.org/10.17605/OSF.IO/PJ7XE",
     "aspredicted": "https://aspredicted.org/vp7qa4.pdf"
   },
   "citation": {
-    "apa": "Baladi, S. (2026). Cryptographic Assumption Concentration: Beyond Algorithm Counting (Version 0.1.0). Zenodo. https://doi.org/10.5281/zenodo.25034665",
-    "bibtex": "@software{baladi2026cryptodiversity, author = {Baladi, Samir}, title = {Cryptographic Assumption Concentration: Beyond Algorithm Counting}, year = {2026}, version = {0.1.0}, publisher = {Zenodo}, doi = {10.5281/zenodo.25034665}, url = {https://doi.org/10.5281/zenodo.25034665}}"
+    "apa": "Baladi, S. (2026). CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis (Version 0.5.0). Zenodo. https://doi.org/10.5281/zenodo.25087474",
+    "bibtex": "@software{baladi2026cryptodiversity, author = {Baladi, Samir}, title = {CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis}, year = {2026}, version = {0.5.0}, publisher = {Zenodo}, doi = {10.5281/zenodo.25087474}, url = {https://doi.org/10.5281/zenodo.25087474}}"
   }
 }

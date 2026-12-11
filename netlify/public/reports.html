@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141923">
-  <meta name="description" content="CryptoDiversity v0.4.0 reports: declared dependency correlation, Impact_corr, V4-01 scenario bounds, and versioned historical results.">
+  <meta name="description" content="CryptoDiversity v0.5.0 reports: overlapping dependency correlation, Impact_corr, V5-01 representational gain, V4-01 scenario bounds, and versioned historical results.">
   <title>Reports — CryptoDiversity</title>
   <style>
     :root{
@@ -140,7 +140,7 @@
     <div class="wrap nav">
       <a class="brand" href="index.html" aria-label="CryptoDiversity home"><span class="brand-mark" aria-hidden="true"><i></i></span><span>CryptoDiversity</span></a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a><a href="documentation.html">Documentation</a><a href="dashboard.html">Dashboard</a><a href="reports.html" aria-current="page">Reports</a><a class="nav-cta" href="https://doi.org/10.5281/zenodo.25082790" target="_blank" rel="noopener">Zenodo v0.4.0 ↗</a>
+        <a href="index.html">Home</a><a href="documentation.html">Documentation</a><a href="dashboard.html">Dashboard</a><a href="reports.html" aria-current="page">Reports</a><a class="nav-cta" href="https://doi.org/10.5281/zenodo.25087474" target="_blank" rel="noopener">Zenodo v0.5.0 ↗</a>
       </nav>
     </div>
   </header>
@@ -149,31 +149,31 @@
     <section class="hero">
       <div class="wrap hero-inner">
         <div>
-          <p class="eyebrow">Current release · v0.4.0</p>
+          <p class="eyebrow">Current release · v0.5.0</p>
           <h1>Dependency<br><em>correlation.</em></h1>
-          <p class="hero-copy">CryptoDiversity v0.4.0 adds declared dependency-correlation analysis through <code>Impact_corr</code>. V4-01 compares independent and correlated shared-failure scenarios: their computed bounds are 0.5 and 1.0, revealing a hidden loss of 0.5. These are declared-scenario bounds, not probabilities or statistical correlation estimates.</p>
-          <div class="hero-meta"><span><i class="meta-dot"></i><b>18</b> synthetic configurations</span><span><i class="meta-dot"></i><b>458</b> automated tests passed</span><span><i class="meta-dot"></i><b>91%</b> coverage</span></div>
+          <p class="hero-copy">CryptoDiversity v0.5.0 adds overlapping dependency-correlation analysis through <code>Impact_corr</code>. V5-01 compares disjoint and overlapping groups: provider-stack per-group impact rises from 1/3 to 2/3, a representational gain of 1/3, while the union remains unchanged. These are declared-scenario bounds, not probabilities or statistical correlation estimates.</p>
+          <div class="hero-meta"><span><i class="meta-dot"></i><b>18</b> synthetic configurations</span><span><i class="meta-dot"></i><b>476</b> automated tests passed</span><span><i class="meta-dot"></i><b>91%</b> coverage</span></div>
         </div>
         <aside class="hero-note" aria-label="Current release and citation">
-          <div class="note-top"><span>Current release</span><span class="status">● v0.4.0</span></div>
-          <strong>Declared dependency correlation, measured.</strong>
-          <p>V4-01 computes a 0.5 independent-model bound versus a 1.0 correlated shared-failure bound. These are scenario bounds, not probabilities. Results are limited to the declared synthetic scenarios.</p>
-          <a href="https://doi.org/10.5281/zenodo.25082790" target="_blank" rel="noopener">Zenodo v0.4.0 · 10.5281/zenodo.25082790 ↗</a>
+          <div class="note-top"><span>Current release</span><span class="status">● v0.5.0</span></div>
+          <strong>Overlapping dependency correlation, measured.</strong>
+          <p>V5-01 raises provider-stack per-group impact from 1/3 to 2/3 when groups overlap; the union remains unchanged. V4-01 remains the 0.5 versus 1.0 scenario comparison. These are scenario bounds, not probabilities. Results are limited to the declared synthetic scenarios.</p>
+          <a href="https://doi.org/10.5281/zenodo.25087474" target="_blank" rel="noopener">Zenodo v0.5.0 · 10.5281/zenodo.25087474 ↗</a>
         </aside>
       </div>
     </section>
     <section class="kpi-band" aria-label="Current release summary">
       <div class="wrap kpi-grid">
-        <article class="kpi"><div class="kpi-label"><span>Current release</span><i class="kpi-icon" aria-hidden="true">V</i></div><strong>0.4.0</strong><p>Dependency Correlation</p></article>
+        <article class="kpi"><div class="kpi-label"><span>Current release</span><i class="kpi-icon" aria-hidden="true">V</i></div><strong>0.5.0</strong><p>Overlapping Dependency Correlation</p></article>
         <article class="kpi"><div class="kpi-label"><span>Configurations</span><i class="kpi-icon" aria-hidden="true">N</i></div><strong>18</strong><p>Synthetic scenarios; conclusions are scenario-limited</p></article>
-        <article class="kpi"><div class="kpi-label"><span>Automated tests</span><i class="kpi-icon" aria-hidden="true">✓</i></div><strong>458</strong><p>Passed</p></article>
+        <article class="kpi"><div class="kpi-label"><span>Automated tests</span><i class="kpi-icon" aria-hidden="true">✓</i></div><strong>476</strong><p>Passed</p></article>
         <article class="kpi"><div class="kpi-label"><span>Coverage</span><i class="kpi-icon" aria-hidden="true">%</i></div><strong>91%</strong><p>Reported test coverage</p></article>
       </div>
     </section>
 
     <section class="section" id="current-release">
       <div class="wrap">
-        <div class="section-head"><div><p class="section-label">Current research · v0.4.0</p><h2>Declared dependency correlation changes the failure bound.</h2></div><p><code>Impact_corr</code> represents impact under declared shared-failure groups. V4-01 compares independent and correlated scenarios on the same synthetic basis; it does not estimate probabilities or statistical correlation.</p></div>
+        <div class="section-head"><div><p class="section-label">Current research · v0.5.0</p><h2>Overlapping dependency correlation adds representation.</h2></div><p><code>Impact_corr</code> represents impact under declared shared-failure groups. In v0.5.0 groups may overlap; V5-01 compares disjoint and overlapping scenarios without double-counting the union. It does not estimate probabilities or statistical correlation.</p></div>
         <div class="summary-grid">
           <article class="summary-card"><h3>Independent model · bound 0.5</h3><p>For V4-01, the independent model bounds single-failure impact at 0.5. This is a computed bound for the declared scenario, not a failure probability.</p><p>It does not establish that real-world dependencies are independent.</p></article>
           <article class="summary-card dark"><h3>V4-01 · correlated shared failure</h3><p>A declared shared-runtime failure group raises the computed bound to 1.0. Relative to the independent-model bound, the hidden loss is 0.5. This is a declared, computed scenario—not an estimated correlation coefficient or probability.</p><div class="summary-metrics"><div class="summary-metric"><b>0.5</b><span>independent-model bound</span></div><div class="summary-metric"><b>1.0</b><span>correlated shared-failure bound</span></div><div class="summary-metric"><b>0.5</b><span>hidden loss</span></div></div></article>
@@ -181,19 +181,30 @@
         <div class="figure-grid" aria-label="Framework figure">
           <figure class="figure-card"><div class="figure-image"><img src="assets/Figure_01_System_Model.png" alt="CryptoDiversity system model showing the Type A and Type B measurement axes" loading="lazy" decoding="async"></div><figcaption><small>Figure 01 · Framework</small><strong>System model</strong><p>Two distinct views of cryptographic dependency concentration.</p></figcaption></figure>
         </div>
-        <div class="section-head" style="margin:30px 0 16px"><div><p class="section-label">Research progression</p><h2 style="font-size:clamp(1.55rem,3vw,2.3rem)">A versioned path from counts to dependency correlation.</h2></div></div>
+        <div class="section-head" style="margin:30px 0 16px"><div><p class="section-label">Research progression</p><h2 style="font-size:clamp(1.55rem,3vw,2.3rem)">A versioned path from counts to overlapping dependency correlation.</h2></div></div>
         <div class="method-grid">
           <article class="method-card"><small>v0.1.0 · historical</small><h3>D-001–D-003</h3><p>Baseline HHI/Impact, functional resilience, and Type B implementation concentration. The numeric findings below are retained as historical v0.1.0 results.</p></article>
           <article class="method-card"><small>v0.2.0-alpha</small><h3>D-004</h3><p>Alternative implementation paths. No result is asserted here for D-004.</p></article>
           <article class="method-card"><small>v0.2.0-beta</small><h3>Dependency-aware resilience</h3><p>D-005: total implementation failure; D-006: shared dependencies; BETA-05. These are historical programme labels only; no results or numeric findings are asserted here.</p></article>
-          <article class="method-card"><small>v0.3.0 · previous</small><h3>Bounds and uncertainty</h3><p><code>Impact_min</code> / <code>Impact_max</code>; V3-05 reproduces the full 0-to-1 uncertainty gap. Retained as previous work, not the current release.</p></article><article class="method-card"><small>v0.4.0 · current</small><h3>Dependency correlation</h3><p><code>Impact_corr</code> and V4-01: independent bound 0.5, correlated shared-failure bound 1.0, hidden loss 0.5.</p></article>
+          <article class="method-card"><small>v0.3.0 · previous</small><h3>Bounds and uncertainty</h3><p><code>Impact_min</code> / <code>Impact_max</code>; V3-05 reproduces the full 0-to-1 uncertainty gap. Retained as previous work, not the current release.</p></article><article class="method-card"><small>v0.4.0 · previous</small><h3>Dependency correlation</h3><p><code>Impact_corr</code> and V4-01: independent bound 0.5, correlated shared-failure bound 1.0, hidden loss 0.5.</p></article><article class="method-card"><small>v0.5.0 · current</small><h3>Overlapping correlation</h3><p>V5-01: provider-stack per-group impact rises from 1/3 (disjoint) to 2/3 (overlapping), a representational gain of 1/3; the union remains unchanged.</p></article>
         </div>
-        <div class="resource-row"><a class="resource-pill" style="color:#5143b8;border-color:rgba(20,25,35,.18)" href="https://doi.org/10.5281/zenodo.25082790" target="_blank" rel="noopener">Zenodo v0.4.0 · 10.5281/zenodo.25082790 ↗</a><a class="resource-pill" style="color:#5143b8;border-color:rgba(20,25,35,.18)" href="https://doi.org/10.5281/zenodo.25081572" target="_blank" rel="noopener">Previous work · v0.3.0 ↗</a></div>
+        <div class="resource-row"><a class="resource-pill" href="https://doi.org/10.5281/zenodo.25087474" target="_blank" rel="noopener">Zenodo v0.5.0 ↗</a><a class="resource-pill" style="color:#5143b8;border-color:rgba(20,25,35,.18)" href="https://doi.org/10.5281/zenodo.25082790" target="_blank" rel="noopener">Zenodo v0.4.0 · 10.5281/zenodo.25082790 ↗</a><a class="resource-pill" style="color:#5143b8;border-color:rgba(20,25,35,.18)" href="https://doi.org/10.5281/zenodo.25081572" target="_blank" rel="noopener">Previous work · v0.3.0 ↗</a></div>
       </div>
     </section>
+    <section class="section" id="v501">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">v0.5.0 · V5-01</p><h2>Overlap adds representation<br>without changing the union.</h2></div><p>V5-01 compares disjoint and overlapping dependency groups on the same synthetic input. The result is a per-group representational gain, not a new union-level impact.</p></div>
+        <div class="summary-grid">
+          <article class="summary-card"><h3>A · disjoint groups</h3><p>The provider-stack group contains C, so <code>Impact_corr(provider-stack)</code> is <strong>1/3</strong>. The maximum individual group impact is <strong>2/3</strong>.</p><div class="summary-metrics"><div class="summary-metric"><b>1/3</b><span>provider-stack group</span></div><div class="summary-metric"><b>2/3</b><span>Impact_corr_max</span></div><div class="summary-metric"><b>1.0</b><span>union impact</span></div></div></article>
+          <article class="summary-card dark"><h3>B · overlapping groups</h3><p>The provider-stack group contains B and C, so its per-group impact rises to <strong>2/3</strong>. The union of A, B, and C remains <strong>1.0</strong> and members are counted once.</p><div class="summary-metrics"><div class="summary-metric"><b>2/3</b><span>provider-stack group</span></div><div class="summary-metric"><b>2/3</b><span>Impact_corr_max</span></div><div class="summary-metric"><b>1.0</b><span>union impact</span></div></div></article>
+        </div>
+        <div class="synthesis"><h3>Representational gain: 1/3.</h3><p>Overlap makes the shared membership visible at the per-group level. It does not double-count the union, discover groups, propagate failure transitively, or assert statistical correlation or co-failure probability.</p></div>
+      </div>
+    </section>
+
     <section class="section" id="summary">
       <div class="wrap">
-        <div class="section-head"><div><p class="section-label">Historical results · v0.1.0</p><h2>D-001–D-003: algorithm counts miss two kinds of concentration.</h2></div><p>These reported numeric findings are specifically v0.1.0 results on synthetic scenarios. They are preserved as historical results, not presented as v0.4.0 measurements.</p></div>
+        <div class="section-head"><div><p class="section-label">Historical results · v0.1.0</p><h2>D-001–D-003: algorithm counts miss two kinds of concentration.</h2></div><p>These reported numeric findings are specifically v0.1.0 results on synthetic scenarios. They are preserved as historical results, not presented as v0.5.0 measurements.</p></div>
         <div class="summary-grid">
           <article class="summary-card"><h3>Type A · family dependence</h3><p>D-001 shows that a larger algorithm inventory can preserve the same family concentration. D-002 shows that functional substitutes can change modeled failure impact while HHI stays fixed.</p></article>
           <article class="summary-card dark"><h3>Type B · implementation dependence</h3><p>D-003 holds the Type A profile constant and changes how builds are shared. The resulting Exposure values differ across those scenarios.</p><div class="summary-metrics"><div class="summary-metric"><b>HHI 0.333</b><span>same in all four D-003 cases</span></div><div class="summary-metric"><b>0.333</b><span>independent build exposure</span></div><div class="summary-metric"><b>1.000</b><span>single shared build exposure</span></div></div></article>
@@ -287,21 +298,21 @@
         <div class="method-grid" style="margin-top:13px">
           <article class="method-card"><small>Measured</small><h3>Experimental scenarios</h3><p>Three historical v0.1.0 experiments on 18 synthetic configurations.</p></article>
           <article class="method-card"><small>Computed</small><h3>Per-configuration metrics</h3><p>HHI, Impact, Exposure, and ImplImpact are analytically computed.</p></article>
-          <article class="method-card"><small>Verified</small><h3>Reproducibility checks</h3><p>JSON records and 458 automated tests passed (91% coverage).</p></article>
+          <article class="method-card"><small>Verified</small><h3>Reproducibility checks</h3><p>JSON records and 476 automated tests passed (91% coverage).</p></article>
         </div>
       </div>
     </section>
 
     <section class="section" id="scope">
       <div class="wrap">
-        <div class="section-head"><div><p class="section-label">04 / Method and limits</p><h2>Results apply to the tested scope.</h2></div><p>D-001–D-003 are closed historical v0.1.0 experiments. The version timeline continues through v0.2.0-alpha, v0.2.0-beta, v0.3.0, and current v0.4.0; all conclusions remain limited to the declared scenarios stated.</p></div>
+        <div class="section-head"><div><p class="section-label">04 / Method and limits</p><h2>Results apply to the tested scope.</h2></div><p>D-001–D-003 are closed historical v0.1.0 experiments. The version timeline continues through v0.2.0-alpha, v0.2.0-beta, v0.3.0, v0.4.0, and current v0.5.0; all conclusions remain limited to the declared scenarios stated.</p></div>
         <div class="method-grid">
           <article class="method-card"><small>Comparison</small><h3>Exact and deterministic</h3><p>Experiment scripts use frozen records to reproduce each comparison.</p></article>
           <article class="method-card"><small>Failure model</small><h3>Scenario-based</h3><p>Family failure represents a modeled scenario, not a forecast or empirical failure event.</p></article>
-          <article class="method-card"><small>Dependency inputs</small><h3>Declared / possible lists</h3><p>Correlation groups are declared inputs, not discovered dependencies. No statistical correlation coefficient or failure probability is estimated.</p></article>
+          <article class="method-card"><small>Dependency inputs</small><h3>Declared / possible lists</h3><p>Correlation groups are declared inputs, not discovered dependencies; they may overlap in v0.5.0. No transitive closure, statistical correlation coefficient, or failure probability is estimated.</p></article>
         </div>
-        <div class="limit-banner"><strong>Limits</strong><span>Synthetic data only (N=18); no institutional data; correlation groups are declared, not discovered; no statistical correlation estimate or probability; no partial implementation failure or dynamic dependency changes; no proof of security independence; no composite score; and no scaling beyond 18 configurations. These are bounds for computed declared scenarios only. Conclusions apply only to those scenarios.</span></div>
-        <div class="resource-row"><a class="resource-pill" style="color:#5143b8;border-color:rgba(20,25,35,.18)" href="documentation.html">Read documentation</a><a class="resource-pill" style="color:#5143b8;border-color:rgba(20,25,35,.18)" href="dashboard.html">Open dashboard</a><a class="resource-pill" href="https://doi.org/10.5281/zenodo.25082790" target="_blank" rel="noopener">Zenodo v0.4.0 ↗</a><a class="resource-pill" href="https://aspredicted.org/vp7qa4.pdf" target="_blank" rel="noopener">Pre-registration ↗</a></div>
+        <div class="limit-banner"><strong>Limits</strong><span>Synthetic data only (N=18); no institutional data; correlation groups are declared, may overlap, and are not discovered; no transitive closure; no dynamic, probabilistic, nested, or temporal correlation; no statistical correlation estimate or probability; no partial implementation failure; no proof of security independence; no composite score; and no scaling beyond 18 configurations. These are bounds for computed declared scenarios only. Conclusions apply only to those scenarios.</span></div>
+        <div class="resource-row"><a class="resource-pill" style="color:#5143b8;border-color:rgba(20,25,35,.18)" href="documentation.html">Read documentation</a><a class="resource-pill" style="color:#5143b8;border-color:rgba(20,25,35,.18)" href="dashboard.html">Open dashboard</a><a class="resource-pill" href="https://doi.org/10.5281/zenodo.25087474" target="_blank" rel="noopener">Zenodo v0.5.0 ↗</a><a class="resource-pill" href="https://aspredicted.org/vp7qa4.pdf" target="_blank" rel="noopener">Pre-registration ↗</a></div>
       </div>
     </section>
   </main>
@@ -311,7 +322,7 @@
       <div class="footer-grid">
         <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="documentation.html">Documentation</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="reports.html">Reports</a></li></ul></div>
         <div class="footer-col"><h4>Repositories</h4><ul><li><a href="https://github.com/gitdeeper16/CryptoDiversity">GitHub</a></li><li><a href="https://gitlab.com/gitdeeper16/CryptoDiversity">GitLab</a></li><li><a href="https://gitea.com/gitdeeper16/CryptoDiversity">Gitea</a></li><li><a href="https://codeberg.org/gitdeeper16/CryptoDiversity">Codeberg</a></li><li><a href="https://bitbucket.org/gitdeeper16/CryptoDiversity">Bitbucket</a></li></ul></div>
-        <div class="footer-col"><h4>Resources</h4><ul><li><a href="https://pypi.org/project/cryptodiversity/">PyPI Package</a></li><li><a href="https://doi.org/10.5281/zenodo.25082790">Zenodo v0.4.0 · current</a></li><li><a href="https://doi.org/10.5281/zenodo.25081572">Zenodo v0.3.0 · previous</a></li><li><a href="https://doi.org/10.5281/zenodo.25080175">Zenodo v0.2.0-beta · archive</a></li><li><a href="https://doi.org/10.5281/zenodo.25034665">Zenodo v0.1.0 · archive</a></li><li><a href="https://doi.org/10.5281/zenodo.25034664">Zenodo all versions</a></li><li><a href="https://doi.org/10.6084/m9.figshare.35273260">Figshare DOI</a></li><li><a href="https://doi.org/10.17605/OSF.IO/PJ7XE">OSF Preregistration</a></li><li><a href="https://aspredicted.org/vp7qa4.pdf">AsPredicted</a></li><li><a href="https://orcid.org/0009-0003-8903-0029">ORCID</a></li></ul></div>
+        <div class="footer-col"><h4>Resources</h4><ul><li><a href="https://pypi.org/project/cryptodiversity/">PyPI Package</a></li><li><a href="https://doi.org/10.5281/zenodo.25087474">Zenodo v0.5.0 · current</a></li><li><a href="https://doi.org/10.5281/zenodo.25082790">Zenodo v0.4.0 · previous</a></li><li><a href="https://doi.org/10.5281/zenodo.25081572">Zenodo v0.3.0 · previous</a></li><li><a href="https://doi.org/10.5281/zenodo.25080175">Zenodo v0.2.0-beta · archive</a></li><li><a href="https://doi.org/10.5281/zenodo.25034665">Zenodo v0.1.0 · archive</a></li><li><a href="https://doi.org/10.5281/zenodo.25034664">Zenodo all versions</a></li><li><a href="https://doi.org/10.6084/m9.figshare.35273260">Figshare DOI</a></li><li><a href="https://doi.org/10.17605/OSF.IO/PJ7XE">OSF Preregistration</a></li><li><a href="https://aspredicted.org/vp7qa4.pdf">AsPredicted</a></li><li><a href="https://orcid.org/0009-0003-8903-0029">ORCID</a></li></ul></div>
       </div>
       <p class="copyright">© 2026 CryptoDiversity | Samir Baladi | CC-BY-4.0</p>
     </div>
