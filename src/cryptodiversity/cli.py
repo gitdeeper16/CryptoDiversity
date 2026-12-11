@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 from typing import List, Optional
 
-from .config import ConfigFormatError, load_config
+from .config import ConfigFormatError, Scenario, load_config
 from .report import Report, analyze, analyze_checked, report_to_csv_rows, report_to_json
 from .validate import validate_config
 
@@ -86,6 +86,34 @@ def _write_csv(report: Report, csv_path: Path) -> None:
             w.writerow(r)
 
 
+def _load_scenario(path_str: str) -> Scenario:
+    """Load a Scenario from a JSON file.
+
+    Expected format:
+        {"failed_implementations": [...], "failed_dependencies": [...]}
+    Both fields are optional.
+    """
+    import json
+    path = Path(path_str)
+    if not path.exists():
+        raise FileNotFoundError(f"Scenario file not found: {path_str}")
+    with path.open("r", encoding="utf-8") as fh:
+        raw = json.load(fh)
+    if not isinstance(raw, dict):
+        raise ConfigFormatError([f"scenario: expected object, got {type(raw).__name__}"])
+
+    impls = raw.get("failed_implementations", [])
+    deps = raw.get("failed_dependencies", [])
+    if not isinstance(impls, list):
+        raise ConfigFormatError([f"scenario.failed_implementations: expected list"])
+    if not isinstance(deps, list):
+        raise ConfigFormatError([f"scenario.failed_dependencies: expected list"])
+    return Scenario(
+        failed_implementations=list(impls),
+        failed_dependencies=list(deps),
+    )
+
+
 def cmd_analyze(args) -> int:
     path = Path(args.path)
     cfg, errors, code = _load_and_validate(path)
@@ -97,7 +125,16 @@ def cmd_analyze(args) -> int:
         _print_errors(errors)
         return 1
 
-    report = analyze(cfg)
+    scenario = _load_scenario(args.scenario) if args.scenario else None
+    if scenario is not None:
+        from .validate import validate_scenario
+        scenario_errors = validate_scenario(cfg, scenario)
+        if scenario_errors:
+            print(f"INVALID SCENARIO: {args.scenario}", file=sys.stderr)
+            _print_errors(scenario_errors)
+            return 1
+
+    report = analyze(cfg, scenario=scenario)
     json_str = report_to_json(report, pretty=args.pretty)
 
     if args.out_json:
@@ -182,6 +219,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp_analyze.add_argument("path", help="Path to JSON configuration")
     sp_analyze.add_argument("--out-json", default=None, help="Write JSON to this path")
     sp_analyze.add_argument("--out-csv", default=None, help="Write CSV to this path")
+    sp_analyze.add_argument("--scenario", default=None,
+                            help="Path to a failure scenario JSON file")
     sp_analyze.add_argument("--pretty", action="store_true", help="Indented JSON output")
     sp_analyze.set_defaults(func=cmd_analyze)
 
