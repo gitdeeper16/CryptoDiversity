@@ -1,3 +1,73 @@
+## [0.2.0-beta] - 2026-12-11
+
+### Added
+
+- **Dependency-Aware Resilience** (v0.2.0-beta core feature).
+- `implementation_dependencies` field in `Configuration`:
+  a mapping from implementation labels to their declared transitive
+  dependencies.
+- `Scenario` dataclass with two optional lists:
+  `failed_implementations`, `failed_dependencies`.
+- `validate_scenario(config, scenario)` in `validate.py`.
+- 9 new error codes:
+  - `IMPLEMENTATION_DEPENDENCIES_INVALID_TYPE`
+  - `IMPLEMENTATION_DEPENDENCIES_UNKNOWN_IMPLEMENTATION`
+  - `IMPLEMENTATION_DEPENDENCIES_INVALID_LIST`
+  - `IMPLEMENTATION_DEPENDENCIES_INVALID_NAME`
+  - `IMPLEMENTATION_DEPENDENCIES_DUPLICATE`
+  - `FAILURE_SCENARIO_INVALID_TYPE`
+  - `FAILURE_SCENARIO_UNKNOWN_IMPLEMENTATION`
+  - `FAILURE_SCENARIO_UNKNOWN_DEPENDENCY`
+  - `FAILURE_SCENARIO_EMPTY_NAME`
+  - `FAILURE_SCENARIO_NON_STRING`
+- 5 dependency-aware metric functions in `metrics.py`:
+  - `_dependencies_of(config, impl)`
+  - `affected_implementations(config, scenario)`
+  - `is_path_available(config, scenario, path)`
+  - `component_is_capable_under_scenario(config, scenario, component)`
+  - `compute_impact_scenario(config, scenario)` (returns `Impact_B+`)
+  - `compute_impact_alpha_as_scenario(config, impl)` (regression helper)
+- `ScenarioImpact` dataclass in `report.py`.
+- `Report.scenario_impact` (Optional).
+- `analyze(config, scenario=None)` Python API.
+- CLI: `--scenario PATH` on `analyze` command.
+- `scripts/run_beta05_d006.py`: reproduces D-006 inside the engine.
+- `reports/beta05_summary.json`: engine results for D-006.
+- 28 regression tests (`tests/test_beta04_regression.py`).
+- 62 new tests (BETA-01 through BETA-05).
+- Spec: `docs/v0.2.0/dependency_aware_resilience_spec.md` (715 lines).
+- Paper: `docs/v0.2.0/paper_v0.2.0-beta.md` + `.pdf` (11 pages).
+
+### Changed
+
+- `validate.py`: `used_implementations` now includes path implementations.
+- `metrics.py`: `affected_implementations` includes path implementations.
+
+### Preserved
+
+- Full backward compatibility: v0.1.0 and v0.2.0-alpha configurations
+  produce identical metrics in v0.2.0-beta.
+- Regression invariant verified: `Impact_B+` with a single
+  implementation and no dependencies equals `Impact_B(i)`.
+- All 169 v0.1.0 tests and 41 alpha tests pass unchanged.
+
+### Test count
+
+- v0.1.0: 148 tests, 94% coverage.
+- v0.2.0-alpha: 169 tests, 94% coverage.
+- v0.2.0-beta: **255 tests, 91% coverage**.
+
+### BETA-05 result
+
+- D006_A: alpha=0.0, beta=0.0 (matches D-006 analytical).
+- D006_B: alpha=0.0, beta=1.0 (gap appears in engine).
+- D006_C: alpha=0.0, beta=0.0 (matches D-006 analytical).
+
+The Apparent vs Dependency-Aware gap is now computable inside the
+engine.
+
+---
+
 ## [0.2.0-alpha] - 2026-12-10
 
 ### Added

@@ -31,7 +31,13 @@ Date: 2026-12-10
 | `test_cli_inprocess.py` | CLI commands (in-process, coverage) | 20 |
 | `test_taxonomy_consistency.py` | Taxonomy consistency | 50 |
 | `test_implementation_paths.py` | v0.2.0 paths, validation, metrics | 21 |
-| **Total** | | **165** (plus parametrized variants: **169** total) |
+| `test_implementation_dependencies.py` | v0.2.0-beta dependencies | 10 |
+| `test_scenario.py` | Failure scenario validation | 15 |
+| `test_scenario_metrics.py` | Dependency-aware metrics | 19 |
+| `test_report_scenario.py` | Scenario in Report | 8 |
+| `test_cli_scenario.py` | CLI --scenario | 6 |
+| `test_beta04_regression.py` | Regression tests | 28 |
+| **Total** | | **192** (plus parametrized variants: **255** total) |
 
 ## Fixtures (tests/fixtures/configs/)
 
@@ -53,6 +59,12 @@ Date: 2026-12-10
 - `d006_b_shared.json`
 - `d006_c_third_independent.json`
 
+### v0.2.0-beta configurations (tests/fixtures/configs/v0.2.0-beta/)
+- `deps_valid.json`
+- `d006_a_independent.json`
+- `d006_b_shared.json`
+- `d006_c_third_independent.json`
+
 ### Invalid configurations (tests/fixtures/configs/invalid/)
 14 files exercising the validation error codes.
 
@@ -66,6 +78,7 @@ Date: 2026-12-10
 | `run_d004_impl_paths.py` | D-004: Alternative Implementation Paths |
 | `run_d005_total_failure.py` | D-005: Total Implementation Failure |
 | `run_d006_shared_deps.py` | D-006: Shared Dependency Failure |
+| `run_beta05_d006.py` | BETA-05: D-006 in dependency-aware engine |
 
 ## Reports (reports/)
 
@@ -78,6 +91,7 @@ Date: 2026-12-10
 | `d004_frozen.md` + `d004_summary.json` | D-004 frozen record (v0.2.0) |
 | `d005_frozen.md` + `d005_summary.json` | D-005 frozen record (v0.2.0) |
 | `d006_frozen.md` + `d006_summary.json` | D-006 frozen record (v0.2.0) |
+| `beta05_summary.json` | BETA-05 engine results |
 
 ## Documentation (docs/)
 
@@ -90,6 +104,9 @@ Date: 2026-12-10
 | `v0.2.0/implementation_paths_spec.md` | v0.2.0 specification |
 | `v0.2.0/paper_v0.2.0.md` | v0.2.0 paper (Markdown) |
 | `v0.2.0/paper_v0.2.0.pdf` | v0.2.0 paper (PDF, 14 pages) |
+| `v0.2.0/dependency_aware_resilience_spec.md` | v0.2.0-beta spec (715 lines) |
+| `v0.2.0/paper_v0.2.0-beta.md` | v0.2.0-beta paper (Markdown, 480 lines) |
+| `v0.2.0/paper_v0.2.0-beta.pdf` | v0.2.0-beta paper (PDF, 11 pages) |
 | `AsPredicted #330842.pdf` | Pre-registration record |
 
 ## OSF registration (root)
