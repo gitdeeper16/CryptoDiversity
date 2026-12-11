@@ -2,7 +2,7 @@
 
 **CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis**
 
-Version: 0.3.0
+Version: 0.4.0
 Date: 2026-12-11
 
 ---
@@ -14,10 +14,10 @@ Date: 2026-12-11
 | `__init__.py` | Package entry point |
 | `taxonomy.py` | Families, algorithms, functional bindings |
 | `config.py` | Dataclasses, `load_config`, `ConfigFormatError` |
-| `validate.py` | Semantic validation (17 v0.1.0 + 5 v0.2.0-beta + 7 v0.3.0 error codes) |
-| `metrics.py` | HHI, Impact, Exposure, ImplImpact, Impact_B+, Impact_min, Impact_max |
-| `report.py` | `Report`, `analyze`, `analyze_checked`, `UncertaintyBounds` |
-| `cli.py` | CLI: validate, analyze, analyze-dir, --scenario, --with-bounds |
+| `validate.py` | Semantic validation (17 v0.1.0 + 5 v0.2.0-beta + 7 v0.3.0 + 3 v0.4.0 error codes) |
+| `metrics.py` | HHI, Impact, Exposure, ImplImpact, Impact_B+, Impact_min, Impact_max, Impact_corr |
+| `report.py` | `Report`, `analyze`, `analyze_checked`, `UncertaintyBounds`, `CorrelationBounds` |
+| `cli.py` | CLI: validate, analyze, analyze-dir, --scenario, --with-bounds, --with-correlation |
 
 ## Tests (tests/)
 
@@ -41,7 +41,10 @@ Date: 2026-12-11
 | `test_uncertainty_metrics.py` | Impact_min, Impact_max | 16 |
 | `test_uncertainty_report.py` | UncertaintyBounds in Report/CLI | 12 |
 | `test_v3_regression.py` | v0.3.0 regression | 90 |
-| **Total** | | **387** |
+| `test_correlation_validation.py` | v0.4.0 schema + validation | 12 |
+| `test_correlation_metrics.py` | v0.4.0 metrics | 9 |
+| `test_v4_regression.py` | v0.4.0 regression | 21 |
+| **Total** | | **458** |
 
 ## Fixtures (tests/fixtures/configs/)
 
@@ -73,6 +76,15 @@ Date: 2026-12-11
 - `uncertainty_valid.json`
 - `v3_full_gap.json`
 
+### v0.4.0 configurations (tests/fixtures/configs/v0.4.0/)
+- `corr_valid.json`
+- `corr_empty.json`
+- `corr_unknown_dep.json`
+- `corr_overlap.json`
+- `corr_no_groups.json`
+- `v401_A.json`
+- `v401_B.json`
+
 ### Invalid configurations (tests/fixtures/configs/invalid/)
 14 files exercising the v0.1.0 validation error codes.
 
@@ -88,6 +100,7 @@ Date: 2026-12-11
 | `run_d006_shared_deps.py` | D-006: Shared Dependency Failure |
 | `run_beta05_d006.py` | BETA-05: D-006 in dependency-aware engine |
 | `run_v3_full_gap.py` | V3-05: full 0-to-1 uncertainty gap |
+| `run_v4_01.py` | V4-01: independent vs correlated (0.5 -> 1.0) |
 
 ## Reports (reports/)
 
@@ -102,6 +115,7 @@ Date: 2026-12-11
 | `d006_frozen.md` + `d006_summary.json` | D-006 frozen record (v0.2.0) |
 | `beta05_summary.json` | BETA-05 engine results |
 | `v3_full_gap.json` | V3-05 full 0-to-1 gap results |
+| `v4_01_A.json` + `v4_01_B.json` + `v4_01_summary.json` | V4-01 experiment records |
 
 ## Documentation (docs/)
 
@@ -120,6 +134,9 @@ Date: 2026-12-11
 | `v0.3.0/dependency_uncertainty_spec.md` | v0.3.0 specification (438 lines) |
 | `v0.3.0/paper_v0.3.0.md` | v0.3.0 paper (Markdown, 468 lines) |
 | `v0.3.0/paper_v0.3.0.pdf` | v0.3.0 paper (PDF, 10 pages) |
+| `v0.4.0/dependency_correlation_spec.md` | v0.4.0 specification (369 lines) |
+| `v0.4.0/paper_v0.4.0.md` | v0.4.0 paper (Markdown, 325 lines) |
+| `v0.4.0/paper_v0.4.0.pdf` | v0.4.0 paper (PDF) |
 | `AsPredicted #330842.pdf` | Pre-registration record |
 
 ## OSF registration (root)
@@ -145,8 +162,11 @@ Date: 2026-12-11
 
 | Resource | Identifier |
 |----------|-----------|
+| Zenodo (v0.4.0) | [10.5281/zenodo.25082790](https://doi.org/10.5281/zenodo.25082790) |
 | Zenodo (v0.3.0) | [10.5281/zenodo.25081572](https://doi.org/10.5281/zenodo.25081572) |
+| Zenodo (v0.2.0-beta) | [10.5281/zenodo.25080175](https://doi.org/10.5281/zenodo.25080175) |
 | Zenodo (v0.1.0) | [10.5281/zenodo.25034665](https://doi.org/10.5281/zenodo.25034665) |
+| Zenodo (all versions) | [10.5281/zenodo.25034664](https://doi.org/10.5281/zenodo.25034664) |
 | Figshare | [10.6084/m9.figshare.35273260](https://doi.org/10.6084/m9.figshare.35273260) |
 | OSF | [10.17605/OSF.IO/PJ7XE](https://doi.org/10.17605/OSF.IO/PJ7XE) |
 | AsPredicted | [#330,842](https://aspredicted.org/vp7qa4.pdf) |
