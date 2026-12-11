@@ -1,0 +1,59 @@
+{
+  "id": "D005_B",
+  "description": "D-005: shared implementation, some components have full alternatives, some do not",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "primary KEM",
+      "implementation": "Lib-A",
+      "requirements": [
+        {
+          "function": "kem",
+          "primary": ["ML-KEM"],
+          "substitutes": [],
+          "implementation_paths": [
+            {"algorithm": "ML-KEM", "implementation": "Lib-A"},
+            {"algorithm": "ML-KEM", "implementation": "Lib-B"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "primary KEM",
+      "implementation": "Lib-A",
+      "requirements": [
+        {
+          "function": "kem",
+          "primary": ["ML-KEM"],
+          "substitutes": [],
+          "implementation_paths": [
+            {"algorithm": "ML-KEM", "implementation": "Lib-A"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "primary_requirement": "sig",
+      "primary_family": "LAT",
+      "primary_family_rationale": "primary SIG",
+      "implementation": "Lib-A",
+      "requirements": [
+        {
+          "function": "sig",
+          "primary": ["ML-DSA"],
+          "substitutes": [],
+          "implementation_paths": [
+            {"algorithm": "ML-DSA", "implementation": "Lib-A"},
+            {"algorithm": "ML-DSA", "implementation": "Lib-C"}
+          ]
+        }
+      ]
+    }
+  ]
+}

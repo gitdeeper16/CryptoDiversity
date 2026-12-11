@@ -83,6 +83,27 @@ still loses capability (AND semantics confirmed).
 
 ---
 
+## D-005 — Total Implementation Failure: Model Boundary Analysis (v0.2.0)
+
+**Status:** CLOSED (v0.2.0-alpha)
+**Focus:** Boundaries of the total-failure assumption; shared
+implementation across components with and without alternatives.
+**Sample:** 3 configurations (D005_A, D005_B, D005_C).
+
+**Files:**
+- [`d005_frozen.md`](d005_frozen.md)
+- [`d005_summary.json`](d005_summary.json)
+
+**Key finding:** Under total failure of a shared implementation,
+Exposure can remain 1.0 while Impact_B falls below 1.0, because some
+components have complete alternatives and others do not. The AND
+semantics across requirements is confirmed at the multi-requirement
+level. The model does not represent partial implementation failure or
+shared dependencies between implementations; these are documented
+limits.
+
+---
+
 ## Generalization limits
 
 All results in this directory apply **only** to the 18 synthetic

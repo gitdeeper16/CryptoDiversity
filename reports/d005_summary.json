@@ -1,0 +1,63 @@
+{
+  "D005_A": {
+    "n_components": 2,
+    "exposures": {
+      "Lib-A": 1.0
+    },
+    "impacts": {
+      "Lib-A": 1.0
+    },
+    "resiliences": {
+      "Lib-A": 0.0
+    },
+    "incapable_components": {
+      "Lib-A": [
+        "A",
+        "B"
+      ]
+    },
+    "report_resilience": {
+      "Lib-A": 0.0
+    }
+  },
+  "D005_B": {
+    "n_components": 3,
+    "exposures": {
+      "Lib-A": 1.0
+    },
+    "impacts": {
+      "Lib-A": 0.3333333333333333
+    },
+    "resiliences": {
+      "Lib-A": 0.6666666666666667
+    },
+    "incapable_components": {
+      "Lib-A": [
+        "B"
+      ]
+    },
+    "report_resilience": {
+      "Lib-A": 0.6666666666666667
+    }
+  },
+  "D005_C": {
+    "n_components": 1,
+    "exposures": {
+      "Lib-A": 1.0
+    },
+    "impacts": {
+      "Lib-A": 1.0
+    },
+    "resiliences": {
+      "Lib-A": 0.0
+    },
+    "incapable_components": {
+      "Lib-A": [
+        "A"
+      ]
+    },
+    "report_resilience": {
+      "Lib-A": 0.0
+    }
+  }
+}
