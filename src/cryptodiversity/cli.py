@@ -134,7 +134,11 @@ def cmd_analyze(args) -> int:
             _print_errors(scenario_errors)
             return 1
 
-    report = analyze(cfg, scenario=scenario, with_bounds=args.with_bounds)
+    report = analyze(
+        cfg, scenario=scenario,
+        with_bounds=args.with_bounds,
+        with_correlation=args.with_correlation,
+    )
     json_str = report_to_json(report, pretty=args.pretty)
 
     if args.out_json:
@@ -223,6 +227,8 @@ def build_parser() -> argparse.ArgumentParser:
                             help="Path to a failure scenario JSON file")
     sp_analyze.add_argument("--with-bounds", action="store_true",
                             help="Include Impact_min and Impact_max (v0.3.0)")
+    sp_analyze.add_argument("--with-correlation", action="store_true",
+                            help="Include correlation group impacts (requires correlation_groups)")
     sp_analyze.add_argument("--pretty", action="store_true", help="Indented JSON output")
     sp_analyze.set_defaults(func=cmd_analyze)
 

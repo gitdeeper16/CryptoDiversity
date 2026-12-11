@@ -139,6 +139,7 @@ def analyze(
     config: Configuration,
     scenario: Optional[Scenario] = None,
     with_bounds: bool = False,
+    with_correlation: bool = False,
 ) -> Report:
     """Full analysis. Requires a valid config.
 
@@ -228,7 +229,7 @@ def analyze(
                 incapable_max=list(bounds_result["incapable_max"]),
             )
     correlation = None
-    if config.correlation_groups:
+    if with_correlation and config.correlation_groups:
         corr_raw = compute_impact_corr_all(config)
         correlation = CorrelationBounds(
             per_group=[
