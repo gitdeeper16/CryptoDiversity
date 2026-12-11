@@ -11,9 +11,9 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict, dataclass, field
-from typing import Any, Dict, List, Union
+from typing import Any, Dict, List, Optional, Union
 
-from .config import Configuration, ValidationError
+from .config import Configuration, Scenario, ValidationError
 from .metrics import (
     compute_all_impl_exposures,
     compute_all_impl_impacts,
@@ -93,11 +93,26 @@ _WARNING_NO_ALT_IMPL = (
 )
 
 
-def analyze(config: Configuration) -> Report:
+def analyze(
+    config: Configuration,
+    scenario: Optional[Scenario] = None,
+) -> Report:
     """Full analysis. Requires a valid config.
+
+    If `scenario` is provided, it is validated against the config
+    before analysis. If validation fails, a ValueError is raised.
 
     Caller must call validate_config() first (or use analyze_checked).
     """
+    if scenario is not None:
+        from .validate import validate_scenario
+        scenario_errors = validate_scenario(config, scenario)
+        if scenario_errors:
+            raise ValueError(
+                f"Invalid failure scenario: "
+                f"{[e.code for e in scenario_errors]}"
+            )
+
     hhi = compute_hhi(config)
     impacts_raw = compute_all_impacts(config)
     exposures_raw = compute_all_impl_exposures(config)

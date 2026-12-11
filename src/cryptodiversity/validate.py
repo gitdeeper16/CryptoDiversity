@@ -352,3 +352,75 @@ def _validate_implementation_dependencies(
                 ))
             else:
                 seen.add(dep)
+
+
+def validate_scenario(
+    config: Configuration,
+    scenario: Scenario,
+) -> List[ValidationError]:
+    """Validate a failure scenario against a valid configuration.
+
+    Caller must validate the configuration first (validate_config).
+    This function assumes the configuration is semantically valid.
+    """
+    errors: List[ValidationError] = []
+
+    # Collect known names
+    used_implementations = {c.implementation for c in config.components}
+    declared_dependencies: set = set()
+    for dep_list in config.implementation_dependencies.values():
+        declared_dependencies.update(dep_list)
+
+    # --- failed_implementations ---
+    for j, name in enumerate(scenario.failed_implementations):
+        loc = f"scenario.failed_implementations[{j}]"
+        if not isinstance(name, str):
+            errors.append(ValidationError(
+                code="FAILURE_SCENARIO_NON_STRING",
+                message=f"Implementation name must be a string, "
+                        f"got {type(name).__name__}",
+                location=loc,
+            ))
+            continue
+        if not name or not name.strip():
+            errors.append(ValidationError(
+                code="FAILURE_SCENARIO_EMPTY_NAME",
+                message="Implementation name must not be empty",
+                location=loc,
+            ))
+            continue
+        if name not in used_implementations:
+            errors.append(ValidationError(
+                code="FAILURE_SCENARIO_UNKNOWN_IMPLEMENTATION",
+                message=f"Unknown implementation {name!r}; "
+                        f"known: {sorted(used_implementations)}",
+                location=loc,
+            ))
+
+    # --- failed_dependencies ---
+    for j, name in enumerate(scenario.failed_dependencies):
+        loc = f"scenario.failed_dependencies[{j}]"
+        if not isinstance(name, str):
+            errors.append(ValidationError(
+                code="FAILURE_SCENARIO_NON_STRING",
+                message=f"Dependency name must be a string, "
+                        f"got {type(name).__name__}",
+                location=loc,
+            ))
+            continue
+        if not name or not name.strip():
+            errors.append(ValidationError(
+                code="FAILURE_SCENARIO_EMPTY_NAME",
+                message="Dependency name must not be empty",
+                location=loc,
+            ))
+            continue
+        if name not in declared_dependencies:
+            errors.append(ValidationError(
+                code="FAILURE_SCENARIO_UNKNOWN_DEPENDENCY",
+                message=f"Unknown dependency {name!r}; "
+                        f"declared: {sorted(declared_dependencies)}",
+                location=loc,
+            ))
+
+    return errors

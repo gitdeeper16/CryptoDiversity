@@ -73,6 +73,16 @@ class ValidationError:
     location: str
 
 
+@dataclass
+class Scenario:
+    """A failure scenario for analysis.
+
+    Both lists are optional. Missing lists are treated as empty.
+    """
+    failed_implementations: List[str] = field(default_factory=list)
+    failed_dependencies: List[str] = field(default_factory=list)
+
+
 # ---------------------------------------------------------------------------
 # Exceptions
 # ---------------------------------------------------------------------------
