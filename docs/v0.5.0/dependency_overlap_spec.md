@@ -3,7 +3,7 @@
 **Version:** 0.5.0
 **Status:** Draft
 **Date:** 2026-12-11
-**DOI (this version):** 10.5281/zenodo.XXXXXXX (to be reserved)
+**DOI (this version):** 10.5281/zenodo.25087474
 **Builds on:** v0.4.0 (Dependency Correlation, DOI 10.5281/zenodo.25082790)
 
 ---

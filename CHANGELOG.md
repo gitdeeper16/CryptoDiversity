@@ -1,3 +1,42 @@
+## [0.5.0] - 2026-12-11
+
+### Added
+- **Overlapping Dependency Correlation** (v0.5.0 core feature).
+- Correlation groups may now overlap: a dependency may belong to more than one group.
+- `Impact_corr(g)`, `Impact_corr_max`, `Impact_corr(G)` operate on the larger input space.
+- V5-01 experiment: disjoint vs overlapping (representational gain 1/3 -> 2/3).
+- Spec: `docs/v0.5.0/dependency_overlap_spec.md` (336 lines).
+- New fixtures: `v501_disjoint.json`, `v501_overlap.json`.
+- New tests: `tests/test_v5_overlap.py` (11 tests).
+- New experiment script: `scripts/run_v5_01.py`.
+
+### Changed
+- `validate.py`: **removed** `E42_CORRELATION_GROUP_OVERLAP` (overlap is now legal).
+- `validate.py`: removed unused `seen_deps` dict.
+- Tests: `test_overlap_triggers_e42` -> `test_overlap_is_valid`.
+- Tests: `test_multiple_errors_reported` -> `test_overlap_does_not_trigger_e42`.
+- Tests: removed `test_e42_location`.
+- Test count: 458 -> 476.
+
+### Preserved
+- Full backward compatibility: v0.1.0-v0.4.0 configurations produce identical metrics in v0.5.0 when no overlap is declared.
+- No transitive closure: failure of a group affects only its members.
+- All v0.4.0 disjoint configurations produce identical results.
+
+### Test count
+- v0.4.0: 458 tests, 91% coverage.
+- v0.5.0: **476 tests, 91% coverage**.
+
+### V5-01 result
+- Disjoint: `Impact_corr(provider-stack)` = 1/3 (C only).
+- Overlapping: `Impact_corr(provider-stack)` = 2/3 (B, C).
+- `combined_impact` = 1.0 in both (union is same).
+- The representational gain is **1/3**, at the per-group level.
+
+### DOI
+- Zenodo (v0.5.0): 10.5281/zenodo.25087474
+- Builds on: v0.4.0 (10.5281/zenodo.25082790)
+
 ## [0.4.0] - 2026-12-11
 
 ### Added

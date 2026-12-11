@@ -2,7 +2,7 @@
 
 **CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis**
 
-Version: 0.4.0
+Version: 0.5.0
 Date: 2026-12-11
 
 ---
@@ -44,7 +44,7 @@ Date: 2026-12-11
 | `test_correlation_validation.py` | v0.4.0 schema + validation | 12 |
 | `test_correlation_metrics.py` | v0.4.0 metrics | 9 |
 | `test_v4_regression.py` | v0.4.0 regression | 21 |
-| **Total** | | **458** |
+| **Total** | | **476** |
 
 ## Fixtures (tests/fixtures/configs/)
 
@@ -163,6 +163,7 @@ Date: 2026-12-11
 | Resource | Identifier |
 |----------|-----------|
 | Zenodo (v0.4.0) | [10.5281/zenodo.25082790](https://doi.org/10.5281/zenodo.25082790) |
+| Zenodo (v0.5.0) | [10.5281/zenodo.25087474](https://doi.org/10.5281/zenodo.25087474) |
 | Zenodo (v0.3.0) | [10.5281/zenodo.25081572](https://doi.org/10.5281/zenodo.25081572) |
 | Zenodo (v0.2.0-beta) | [10.5281/zenodo.25080175](https://doi.org/10.5281/zenodo.25080175) |
 | Zenodo (v0.1.0) | [10.5281/zenodo.25034665](https://doi.org/10.5281/zenodo.25034665) |

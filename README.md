@@ -7,8 +7,9 @@
 
 *Beyond Algorithm Counting: measuring what algorithm counts miss*
 
-[![Version](https://img.shields.io/badge/Version-0.4.0-orange)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-0.5.0-orange)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://python.org)
+[![Zenodo DOI (v0.5.0)](https://img.shields.io/badge/Zenodo%20v0.5.0-10.5281%2Fzenodo.25087474-orange)](https://doi.org/10.5281/zenodo.25087474)
 [![Zenodo DOI (v0.4.0)](https://img.shields.io/badge/Zenodo%20v0.4.0-10.5281%2Fzenodo.25082790-orange)](https://doi.org/10.5281/zenodo.25082790)
 [![Zenodo DOI (v0.3.0)](https://img.shields.io/badge/Zenodo%20v0.3.0-10.5281%2Fzenodo.25081572-orange)](https://doi.org/10.5281/zenodo.25081572)
 [![Zenodo DOI (v0.1.0)](https://img.shields.io/badge/Zenodo%20v0.1.0-10.5281%2Fzenodo.25034665-blue)](https://doi.org/10.5281/zenodo.25034665)
@@ -17,20 +18,20 @@
 [![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FPJ7XE-purple)](https://doi.org/10.17605/OSF.IO/PJ7XE)
 [![PyPI](https://img.shields.io/badge/PyPI-cryptodiversity-blue?logo=pypi&logoColor=white)](https://pypi.org/project/cryptodiversity/)
 [![AsPredicted](https://img.shields.io/badge/AsPredicted-330842-blue)](https://aspredicted.org/vp7qa4.pdf)
-[![Tests](https://img.shields.io/badge/tests-458%20passed-brightgreen)](#testing-and-verification)
+[![Tests](https://img.shields.io/badge/tests-476%20passed-brightgreen)](#testing-and-verification)
 [![License: CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--8903--0029-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-8903-0029)
-[![Status](https://img.shields.io/badge/Status-v0.4.0%20current-brightgreen)](CHANGELOG.md)
+[![Status](https://img.shields.io/badge/Status-v0.5.0%20current-brightgreen)](CHANGELOG.md)
 
-[Paper v0.4.0 (PDF)](docs/v0.4.0/paper_v0.4.0.pdf) · [Paper v0.4.0 (Markdown)](docs/v0.4.0/paper_v0.4.0.md) · [Paper v0.3.0 (PDF)](docs/v0.3.0/paper_v0.3.0.pdf) · [Paper v0.3.0 (Markdown)](docs/v0.3.0/paper_v0.3.0.md) · [Paper v0.2.0-beta (PDF)](docs/v0.2.0/paper_v0.2.0-beta.pdf) · [Paper v0.2.0-beta (Markdown)](docs/v0.2.0/paper_v0.2.0-beta.md) · [Paper v0.2.0-alpha (PDF)](docs/v0.2.0/paper_v0.2.0.pdf) · [Paper v0.2.0-alpha (Markdown)](docs/v0.2.0/paper_v0.2.0.md) · [Paper v0.1.0 (PDF)](docs/paper_cryptodiversity_v0.1.0.pdf) · [Zenodo v0.4.0](https://doi.org/10.5281/zenodo.25082790) · [Zenodo v0.3.0](https://doi.org/10.5281/zenodo.25081572) · [Zenodo v0.2.0-beta](https://doi.org/10.5281/zenodo.25080175) · [Zenodo v0.1.0](https://doi.org/10.5281/zenodo.25034665) · [Zenodo (all versions)](https://doi.org/10.5281/zenodo.25034664) · [Figshare](https://doi.org/10.6084/m9.figshare.35273260) · [OSF](https://doi.org/10.17605/OSF.IO/PJ7XE) · [PyPI](https://pypi.org/project/cryptodiversity/) · [GitHub](https://github.com/gitdeeper16/CryptoDiversity) · [GitLab](https://gitlab.com/gitdeeper16/CryptoDiversity) · [Gitea](https://gitea.com/gitdeeper16/CryptoDiversity) · [Codeberg](https://codeberg.org/gitdeeper16/CryptoDiversity) · [Bitbucket](https://bitbucket.org/gitdeeper16/CryptoDiversity)
+[Paper v0.4.0 (PDF)](docs/v0.4.0/paper_v0.4.0.pdf) · [Paper v0.4.0 (Markdown)](docs/v0.4.0/paper_v0.4.0.md) · [Paper v0.3.0 (PDF)](docs/v0.3.0/paper_v0.3.0.pdf) · [Paper v0.3.0 (Markdown)](docs/v0.3.0/paper_v0.3.0.md) · [Paper v0.2.0-beta (PDF)](docs/v0.2.0/paper_v0.2.0-beta.pdf) · [Paper v0.2.0-beta (Markdown)](docs/v0.2.0/paper_v0.2.0-beta.md) · [Paper v0.2.0-alpha (PDF)](docs/v0.2.0/paper_v0.2.0.pdf) · [Paper v0.2.0-alpha (Markdown)](docs/v0.2.0/paper_v0.2.0.md) · [Paper v0.1.0 (PDF)](docs/paper_cryptodiversity_v0.1.0.pdf) · [Zenodo v0.5.0](https://doi.org/10.5281/zenodo.25087474) · [Zenodo v0.4.0](https://doi.org/10.5281/zenodo.25082790) · [Zenodo v0.3.0](https://doi.org/10.5281/zenodo.25081572) · [Zenodo v0.2.0-beta](https://doi.org/10.5281/zenodo.25080175) · [Zenodo v0.1.0](https://doi.org/10.5281/zenodo.25034665) · [Zenodo (all versions)](https://doi.org/10.5281/zenodo.25034664) · [Figshare](https://doi.org/10.6084/m9.figshare.35273260) · [OSF](https://doi.org/10.17605/OSF.IO/PJ7XE) · [PyPI](https://pypi.org/project/cryptodiversity/) · [GitHub](https://github.com/gitdeeper16/CryptoDiversity) · [GitLab](https://gitlab.com/gitdeeper16/CryptoDiversity) · [Gitea](https://gitea.com/gitdeeper16/CryptoDiversity) · [Codeberg](https://codeberg.org/gitdeeper16/CryptoDiversity) · [Bitbucket](https://bitbucket.org/gitdeeper16/CryptoDiversity)
 
 </div>
 
 ---
 
 > [!IMPORTANT]
-> **Status (v0.4.0, current):** v0.4.0 introduces **Dependency Correlation** — declared shared failure units and the **V4-01** experiment revealing the hidden resilience loss (0.5 -> 1.0). **458 automated tests passing** (91% coverage).
+> **Status (v0.5.0, current):** v0.5.0 introduces **Overlapping Dependency Correlation** — a dependency may belong to more than one shared failure unit. The **V5-01** experiment reveals a representational gain (1/3 -> 2/3) at the per-group level, with the same union impact. **476 automated tests passing** (91% coverage).
 >
 > **What exists (cumulative):**
 > - **v0.1.0:** D-001 (baseline HHI/Impact), D-002 (functional resilience), D-003 (Type B implementation concentration).
@@ -38,6 +39,7 @@
 > - **v0.2.0-beta:** Dependency-aware resilience, D-005 (total implementation failure), D-006 (shared dependencies), BETA-05.
 > - **v0.3.0:** Dependency uncertainty bounds (`Impact_min`/`Impact_max`), V3-05 (full 0-to-1 gap). Declared vs possible dependencies.
 > - **v0.4.0:** Dependency correlation. Declared shared failure units. V4-01 experiment (0.5 -> 1.0 hidden loss).
+> - **v0.5.0:** Overlapping dependency correlation. A dependency may belong to multiple shared failure units. V5-01 experiment (1/3 -> 2/3 per-group gain, union unchanged).
 > See [reports/README.md](reports/README.md) for scope, results, and limits.
 >
 > **What does not exist yet:** real institutional data, dependency *discovery* (only declared/possible lists), probabilities on possible dependencies, partial implementation failure, dynamic dependency changes, security independence proofs, composite security score, and scaling beyond 18 synthetic configurations. These are open research opportunities, not commitments.
