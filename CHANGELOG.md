@@ -1,3 +1,60 @@
+## [0.3.0] - 2026-12-11
+
+### Added
+
+- **Dependency Uncertainty** (v0.3.0 core feature).
+- `dependency_uncertainty` field in `Configuration`:
+  a per-implementation mapping with `declared` and `possible` lists.
+- `DependencyUncertaintyEntry` dataclass.
+- `Impact_min(d)` and `Impact_max(d)` metrics:
+  - `Impact_min`: impact under declared-only knowledge.
+  - `Impact_max`: impact under declared-plus-possible knowledge.
+- `UncertaintyBounds` dataclass in `Report`.
+- `analyze(config, scenario, with_bounds=False)`:
+  - `with_bounds=True` requires a scenario (ValueError otherwise).
+- CLI: `--with-bounds` flag on `analyze`.
+- 12 new error codes:
+  - `DEPENDENCY_UNCERTAINTY_INVALID_TYPE`
+  - `DEPENDENCY_UNCERTAINTY_UNKNOWN_IMPLEMENTATION`
+  - `DEPENDENCY_UNCERTAINTY_INVALID_SECTION`
+  - `DEPENDENCY_UNCERTAINTY_INVALID_LIST`
+  - `DEPENDENCY_UNCERTAINTY_INVALID_NAME`
+  - `DEPENDENCY_UNCERTAINTY_DUPLICATE`
+  - `DEPENDENCY_UNCERTAINTY_DECLARED_MISMATCH`
+- `scripts/run_v3_full_gap.py`: reproduces the 0-to-1 gap.
+- `reports/v3_full_gap.json`: engine results.
+- 100 new tests (V3-01 through V3-05).
+- Spec: `docs/v0.3.0/dependency_uncertainty_spec.md` (438 lines).
+- Paper: `docs/v0.3.0/paper_v0.3.0.md` + `.pdf` (10 pages).
+
+### Changed
+
+- `validate.py`: `validate_scenario` accepts possible dependencies.
+
+### Preserved
+
+- Full backward compatibility: v0.1.0, alpha, and beta configurations
+  produce identical metrics in v0.3.0 when no possible dependencies
+  are declared.
+- Regression invariant: `Impact_min = Impact_max = Impact_B+` when
+  every possible list is empty. Verified by 90 regression tests.
+- All 255 beta tests pass unchanged.
+
+### Test count
+
+- v0.1.0: 148 tests, 94% coverage.
+- v0.2.0-alpha: 169 tests, 94% coverage.
+- v0.2.0-beta: 255 tests, 91% coverage.
+- v0.3.0: **387 tests, 91% coverage**.
+
+### V3-05 result
+
+- Full 0-to-1 gap reproduced inside the engine.
+- `Impact_min = 0.0`, `Impact_max = 1.0`.
+- The gap is computable, not merely asserted.
+
+---
+
 ## [0.2.0-beta] - 2026-12-11
 
 ### Added

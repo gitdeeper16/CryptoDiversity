@@ -2,8 +2,8 @@
 
 **CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis**
 
-Version: 0.1.0
-Date: 2026-12-10
+Version: 0.3.0
+Date: 2026-12-11
 
 ---
 
@@ -14,10 +14,10 @@ Date: 2026-12-10
 | `__init__.py` | Package entry point |
 | `taxonomy.py` | Families, algorithms, functional bindings |
 | `config.py` | Dataclasses, `load_config`, `ConfigFormatError` |
-| `validate.py` | Semantic validation (17 error codes) |
-| `metrics.py` | HHI, Impact, Exposure, ImplImpact |
-| `report.py` | `Report`, `analyze`, `analyze_checked` |
-| `cli.py` | CLI: validate, analyze, analyze-dir |
+| `validate.py` | Semantic validation (17 v0.1.0 + 5 v0.2.0-beta + 7 v0.3.0 error codes) |
+| `metrics.py` | HHI, Impact, Exposure, ImplImpact, Impact_B+, Impact_min, Impact_max |
+| `report.py` | `Report`, `analyze`, `analyze_checked`, `UncertaintyBounds` |
+| `cli.py` | CLI: validate, analyze, analyze-dir, --scenario, --with-bounds |
 
 ## Tests (tests/)
 
@@ -36,8 +36,12 @@ Date: 2026-12-10
 | `test_scenario_metrics.py` | Dependency-aware metrics | 19 |
 | `test_report_scenario.py` | Scenario in Report | 8 |
 | `test_cli_scenario.py` | CLI --scenario | 6 |
-| `test_beta04_regression.py` | Regression tests | 28 |
-| **Total** | | **192** (plus parametrized variants: **255** total) |
+| `test_beta04_regression.py` | Beta regression tests | 28 |
+| `test_dependency_uncertainty.py` | v0.3.0 schema + validation | 13 |
+| `test_uncertainty_metrics.py` | Impact_min, Impact_max | 16 |
+| `test_uncertainty_report.py` | UncertaintyBounds in Report/CLI | 12 |
+| `test_v3_regression.py` | v0.3.0 regression | 90 |
+| **Total** | | **387** |
 
 ## Fixtures (tests/fixtures/configs/)
 
@@ -65,8 +69,12 @@ Date: 2026-12-10
 - `d006_b_shared.json`
 - `d006_c_third_independent.json`
 
+### v0.3.0 configurations (tests/fixtures/configs/v0.3.0/)
+- `uncertainty_valid.json`
+- `v3_full_gap.json`
+
 ### Invalid configurations (tests/fixtures/configs/invalid/)
-14 files exercising the validation error codes.
+14 files exercising the v0.1.0 validation error codes.
 
 ## Experiments (scripts/)
 
@@ -79,6 +87,7 @@ Date: 2026-12-10
 | `run_d005_total_failure.py` | D-005: Total Implementation Failure |
 | `run_d006_shared_deps.py` | D-006: Shared Dependency Failure |
 | `run_beta05_d006.py` | BETA-05: D-006 in dependency-aware engine |
+| `run_v3_full_gap.py` | V3-05: full 0-to-1 uncertainty gap |
 
 ## Reports (reports/)
 
@@ -92,6 +101,7 @@ Date: 2026-12-10
 | `d005_frozen.md` + `d005_summary.json` | D-005 frozen record (v0.2.0) |
 | `d006_frozen.md` + `d006_summary.json` | D-006 frozen record (v0.2.0) |
 | `beta05_summary.json` | BETA-05 engine results |
+| `v3_full_gap.json` | V3-05 full 0-to-1 gap results |
 
 ## Documentation (docs/)
 
@@ -99,14 +109,17 @@ Date: 2026-12-10
 |------|---------|
 | `crypto_taxonomy.md` | Families, algorithms, configurations, metrics |
 | `tool_spec.md` | API, CLI, validation, test plan |
-| `paper_cryptodiversity.md` | Draft paper |
+| `paper_cryptodiversity.md` | Draft paper (v0.1.0) |
 | `paper_cryptodiversity_v0.1.0.pdf` | Paper PDF (v0.1.0) |
-| `v0.2.0/implementation_paths_spec.md` | v0.2.0 specification |
-| `v0.2.0/paper_v0.2.0.md` | v0.2.0 paper (Markdown) |
-| `v0.2.0/paper_v0.2.0.pdf` | v0.2.0 paper (PDF, 14 pages) |
+| `v0.2.0/implementation_paths_spec.md` | v0.2.0-alpha specification |
+| `v0.2.0/paper_v0.2.0.md` | v0.2.0-alpha paper (Markdown) |
+| `v0.2.0/paper_v0.2.0.pdf` | v0.2.0-alpha paper (PDF, 14 pages) |
 | `v0.2.0/dependency_aware_resilience_spec.md` | v0.2.0-beta spec (715 lines) |
 | `v0.2.0/paper_v0.2.0-beta.md` | v0.2.0-beta paper (Markdown, 480 lines) |
 | `v0.2.0/paper_v0.2.0-beta.pdf` | v0.2.0-beta paper (PDF, 11 pages) |
+| `v0.3.0/dependency_uncertainty_spec.md` | v0.3.0 specification (438 lines) |
+| `v0.3.0/paper_v0.3.0.md` | v0.3.0 paper (Markdown, 468 lines) |
+| `v0.3.0/paper_v0.3.0.pdf` | v0.3.0 paper (PDF, 10 pages) |
 | `AsPredicted #330842.pdf` | Pre-registration record |
 
 ## OSF registration (root)
@@ -121,7 +134,7 @@ Date: 2026-12-10
 |------|---------|
 | `Figure_01_System_Model.png` | Framework overview |
 | `Figure_02_HHI_vs_Impact_Baseline.png` | D-001 |
-| `Figure_03_Count_vs_Diversity.png` | Count ≠ diversity |
+| `Figure_03_Count_vs_Diversity.png` | Count != diversity |
 | `Figure_04_HHI_vs_Impact_C6.png` | D-002 |
 | `Figure_05_Type_A_vs_Type_B.png` | Type A/B independence |
 | `Figure_06_Implementation_Exposure.png` | Type B detail |
@@ -132,7 +145,8 @@ Date: 2026-12-10
 
 | Resource | Identifier |
 |----------|-----------|
-| Zenodo | [10.5281/zenodo.25034665](https://doi.org/10.5281/zenodo.25034665) |
+| Zenodo (v0.3.0) | [10.5281/zenodo.25080175](https://doi.org/10.5281/zenodo.25080175) |
+| Zenodo (v0.1.0) | [10.5281/zenodo.25034665](https://doi.org/10.5281/zenodo.25034665) |
 | Figshare | [10.6084/m9.figshare.35273260](https://doi.org/10.6084/m9.figshare.35273260) |
 | OSF | [10.17605/OSF.IO/PJ7XE](https://doi.org/10.17605/OSF.IO/PJ7XE) |
 | AsPredicted | [#330,842](https://aspredicted.org/vp7qa4.pdf) |

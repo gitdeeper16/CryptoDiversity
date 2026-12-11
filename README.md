@@ -6,7 +6,7 @@
 
 *Beyond Algorithm Counting: measuring what algorithm counts miss*
 
-[![Version](https://img.shields.io/badge/Version-0.2.0--beta-orange)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-0.3.0-orange)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://python.org)
 [![Zenodo DOI (v0.1.0)](https://img.shields.io/badge/Zenodo%20v0.1.0-10.5281%2Fzenodo.25034665-blue)](https://doi.org/10.5281/zenodo.25034665)
 [![Zenodo DOI (v0.2.0-beta)](https://img.shields.io/badge/Zenodo%20v0.2.0--beta-10.5281%2Fzenodo.25080175-orange)](https://doi.org/10.5281/zenodo.25080175)
@@ -14,20 +14,20 @@
 [![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FPJ7XE-purple)](https://doi.org/10.17605/OSF.IO/PJ7XE)
 [![PyPI](https://img.shields.io/badge/PyPI-cryptodiversity-blue?logo=pypi&logoColor=white)](https://pypi.org/project/cryptodiversity/)
 [![AsPredicted](https://img.shields.io/badge/AsPredicted-330842-blue)](https://aspredicted.org/vp7qa4.pdf)
-[![Tests](https://img.shields.io/badge/tests-255%20passed-brightgreen)](#testing-and-verification)
+[![Tests](https://img.shields.io/badge/tests-387%20passed-brightgreen)](#testing-and-verification)
 [![License: CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--8903--0029-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-8903-0029)
 [![Status](https://img.shields.io/badge/Status-v0.1.0%20experimental%20scope%20closed-orange)](CHANGELOG.md)
 
-[Paper v0.2.0-beta (PDF)](docs/v0.2.0/paper_v0.2.0-beta.pdf) · [Paper v0.2.0-beta (Markdown)](docs/v0.2.0/paper_v0.2.0-beta.md) · [Paper v0.2.0-alpha (PDF)](docs/v0.2.0/paper_v0.2.0.pdf) · [Paper v0.2.0-alpha (Markdown)](docs/v0.2.0/paper_v0.2.0.md) · [Paper v0.1.0 (PDF)](docs/paper_cryptodiversity_v0.1.0.pdf) · [Zenodo v0.1.0](https://doi.org/10.5281/zenodo.25034665) · [Zenodo v0.2.0-beta](https://doi.org/10.5281/zenodo.25080175) · [Figshare](https://doi.org/10.6084/m9.figshare.35273260) · [OSF](https://doi.org/10.17605/OSF.IO/PJ7XE) · [PyPI](https://pypi.org/project/cryptodiversity/) · [GitHub](https://github.com/gitdeeper16/CryptoDiversity) · [GitLab](https://gitlab.com/gitdeeper16/CryptoDiversity) · [Gitea](https://gitea.com/gitdeeper16/CryptoDiversity) · [Codeberg](https://codeberg.org/gitdeeper16/CryptoDiversity) · [Bitbucket](https://bitbucket.org/gitdeeper16/CryptoDiversity)
+[Paper v0.3.0 (PDF)](docs/v0.3.0/paper_v0.3.0.pdf) · [Paper v0.3.0 (Markdown)](docs/v0.3.0/paper_v0.3.0.md) · [Paper v0.2.0-beta (PDF)](docs/v0.2.0/paper_v0.2.0-beta.pdf) · [Paper v0.2.0-beta (Markdown)](docs/v0.2.0/paper_v0.2.0-beta.md) · [Paper v0.2.0-alpha (PDF)](docs/v0.2.0/paper_v0.2.0.pdf) · [Paper v0.2.0-alpha (Markdown)](docs/v0.2.0/paper_v0.2.0.md) · [Paper v0.1.0 (PDF)](docs/paper_cryptodiversity_v0.1.0.pdf) · [Zenodo v0.1.0](https://doi.org/10.5281/zenodo.25034665) · [Zenodo v0.2.0-beta](https://doi.org/10.5281/zenodo.25080175) · [Figshare](https://doi.org/10.6084/m9.figshare.35273260) · [OSF](https://doi.org/10.17605/OSF.IO/PJ7XE) · [PyPI](https://pypi.org/project/cryptodiversity/) · [GitHub](https://github.com/gitdeeper16/CryptoDiversity) · [GitLab](https://gitlab.com/gitdeeper16/CryptoDiversity) · [Gitea](https://gitea.com/gitdeeper16/CryptoDiversity) · [Codeberg](https://codeberg.org/gitdeeper16/CryptoDiversity) · [Bitbucket](https://bitbucket.org/gitdeeper16/CryptoDiversity)
 
 </div>
 
 ---
 
 > [!IMPORTANT]
-> **Status (v0.2.0-alpha):** v0.1.0 is complete and published. v0.2.0-alpha adds **Path-Aware Implementation Resilience** and the **D-004** experiment, with **255 automated tests passing** (94% coverage).
+> **Status (v0.2.0-alpha):** v0.1.0 is complete and published. v0.2.0-alpha adds **Path-Aware Implementation Resilience** and the **D-004** experiment, with **387 automated tests passing** (94% coverage).
 >
 > **What exists in v0.1.0 (experimental scope, CLOSED):**
 > D-001 (baseline HHI/Impact), D-002 (functional resilience),
@@ -107,7 +107,7 @@ The two axes are structurally independent. Configurations with identical HHI can
 - A two-axis framework (Type A + Type B) for cryptographic dependency.
 - A taxonomy of 3 broad families, 6 operational algorithms, 6 function bindings.
 - Four metrics (HHI, Impact, Exposure, ImplImpact).
-- A Python package (`cryptodiversity` 0.1.0) with 255 tests.
+- A Python package (`cryptodiversity` 0.1.0) with 387 tests.
 - Three frozen experiments (D-001, D-002, D-003) on 18 synthetic configurations.
 - Six publication figures.
 
@@ -127,7 +127,7 @@ The two axes are structurally independent. Configurations with identical HHI can
 
 - Three experiments: D-001, D-002, D-003.
 - 18 synthetic configurations (10 baseline + 4 D-002 variants + 1 D-003 variant + 3 reused).
-- 255 automated tests passing.
+- 387 automated tests passing.
 
 **Analytical (computed, not measured)**
 
@@ -250,7 +250,7 @@ All figures are stored in `figures/`.
 | Metrics | HHI, Impact, Exposure, ImplImpact |
 | Failure model | Family failure = modeled scenario, not a claim |
 | Scope (Type B) | `whole_library` only in v0.1.0 |
-| Reproducibility | JSON records, 255 tests |
+| Reproducibility | JSON records, 387 tests |
 
 ## Experimental programme
 
@@ -274,7 +274,7 @@ See [reports/README.md](reports/README.md) for per-experiment results, frozen fi
 
 | Check | Result |
 |---|---|
-| Test suite | `255 / 255 passed` |
+| Test suite | `387 / 387 passed` |
 | Figure scripts | Deterministic (JSON records) |
 | Paper PDF | Generated from Markdown |
 | DOI | `10.5281/zenodo.25034665` |
@@ -404,7 +404,7 @@ CryptoDiversity/
 | D-001 | Executed (CLOSED) |
 | D-002 | Executed (CLOSED) |
 | D-003 | Executed (CLOSED) |
-| Automated tests | 255 / 255 passed |
+| Automated tests | 387 / 387 passed |
 | Figures 1 to 6 | Generated |
 | Paper (Markdown draft) | Written |
 | Pre-registration (AsPredicted #330,842) | Published |
@@ -412,7 +412,7 @@ CryptoDiversity/
 
 ```bash
 PYTHONPATH=src pytest tests/ -q
-# 255 passed
+# 387 passed
 ```
 
 ## What this repository does not claim
