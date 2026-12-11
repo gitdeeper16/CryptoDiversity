@@ -8,7 +8,8 @@
 
 [![Version](https://img.shields.io/badge/Version-0.2.0--beta-orange)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://python.org)
-[![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25034665-blue)](https://doi.org/10.5281/zenodo.25034665)
+[![Zenodo DOI (v0.1.0)](https://img.shields.io/badge/Zenodo%20v0.1.0-10.5281%2Fzenodo.25034665-blue)](https://doi.org/10.5281/zenodo.25034665)
+[![Zenodo DOI (v0.2.0-beta)](https://img.shields.io/badge/Zenodo%20v0.2.0--beta-10.5281%2Fzenodo.25080175-orange)](https://doi.org/10.5281/zenodo.25080175)
 [![Figshare DOI](https://img.shields.io/badge/Figshare-10.6084%2Fm9.figshare.35273260-blue)](https://doi.org/10.6084/m9.figshare.35273260)
 [![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FPJ7XE-purple)](https://doi.org/10.17605/OSF.IO/PJ7XE)
 [![PyPI](https://img.shields.io/badge/PyPI-cryptodiversity-blue?logo=pypi&logoColor=white)](https://pypi.org/project/cryptodiversity/)
@@ -19,7 +20,7 @@
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--8903--0029-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-8903-0029)
 [![Status](https://img.shields.io/badge/Status-v0.1.0%20experimental%20scope%20closed-orange)](CHANGELOG.md)
 
-[Paper v0.2.0-beta (PDF)](docs/v0.2.0/paper_v0.2.0-beta.pdf) · [Paper v0.2.0-beta (Markdown)](docs/v0.2.0/paper_v0.2.0-beta.md) · [Paper v0.2.0-alpha (PDF)](docs/v0.2.0/paper_v0.2.0.pdf) · [Paper v0.2.0-alpha (Markdown)](docs/v0.2.0/paper_v0.2.0.md) · [Paper v0.1.0 (PDF)](docs/paper_cryptodiversity_v0.1.0.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25034665) · [Figshare](https://doi.org/10.6084/m9.figshare.35273260) · [OSF](https://doi.org/10.17605/OSF.IO/PJ7XE) · [PyPI](https://pypi.org/project/cryptodiversity/) · [GitHub](https://github.com/gitdeeper16/CryptoDiversity) · [GitLab](https://gitlab.com/gitdeeper16/CryptoDiversity) · [Gitea](https://gitea.com/gitdeeper16/CryptoDiversity) · [Codeberg](https://codeberg.org/gitdeeper16/CryptoDiversity) · [Bitbucket](https://bitbucket.org/gitdeeper16/CryptoDiversity)
+[Paper v0.2.0-beta (PDF)](docs/v0.2.0/paper_v0.2.0-beta.pdf) · [Paper v0.2.0-beta (Markdown)](docs/v0.2.0/paper_v0.2.0-beta.md) · [Paper v0.2.0-alpha (PDF)](docs/v0.2.0/paper_v0.2.0.pdf) · [Paper v0.2.0-alpha (Markdown)](docs/v0.2.0/paper_v0.2.0.md) · [Paper v0.1.0 (PDF)](docs/paper_cryptodiversity_v0.1.0.pdf) · [Zenodo v0.1.0](https://doi.org/10.5281/zenodo.25034665) · [Zenodo v0.2.0-beta](https://doi.org/10.5281/zenodo.25080175) · [Figshare](https://doi.org/10.6084/m9.figshare.35273260) · [OSF](https://doi.org/10.17605/OSF.IO/PJ7XE) · [PyPI](https://pypi.org/project/cryptodiversity/) · [GitHub](https://github.com/gitdeeper16/CryptoDiversity) · [GitLab](https://gitlab.com/gitdeeper16/CryptoDiversity) · [Gitea](https://gitea.com/gitdeeper16/CryptoDiversity) · [Codeberg](https://codeberg.org/gitdeeper16/CryptoDiversity) · [Bitbucket](https://bitbucket.org/gitdeeper16/CryptoDiversity)
 
 </div>
 
