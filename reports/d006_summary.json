@@ -1,0 +1,53 @@
+{
+  "D006_A": {
+    "n_components": 1,
+    "exposures": {
+      "Lib-A": 1.0
+    },
+    "impact_alpha": {
+      "Lib-A": 0.0
+    },
+    "failed_dependency": null,
+    "impact_shared": null
+  },
+  "D006_B": {
+    "n_components": 1,
+    "exposures": {
+      "Lib-A": 1.0
+    },
+    "impact_alpha": {
+      "Lib-A": 0.0
+    },
+    "failed_dependency": "common-crypto-core",
+    "impact_shared": {
+      "implementation": "common-crypto-core",
+      "failed_implementations": [
+        "Lib-A",
+        "Lib-B"
+      ],
+      "impact": 1.0,
+      "incapable_components": [
+        "A"
+      ]
+    }
+  },
+  "D006_C": {
+    "n_components": 1,
+    "exposures": {
+      "Lib-A": 1.0
+    },
+    "impact_alpha": {
+      "Lib-A": 0.0
+    },
+    "failed_dependency": "common-crypto-core",
+    "impact_shared": {
+      "implementation": "common-crypto-core",
+      "failed_implementations": [
+        "Lib-A",
+        "Lib-B"
+      ],
+      "impact": 0.0,
+      "incapable_components": []
+    }
+  }
+}

@@ -104,6 +104,27 @@ limits.
 
 ---
 
+## D-006 — Shared Dependency Failure: Model Boundary Analysis (v0.2.0)
+
+**Status:** CLOSED (v0.2.0-alpha, analytical experiment)
+**Focus:** Limits of Apparent Implementation Resilience under shared
+transitive dependencies.
+**Sample:** 3 configurations (D006_A, D006_B, D006_C).
+
+**Files:**
+- [`d006_frozen.md`](d006_frozen.md)
+- [`d006_summary.json`](d006_summary.json)
+
+**Key finding:** The v0.2.0-alpha model treats implementation labels
+as independent. When two implementations share a declared transitive
+dependency, Apparent Implementation Resilience can disappear under
+Dependency-Aware analysis. In D006_B, Impact_alpha = 0.0 while
+Impact_shared = 1.0 (gap = 1.0). The gap is closed only when at
+least one implementation path is genuinely independent (D006_C).
+`Impact_shared` is an analytical estimate outside the released model.
+
+---
+
 ## Generalization limits
 
 All results in this directory apply **only** to the 18 synthetic

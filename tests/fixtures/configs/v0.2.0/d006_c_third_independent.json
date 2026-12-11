@@ -1,0 +1,25 @@
+{
+  "id": "D006_C",
+  "description": "D-006: Lib-A and Lib-B share a dependency; Lib-C is independent",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "primary KEM",
+      "implementation": "Lib-A",
+      "requirements": [
+        {
+          "function": "kem",
+          "primary": ["ML-KEM"],
+          "substitutes": [],
+          "implementation_paths": [
+            {"algorithm": "ML-KEM", "implementation": "Lib-A"},
+            {"algorithm": "ML-KEM", "implementation": "Lib-B"},
+            {"algorithm": "ML-KEM", "implementation": "Lib-C"}
+          ]
+        }
+      ]
+    }
+  ]
+}
