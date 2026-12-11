@@ -29,7 +29,7 @@ from __future__ import annotations
 
 from typing import Dict, List
 
-from .config import Component, Configuration
+from .config import Component, Configuration, ImplementationPath, Scenario
 from .taxonomy import ALGORITHMS, FAMILIES
 
 
@@ -235,3 +235,104 @@ def compute_all_impl_resiliences(
     """Resilience for every distinct implementation under the given scope."""
     impls = sorted({c.implementation for c in config.components})
     return [compute_impl_resilience(config, i, scope) for i in impls]
+
+
+# ---------------------------------------------------------------------------
+# v0.2.0-beta: Dependency-Aware Resilience
+# ---------------------------------------------------------------------------
+
+
+def _dependencies_of(config: Configuration, implementation: str) -> set:
+    """Return the declared dependency set for an implementation."""
+    return set(config.implementation_dependencies.get(implementation, []))
+
+
+def affected_implementations(
+    config: Configuration,
+    scenario: Scenario,
+) -> set:
+    """Return the set of implementation labels affected by a scenario.
+
+    Affected(i, d) :=
+        [ i in d.failed_implementations ]
+        OR
+        [ Dependencies(i) intersect d.failed_dependencies is non-empty ]
+    """
+    failed_impls = set(scenario.failed_implementations)
+    failed_deps = set(scenario.failed_dependencies)
+
+    all_impls = {c.implementation for c in config.components}
+    affected: set = set()
+    for impl in all_impls:
+        if impl in failed_impls:
+            affected.add(impl)
+        elif _dependencies_of(config, impl) & failed_deps:
+            affected.add(impl)
+    return affected
+
+
+def is_path_available(
+    config: Configuration,
+    scenario: Scenario,
+    path: ImplementationPath,
+) -> bool:
+    """Available(p, d) := not Affected(Implementation(p), d)."""
+    affected = affected_implementations(config, scenario)
+    return path.implementation not in affected
+
+
+def component_is_capable_under_scenario(
+    config: Configuration,
+    scenario: Scenario,
+    component: Component,
+) -> bool:
+    """Capable_B+(c, d) := AND over requirements of a non-affected path."""
+    affected = affected_implementations(config, scenario)
+    for r in component.requirements:
+        available = any(
+            p.implementation not in affected
+            for p in r.implementation_paths
+        )
+        if not available:
+            return False
+    return True
+
+
+def compute_impact_scenario(
+    config: Configuration,
+    scenario: Scenario,
+) -> Dict:
+    """Impact_B+(d) := fraction of components that lose capability."""
+    n = len(config.components)
+    if n == 0:
+        return {
+            "scenario": scenario,
+            "impact": 0.0,
+            "incapable_components": [],
+        }
+
+    incapable = [
+        c.id for c in config.components
+        if not component_is_capable_under_scenario(config, scenario, c)
+    ]
+    return {
+        "scenario": scenario,
+        "impact": len(incapable) / n,
+        "incapable_components": incapable,
+    }
+
+
+def compute_impact_alpha_as_scenario(
+    config: Configuration,
+    implementation: str,
+) -> Dict:
+    """Regression helper: Impact_B+(d) with only `implementation` named.
+
+    This must equal Impact_B(implementation). It is used in tests and
+    in the regression harness.
+    """
+    scenario = Scenario(
+        failed_implementations=[implementation],
+        failed_dependencies=[],
+    )
+    return compute_impact_scenario(config, scenario)
