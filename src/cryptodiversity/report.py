@@ -22,6 +22,7 @@ from .metrics import (
     compute_capable_under,
     compute_hhi,
     compute_impact_scenario,
+    compute_uncertainty_bounds,
 )
 from .taxonomy import TAXONOMY_STATUS, TAXONOMY_VERSION
 
@@ -70,6 +71,16 @@ class ScenarioImpact:
 
 
 @dataclass
+class UncertaintyBounds:
+    failed_implementations: List[str]
+    failed_dependencies: List[str]
+    impact_min: float
+    impact_max: float
+    incapable_min: List[str]
+    incapable_max: List[str]
+
+
+@dataclass
 class ComponentResult:
     id: str
     primary_family: str
@@ -85,6 +96,7 @@ class Report:
     implementation_impact: List[ImplementationImpact]
     implementation_resilience: List[ImplementationResilience]
     scenario_impact: Optional[ScenarioImpact]
+    uncertainty_bounds: Optional[UncertaintyBounds]
     component_results: List[ComponentResult]
     warnings: List[str]
     taxonomy_version: str
@@ -106,14 +118,24 @@ _WARNING_NO_ALT_IMPL = (
 def analyze(
     config: Configuration,
     scenario: Optional[Scenario] = None,
+    with_bounds: bool = False,
 ) -> Report:
     """Full analysis. Requires a valid config.
 
     If `scenario` is provided, it is validated against the config
     before analysis. If validation fails, a ValueError is raised.
 
+    If `with_bounds` is True, `scenario` is required and the report
+    includes `uncertainty_bounds` (v0.3.0).
+
     Caller must call validate_config() first (or use analyze_checked).
     """
+    if with_bounds and scenario is None:
+        raise ValueError(
+            "with_bounds=True requires a scenario; "
+            "call analyze(config, scenario, with_bounds=True)"
+        )
+
     if scenario is not None:
         from .validate import validate_scenario
         scenario_errors = validate_scenario(config, scenario)
@@ -166,6 +188,7 @@ def analyze(
     ]
 
     scenario_impact = None
+    uncertainty_bounds = None
     if scenario is not None:
         scenario_result = compute_impact_scenario(config, scenario)
         scenario_impact = ScenarioImpact(
@@ -174,6 +197,16 @@ def analyze(
             impact=scenario_result["impact"],
             incapable_components=list(scenario_result["incapable_components"]),
         )
+        if with_bounds:
+            bounds_result = compute_uncertainty_bounds(config, scenario)
+            uncertainty_bounds = UncertaintyBounds(
+                failed_implementations=list(scenario.failed_implementations),
+                failed_dependencies=list(scenario.failed_dependencies),
+                impact_min=bounds_result["impact_min"],
+                impact_max=bounds_result["impact_max"],
+                incapable_min=list(bounds_result["incapable_min"]),
+                incapable_max=list(bounds_result["incapable_max"]),
+            )
     component_results = [
         ComponentResult(
             id=c.id,
@@ -191,6 +224,7 @@ def analyze(
         implementation_impact=implementation_impact,
         implementation_resilience=implementation_resilience,
         scenario_impact=scenario_impact,
+        uncertainty_bounds=uncertainty_bounds,
         component_results=component_results,
         warnings=[_WARNING_NO_ALT_IMPL],
         taxonomy_version=TAXONOMY_VERSION,
@@ -263,6 +297,18 @@ def report_to_dict(report: Report) -> Dict[str, Any]:
             if report.scenario_impact is not None
             else None
         ),
+        "uncertainty_bounds": (
+            {
+                "failed_implementations": report.uncertainty_bounds.failed_implementations,
+                "failed_dependencies": report.uncertainty_bounds.failed_dependencies,
+                "impact_min": report.uncertainty_bounds.impact_min,
+                "impact_max": report.uncertainty_bounds.impact_max,
+                "incapable_min": report.uncertainty_bounds.incapable_min,
+                "incapable_max": report.uncertainty_bounds.incapable_max,
+            }
+            if report.uncertainty_bounds is not None
+            else None
+        ),
         "component_results": [
             {
                 "id": cr.id,
@@ -309,4 +355,11 @@ def report_to_csv_rows(report: Report) -> List[Dict[str, Any]]:
         rows.append({"config_id": cid, "metric": "scenario_impact",
                      "key": "scenario",
                      "value": report.scenario_impact.impact})
+    if report.uncertainty_bounds is not None:
+        rows.append({"config_id": cid, "metric": "impact_min",
+                     "key": "scenario",
+                     "value": report.uncertainty_bounds.impact_min})
+        rows.append({"config_id": cid, "metric": "impact_max",
+                     "key": "scenario",
+                     "value": report.uncertainty_bounds.impact_max})
     return rows

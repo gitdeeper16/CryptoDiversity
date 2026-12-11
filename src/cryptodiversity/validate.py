@@ -377,10 +377,20 @@ def validate_scenario(
     errors: List[ValidationError] = []
 
     # Collect known names
-    used_implementations = {c.implementation for c in config.components}
-    declared_dependencies: set = set()
+    used_implementations: set = set()
+    for c in config.components:
+        used_implementations.add(c.implementation)
+        for r in c.requirements:
+            for path in r.implementation_paths:
+                used_implementations.add(path.implementation)
+
+    # Known dependencies: declared (beta) + possible (v0.3.0)
+    known_dependencies: set = set()
     for dep_list in config.implementation_dependencies.values():
-        declared_dependencies.update(dep_list)
+        known_dependencies.update(dep_list)
+    for entry in config.dependency_uncertainty.values():
+        known_dependencies.update(entry.declared)
+        known_dependencies.update(entry.possible)
 
     # --- failed_implementations ---
     for j, name in enumerate(scenario.failed_implementations):
@@ -426,11 +436,11 @@ def validate_scenario(
                 location=loc,
             ))
             continue
-        if name not in declared_dependencies:
+        if name not in known_dependencies:
             errors.append(ValidationError(
                 code="FAILURE_SCENARIO_UNKNOWN_DEPENDENCY",
                 message=f"Unknown dependency {name!r}; "
-                        f"declared: {sorted(declared_dependencies)}",
+                        f"known (declared or possible): {sorted(known_dependencies)}",
                 location=loc,
             ))
 

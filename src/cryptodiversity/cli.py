@@ -134,7 +134,7 @@ def cmd_analyze(args) -> int:
             _print_errors(scenario_errors)
             return 1
 
-    report = analyze(cfg, scenario=scenario)
+    report = analyze(cfg, scenario=scenario, with_bounds=args.with_bounds)
     json_str = report_to_json(report, pretty=args.pretty)
 
     if args.out_json:
@@ -221,6 +221,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp_analyze.add_argument("--out-csv", default=None, help="Write CSV to this path")
     sp_analyze.add_argument("--scenario", default=None,
                             help="Path to a failure scenario JSON file")
+    sp_analyze.add_argument("--with-bounds", action="store_true",
+                            help="Include Impact_min and Impact_max (v0.3.0)")
     sp_analyze.add_argument("--pretty", action="store_true", help="Indented JSON output")
     sp_analyze.set_defaults(func=cmd_analyze)
 
