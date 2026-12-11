@@ -1,3 +1,84 @@
+## [0.4.0] - 2026-12-11
+
+### Added
+
+- **Dependency Correlation** (v0.4.0 core feature).
+- `correlation_groups` field in `Configuration`:
+  a per-group mapping from group name to a list of dependency names.
+  A correlation group declares a shared failure unit: if the group
+  fails, all member dependencies are modeled as failing simultaneously.
+- `CorrelationGroupImpact` dataclass in `Report`:
+  per-group impact, failed dependencies, and incapable components.
+- `CorrelationBounds` dataclass in `Report`:
+  per-group impacts, `Impact_corr_max`, `Impact_corr(G)`, and
+  `combined_incapable`.
+- `Impact_corr(g)` metric: impact of a single correlation group
+  failing as a unit.
+- `Impact_corr_max` metric: maximum single-group impact.
+- `Impact_corr(G)` metric: combined impact of all declared groups
+  failing simultaneously.
+- `compute_impact_corr(config, group)` in `metrics.py`.
+- `compute_impact_corr_all(config)` in `metrics.py`.
+- `analyze(config, scenario=None, with_bounds=False, with_correlation=False)`:
+  - `with_correlation=True` computes `Report.correlation` when
+    `correlation_groups` is present.
+  - Default is `False` (opt-in, unchanged behavior from v0.3.0).
+- CLI: `--with-correlation` flag on `analyze` command.
+- 3 new error codes:
+  - `E40_CORRELATION_GROUP_EMPTY`
+  - `E41_CORRELATION_GROUP_UNKNOWN_DEP`
+  - `E42_CORRELATION_GROUP_OVERLAP`
+- `scripts/run_v4_01.py`: reproduces V4-01 (independent vs correlated).
+- `reports/v4_01_A.json`: independent configuration (no groups).
+- `reports/v4_01_B.json`: correlated configuration (one shared unit).
+- `reports/v4_01_summary.json`: experiment summary and gap.
+- 9 new tests in `tests/test_correlation_metrics.py` (V4-03).
+- 21 regression tests in `tests/test_v4_regression.py` (V4-05).
+- Spec: `docs/v0.4.0/dependency_correlation_spec.md` (369 lines).
+- Paper: `docs/v0.4.0/paper_v0.4.0.md` + `.pdf` (325 lines).
+
+### Changed
+
+- `validate.py`: `validate_config` calls `_validate_correlation_groups`.
+- `report.py`: `analyze` gains `with_correlation` parameter.
+- `report.py`: `report_to_dict` includes `correlation` block when present.
+- `cli.py`: `--with-correlation` flag added to `analyze`.
+- `pyproject.toml`: version `0.3.0` -> `0.4.0`, DOI `25081572` -> `25082790`.
+- Test count: 388 -> 458.
+
+### Preserved
+
+- Full backward compatibility: v0.1.0, alpha, beta, and v0.3.0
+  configurations produce identical metrics in v0.4.0 when no
+  `correlation_groups` are declared.
+- Regression invariant verified: `analyze(config)` with default
+  parameters sets `Report.correlation = None`.
+- All 388 v0.1.0-v0.3.0 tests pass unchanged.
+
+### Test count
+
+- v0.1.0: 148 tests, 94% coverage.
+- v0.2.0-alpha: 169 tests, 94% coverage.
+- v0.2.0-beta: 255 tests, 91% coverage.
+- v0.3.0: 388 tests, 91% coverage.
+- v0.4.0: **458 tests, 91% coverage**.
+
+### V4-01 result
+
+- Configuration A (independent): `correlation = None`.
+  Independent upper bound for a single failure = 0.5.
+- Configuration B (correlated): `correlation.max_impact = 1.0`,
+  `max_group = shared-runtime`.
+  Correlated upper bound for the same failure = 1.0.
+- Hidden resilience loss: **0.5**. Computable, not merely asserted.
+
+### DOI
+
+- Zenodo (v0.4.0, reserved): 10.5281/zenodo.25082790
+- Builds on: v0.3.0 (10.5281/zenodo.25081572)
+
+---
+
 ## [0.3.0] - 2026-12-11
 
 ### Added
@@ -13,7 +94,7 @@
 - `analyze(config, scenario, with_bounds=False)`:
   - `with_bounds=True` requires a scenario (ValueError otherwise).
 - CLI: `--with-bounds` flag on `analyze`.
-- 12 new error codes:
+- 7 new error codes:
   - `DEPENDENCY_UNCERTAINTY_INVALID_TYPE`
   - `DEPENDENCY_UNCERTAINTY_UNKNOWN_IMPLEMENTATION`
   - `DEPENDENCY_UNCERTAINTY_INVALID_SECTION`
@@ -45,13 +126,18 @@
 - v0.1.0: 148 tests, 94% coverage.
 - v0.2.0-alpha: 169 tests, 94% coverage.
 - v0.2.0-beta: 255 tests, 91% coverage.
-- v0.3.0: **387 tests, 91% coverage**.
+- v0.3.0: **388 tests, 91% coverage**.
 
 ### V3-05 result
 
 - Full 0-to-1 gap reproduced inside the engine.
 - `Impact_min = 0.0`, `Impact_max = 1.0`.
 - The gap is computable, not merely asserted.
+
+### DOI
+
+- Zenodo (v0.3.0): 10.5281/zenodo.25081572
+- Builds on: v0.2.0-beta (10.5281/zenodo.25080175)
 
 ---
 
@@ -123,6 +209,10 @@
 The Apparent vs Dependency-Aware gap is now computable inside the
 engine.
 
+### DOI
+
+- Zenodo (v0.2.0-beta): 10.5281/zenodo.25080175
+
 ---
 
 ## [0.2.0-alpha] - 2026-12-10
@@ -169,9 +259,7 @@ engine.
 - v0.1.0: 148 tests, 94% coverage.
 - v0.2.0-alpha: **169 tests, 94% coverage**.
 
----
-
-### D-004: Alternative Implementation Paths
+### D-004
 
 - Three configurations: D004_A (single path), D004_B (two paths),
   D004_C (KEM alt, SIG no alt).
@@ -181,7 +269,7 @@ engine.
 - Frozen record: `reports/d004_frozen.md`.
 - Results: `reports/d004_summary.json`.
 
-### D-005: Total Implementation Failure
+### D-005
 
 - Three configurations: D005_A (reference), D005_B (shared impl,
   partial alternatives), D005_C (multi-requirement AND).
@@ -191,7 +279,7 @@ engine.
 - Frozen record: `reports/d005_frozen.md`.
 - Results: `reports/d005_summary.json`.
 
-### D-006: Shared Dependency Failure
+### D-006
 
 - Three configurations: D006_A (independent), D006_B (shared
   dependency), D006_C (third independent path).
@@ -208,9 +296,12 @@ engine.
 - `docs/v0.2.0/paper_v0.2.0.pdf` — 14 pages, generated via pandoc +
   weasyprint.
 
+---
+
 ## [Unreleased]
 
 ### Experimental series D-001 .. D-003 (CLOSED)
+
 - D-001 (Baseline HHI/Impact on C1-C10): 10/10 PASS. Frozen.
 - D-002 (Functional Resilience under Substitute Diversity): HHI
   constant, Impact varies with substitute family. Frozen.
@@ -218,6 +309,7 @@ engine.
   = Impact numerically in v0.1.0 (modeling assumption). Frozen.
 
 ### Added
+
 - `docs/crypto_taxonomy.md` — families, algorithms, configurations,
   metrics (v0.1.0-draft).
 - `docs/tool_spec.md` — API, CLI, validation, test plan
@@ -234,21 +326,28 @@ engine.
 - `.gitignore` — Python, testing, backups, temp.
 
 ### Configuration
+
 - 10 baseline configurations (C1-C10).
 - 4 D-002 variants (C6_0, C6_1, C6_2, C6_3).
 - 1 D-003 variant (C9_var).
 - 14 invalid fixtures.
 
 ### Metrics
+
 - Type A: HHI (Primary-Family Concentration), Family Failure Impact.
 - Type B: Implementation Exposure, Implementation Failure Impact
   (whole_library scope in v0.1.0).
 
 ### DOI
+
 - Zenodo: 10.5281/zenodo.25034665
 
 ### Status
+
 EXPERIMENTALLY COMPLETE (v0.1.0 experimental scope closed).
 
-## [v0.0.1] — 2026-12-10
+---
+
+## [v0.0.1] - 2026-12-10
+
 - Initial design phase (taxonomy + tool spec).
