@@ -218,6 +218,9 @@ def _validate_requirement(
     for k, a in enumerate(r.substitutes):
         _validate_algorithm_use(a, r.function, f"{loc}.substitutes[{k}]", errors)
 
+    # v0.2.0: validate implementation_paths
+    _validate_implementation_paths(r, loc, errors)
+
 
 def _validate_algorithm_use(
     name: str,
@@ -242,3 +245,66 @@ def _validate_algorithm_use(
                     f"{sorted(ALGORITHMS[name].supported_functions)}",
             location=loc,
         ))
+
+
+def _validate_implementation_paths(
+    r: Requirement,
+    loc: str,
+    errors: List[ValidationError],
+) -> None:
+    """Validate v0.2.0 implementation_paths for a single requirement."""
+    paths = r.implementation_paths
+    if not paths:
+        return
+
+    allowed_algorithms = set(r.primary) | set(r.substitutes)
+    seen_pairs: set = set()
+
+    for k, p in enumerate(paths):
+        ploc = f"{loc}.implementation_paths[{k}]"
+
+        if not p.algorithm:
+            errors.append(ValidationError(
+                code="IMPLEMENTATION_PATH_MISSING_ALGORITHM",
+                message="implementation_path.algorithm must not be empty",
+                location=f"{ploc}.algorithm",
+            ))
+            continue
+
+        if not p.implementation:
+            errors.append(ValidationError(
+                code="IMPLEMENTATION_PATH_MISSING_IMPLEMENTATION",
+                message="implementation_path.implementation must not be empty",
+                location=f"{ploc}.implementation",
+            ))
+            continue
+
+        if p.algorithm not in allowed_algorithms:
+            errors.append(ValidationError(
+                code="IMPLEMENTATION_PATH_UNKNOWN_ALGORITHM",
+                message=f"Algorithm {p.algorithm!r} is not in primary or "
+                        f"substitutes for this requirement; "
+                        f"allowed: {sorted(allowed_algorithms)}",
+                location=f"{ploc}.algorithm",
+            ))
+            continue
+
+        if not algorithm_serves_function(p.algorithm, r.function):
+            errors.append(ValidationError(
+                code="IMPLEMENTATION_PATH_FUNCTION_MISMATCH",
+                message=f"Algorithm {p.algorithm!r} does not serve function "
+                        f"{r.function!r}",
+                location=f"{ploc}.algorithm",
+            ))
+            continue
+
+        pair = (p.algorithm, p.implementation)
+        if pair in seen_pairs:
+            errors.append(ValidationError(
+                code="IMPLEMENTATION_PATH_DUPLICATE",
+                message=f"Duplicate implementation path "
+                        f"({p.algorithm!r}, {p.implementation!r})",
+                location=ploc,
+            ))
+        else:
+            seen_pairs.add(pair)

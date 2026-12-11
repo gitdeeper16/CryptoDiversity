@@ -92,7 +92,7 @@ def test_impl_impact_algorithm_module_not_supported():
     cfg = _minimal_config()
     with pytest.raises(ValueError) as exc_info:
         compute_impl_impact(cfg, "impl-x", "algorithm_module")
-    assert "not supported in v0.1.0" in str(exc_info.value)
+    assert "not supported in v0.2.0" in str(exc_info.value)
 
 
 def test_impl_impact_build_artifact_not_supported():
@@ -100,7 +100,7 @@ def test_impl_impact_build_artifact_not_supported():
     cfg = _minimal_config()
     with pytest.raises(ValueError) as exc_info:
         compute_impl_impact(cfg, "impl-x", "build_artifact")
-    assert "not supported in v0.1.0" in str(exc_info.value)
+    assert "not supported in v0.2.0" in str(exc_info.value)
 
 
 # ---------------------------------------------------------------------------

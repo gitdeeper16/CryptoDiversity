@@ -35,10 +35,17 @@ from typing import Any, List, Optional, Union
 # ---------------------------------------------------------------------------
 
 @dataclass
+class ImplementationPath:
+    algorithm: str
+    implementation: str
+
+
+@dataclass
 class Requirement:
     function: str
     primary: List[str]
     substitutes: List[str] = field(default_factory=list)
+    implementation_paths: List["ImplementationPath"] = field(default_factory=list)
 
 
 @dataclass
@@ -95,7 +102,7 @@ _ALLOWED_COMPONENT_KEYS = {
     "requirements",
     "implementation",
 }
-_ALLOWED_REQUIREMENT_KEYS = {"function", "primary", "substitutes"}
+_ALLOWED_REQUIREMENT_KEYS = {"function", "primary", "substitutes", "implementation_paths"}
 
 
 def _check_keys(obj: Any, allowed: set, path: str, errors: List[str]) -> None:
@@ -132,6 +139,18 @@ def _require_list(obj: Any, key: str, path: str, errors: List[str]) -> Optional[
     return _require(obj, key, list, path, errors)
 
 
+def _parse_implementation_path(raw: Any, path: str, errors: List[str]) -> Optional[ImplementationPath]:
+    if not isinstance(raw, dict):
+        errors.append(f"{path}: expected object, got {type(raw).__name__}")
+        return None
+    _check_keys(raw, {"algorithm", "implementation"}, path, errors)
+    algorithm = _require_str(raw, "algorithm", path, errors)
+    implementation = _require_str(raw, "implementation", path, errors)
+    if algorithm is None or implementation is None:
+        return None
+    return ImplementationPath(algorithm=algorithm, implementation=implementation)
+
+
 def _parse_requirement(raw: Any, path: str, errors: List[str]) -> Optional[Requirement]:
     _check_keys(raw, _ALLOWED_REQUIREMENT_KEYS, path, errors)
     function = _require_str(raw, "function", path, errors)
@@ -147,12 +166,25 @@ def _parse_requirement(raw: Any, path: str, errors: List[str]) -> Optional[Requi
     for i, a in enumerate(substitutes):
         if not isinstance(a, str):
             errors.append(f"{path}.substitutes[{i}]: expected str, got {type(a).__name__}")
+
+    # Parse implementation_paths (optional, v0.2.0)
+    paths_raw = raw.get("implementation_paths", []) if isinstance(raw, dict) else []
+    if not isinstance(paths_raw, list):
+        errors.append(f"{path}.implementation_paths: expected list, got {type(paths_raw).__name__}")
+        paths_raw = []
+    implementation_paths: List[ImplementationPath] = []
+    for i, p in enumerate(paths_raw):
+        parsed = _parse_implementation_path(p, f"{path}.implementation_paths[{i}]", errors)
+        if parsed is not None:
+            implementation_paths.append(parsed)
+
     if function is None or primary is None:
         return None
     return Requirement(
         function=function,
         primary=primary,
         substitutes=substitutes,
+        implementation_paths=implementation_paths,
     )
 
 
@@ -231,6 +263,22 @@ def load_config(path: Union[str, Path]) -> Configuration:
 
     # At this point types are guaranteed by _require_* checks
     assert cid is not None and description is not None
+
+    # v0.2.0 normalization: inherit component-level implementation
+    # into requirements that have no explicit implementation_paths.
+    for comp in components:
+        for req in comp.requirements:
+            if not req.implementation_paths:
+                default_paths: List[ImplementationPath] = []
+                for alg in list(req.primary) + list(req.substitutes):
+                    default_paths.append(
+                        ImplementationPath(
+                            algorithm=alg,
+                            implementation=comp.implementation,
+                        )
+                    )
+                req.implementation_paths = default_paths
+
     return Configuration(
         id=cid,
         description=description,

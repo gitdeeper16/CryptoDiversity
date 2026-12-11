@@ -39,3 +39,9 @@ Thumbs.db
 
 # Figures (keep, they are publication assets)
 # figures/*.png
+
+# Archives
+*.zip
+
+# Local config exports (not part of the study)
+md/

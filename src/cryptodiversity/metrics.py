@@ -146,22 +146,39 @@ def compute_impl_exposure(config: Configuration, implementation: str) -> Dict:
     }
 
 
+def component_is_capable_under_impl(component: Component, implementation: str) -> bool:
+    """Return Capable_B(c, i) for a single component under v0.2.0 rules.
+
+    A component is capable under failure of implementation i iff, for
+    every requirement r, there exists at least one valid implementation
+    path whose implementation is not i.
+    """
+    for r in component.requirements:
+        paths = r.implementation_paths
+        if not paths:
+            return False
+        outside = any(p.implementation != implementation for p in paths)
+        if not outside:
+            return False
+    return True
+
+
 def compute_impl_impact(
     config: Configuration,
     implementation: str,
     scope: str = "whole_library",
 ) -> Dict:
-    """Analytical impact of implementation failure under a scope.
+    """Path-aware impact of implementation failure (v0.2.0).
 
-    v0.1.0: only scope='whole_library' is supported.
-    Other scopes raise ValueError.
+    v0.2.0: only scope='whole_library' is supported.
+    A component is incapable under failure of i iff every requirement
+    has no path outside i.
     """
     if scope not in ALLOWED_SCOPES:
         raise ValueError(
-            f"scope not supported in v0.1.0: {scope!r}; "
+            f"scope not supported in v0.2.0: {scope!r}; "
             f"allowed: {sorted(ALLOWED_SCOPES)}"
         )
-
     n = len(config.components)
     if n == 0:
         return {
@@ -170,15 +187,29 @@ def compute_impl_impact(
             "impact": 0.0,
             "incapable_components": [],
         }
-
-    # whole_library: every component using this implementation loses
-    # capability (no alternative implementation modeled in v0.1.0).
-    incapable = [c.id for c in config.components if c.implementation == implementation]
+    incapable = [
+        c.id for c in config.components
+        if not component_is_capable_under_impl(c, implementation)
+    ]
     return {
         "implementation": implementation,
         "scope": scope,
         "impact": len(incapable) / n,
         "incapable_components": incapable,
+    }
+
+
+def compute_impl_resilience(
+    config: Configuration,
+    implementation: str,
+    scope: str = "whole_library",
+) -> Dict:
+    """Implementation Resilience R(i) = 1 - Impact_B(i)."""
+    impact_dict = compute_impl_impact(config, implementation, scope)
+    return {
+        "implementation": implementation,
+        "scope": scope,
+        "resilience": 1.0 - impact_dict["impact"],
     }
 
 
@@ -195,3 +226,12 @@ def compute_all_impl_impacts(
     """Impact for every distinct implementation under the given scope."""
     impls = sorted({c.implementation for c in config.components})
     return [compute_impl_impact(config, i, scope) for i in impls]
+
+
+def compute_all_impl_resiliences(
+    config: Configuration,
+    scope: str = "whole_library",
+) -> List[Dict]:
+    """Resilience for every distinct implementation under the given scope."""
+    impls = sorted({c.implementation for c in config.components})
+    return [compute_impl_resilience(config, i, scope) for i in impls]

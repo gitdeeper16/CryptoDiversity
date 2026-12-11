@@ -1,0 +1,32 @@
+{
+  "id": "v2-alt-multi",
+  "description": "v0.2.0: one component, kem+sig, kem has alternative, sig does not",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "test",
+      "implementation": "Lib-A",
+      "requirements": [
+        {
+          "function": "kem",
+          "primary": ["ML-KEM"],
+          "substitutes": [],
+          "implementation_paths": [
+            {"algorithm": "ML-KEM", "implementation": "Lib-A"},
+            {"algorithm": "ML-KEM", "implementation": "Lib-B"}
+          ]
+        },
+        {
+          "function": "sig",
+          "primary": ["ML-DSA"],
+          "substitutes": [],
+          "implementation_paths": [
+            {"algorithm": "ML-DSA", "implementation": "Lib-A"}
+          ]
+        }
+      ]
+    }
+  ]
+}

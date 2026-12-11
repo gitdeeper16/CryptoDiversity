@@ -17,6 +17,7 @@ from .config import Configuration, ValidationError
 from .metrics import (
     compute_all_impl_exposures,
     compute_all_impl_impacts,
+    compute_all_impl_resiliences,
     compute_all_impacts,
     compute_capable_under,
     compute_hhi,
@@ -53,6 +54,13 @@ class ImplementationImpact:
 
 
 @dataclass
+class ImplementationResilience:
+    implementation: str
+    scope: str
+    resilience: float
+
+
+@dataclass
 class ComponentResult:
     id: str
     primary_family: str
@@ -66,6 +74,7 @@ class Report:
     family_impact: Dict[str, FamilyImpact]
     implementation_exposure: Dict[str, ImplementationExposure]
     implementation_impact: List[ImplementationImpact]
+    implementation_resilience: List[ImplementationResilience]
     component_results: List[ComponentResult]
     warnings: List[str]
     taxonomy_version: str
@@ -78,7 +87,9 @@ class Report:
 # ---------------------------------------------------------------------------
 
 _WARNING_NO_ALT_IMPL = (
-    "v0.1.0 assumption: no alternative implementation paths modeled"
+    "v0.2.0: implementation paths are modeled. "
+    "If a configuration has no explicit implementation_paths, "
+    "the component-level implementation is inherited (single path)."
 )
 
 
@@ -91,6 +102,7 @@ def analyze(config: Configuration) -> Report:
     impacts_raw = compute_all_impacts(config)
     exposures_raw = compute_all_impl_exposures(config)
     impl_impacts_raw = compute_all_impl_impacts(config, scope="whole_library")
+    impl_resilience_raw = compute_all_impl_resiliences(config, scope="whole_library")
     capable_raw = compute_capable_under(config)
 
     family_impact = {
@@ -118,6 +130,15 @@ def analyze(config: Configuration) -> Report:
         )
         for d in impl_impacts_raw
     ]
+
+    implementation_resilience = [
+        ImplementationResilience(
+            implementation=d["implementation"],
+            scope=d["scope"],
+            resilience=d["resilience"],
+        )
+        for d in impl_resilience_raw
+    ]
     component_results = [
         ComponentResult(
             id=c.id,
@@ -133,6 +154,7 @@ def analyze(config: Configuration) -> Report:
         family_impact=family_impact,
         implementation_exposure=implementation_exposure,
         implementation_impact=implementation_impact,
+        implementation_resilience=implementation_resilience,
         component_results=component_results,
         warnings=[_WARNING_NO_ALT_IMPL],
         taxonomy_version=TAXONOMY_VERSION,
@@ -187,6 +209,14 @@ def report_to_dict(report: Report) -> Dict[str, Any]:
             }
             for ii in report.implementation_impact
         ],
+        "implementation_resilience": [
+            {
+                "implementation": ir.implementation,
+                "scope": ir.scope,
+                "resilience": ir.resilience,
+            }
+            for ir in report.implementation_resilience
+        ],
         "component_results": [
             {
                 "id": cr.id,
@@ -225,4 +255,8 @@ def report_to_csv_rows(report: Report) -> List[Dict[str, Any]]:
         rows.append({"config_id": cid, "metric": "impl_impact",
                      "key": f"{ii.implementation}:{ii.scope}",
                      "value": ii.impact})
+    for ir in report.implementation_resilience:
+        rows.append({"config_id": cid, "metric": "impl_resilience",
+                     "key": f"{ir.implementation}:{ir.scope}",
+                     "value": ir.resilience})
     return rows
