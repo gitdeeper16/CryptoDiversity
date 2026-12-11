@@ -22,7 +22,9 @@ from .metrics import (
     compute_capable_under,
     compute_hhi,
     compute_impact_scenario,
+    compute_impact_corr_all,
     compute_uncertainty_bounds,
+    compute_impact_corr_all,
 )
 from .taxonomy import TAXONOMY_STATUS, TAXONOMY_VERSION
 
@@ -80,6 +82,23 @@ class UncertaintyBounds:
     incapable_max: List[str]
 
 
+
+@dataclass
+class CorrelationGroupImpact:
+    group: str
+    impact: float
+    failed_dependencies: List[str]
+    incapable_components: List[str]
+
+
+@dataclass
+class CorrelationBounds:
+    per_group: List[CorrelationGroupImpact]
+    max_impact: float
+    max_group: Optional[str]
+    combined_impact: float
+    combined_incapable: List[str]
+    num_groups: int
 @dataclass
 class ComponentResult:
     id: str
@@ -102,6 +121,7 @@ class Report:
     taxonomy_version: str
     taxonomy_status: str
     tool_version: str
+    correlation: Optional[CorrelationBounds] = None
 
 
 # ---------------------------------------------------------------------------
@@ -207,6 +227,26 @@ def analyze(
                 incapable_min=list(bounds_result["incapable_min"]),
                 incapable_max=list(bounds_result["incapable_max"]),
             )
+    correlation = None
+    if config.correlation_groups:
+        corr_raw = compute_impact_corr_all(config)
+        correlation = CorrelationBounds(
+            per_group=[
+                CorrelationGroupImpact(
+                    group=g,
+                    impact=d["impact"],
+                    failed_dependencies=list(d["failed_dependencies"]),
+                    incapable_components=list(d["incapable_components"]),
+                )
+                for g, d in corr_raw["per_group"].items()
+            ],
+            max_impact=corr_raw["max_impact"],
+            max_group=corr_raw["max_group"],
+            combined_impact=corr_raw["combined_impact"],
+            combined_incapable=list(corr_raw["combined_incapable"]),
+            num_groups=corr_raw["num_groups"],
+        )
+
     component_results = [
         ComponentResult(
             id=c.id,
@@ -225,6 +265,7 @@ def analyze(
         implementation_resilience=implementation_resilience,
         scenario_impact=scenario_impact,
         uncertainty_bounds=uncertainty_bounds,
+        correlation=correlation,
         component_results=component_results,
         warnings=[_WARNING_NO_ALT_IMPL],
         taxonomy_version=TAXONOMY_VERSION,
@@ -307,6 +348,26 @@ def report_to_dict(report: Report) -> Dict[str, Any]:
                 "incapable_max": report.uncertainty_bounds.incapable_max,
             }
             if report.uncertainty_bounds is not None
+            else None
+        ),
+        "correlation": (
+            {
+                "num_groups": report.correlation.num_groups,
+                "max_impact": report.correlation.max_impact,
+                "max_group": report.correlation.max_group,
+                "combined_impact": report.correlation.combined_impact,
+                "combined_incapable": report.correlation.combined_incapable,
+                "per_group": [
+                    {
+                        "group": g.group,
+                        "impact": g.impact,
+                        "failed_dependencies": g.failed_dependencies,
+                        "incapable_components": g.incapable_components,
+                    }
+                    for g in report.correlation.per_group
+                ],
+            }
+            if report.correlation is not None
             else None
         ),
         "component_results": [

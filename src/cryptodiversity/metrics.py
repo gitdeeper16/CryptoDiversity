@@ -483,3 +483,133 @@ def compute_uncertainty_bounds(config: Configuration, scenario: Scenario) -> Dic
         "incapable_min": lo["incapable_components"],
         "incapable_max": hi["incapable_components"],
     }
+
+
+# ---------------------------------------------------------------------------
+# v0.4.0: Dependency Correlation
+# ---------------------------------------------------------------------------
+
+def _compute_impact_for_failed_deps(
+    config: Configuration,
+    failed_deps: set,
+) -> Dict:
+    """Compute impact when the given set of dependencies fails.
+
+    A component is incapable if, for at least one requirement, all
+    implementation paths point to affected implementations. A path is
+    affected if its implementation is in `implementation_dependencies`
+    and that implementation depends on at least one of `failed_deps`.
+    """
+    n = len(config.components)
+    if n == 0:
+        return {"impact": 0.0, "incapable_components": []}
+
+    # Build: implementation -> set of deps
+    impl_deps: Dict[str, set] = {}
+    for impl, deps in config.implementation_dependencies.items():
+        impl_deps[impl] = set(deps)
+
+    # Affected implementations: depend on at least one failed dep
+    affected_impls: set = set()
+    for impl, deps in impl_deps.items():
+        if deps & failed_deps:
+            affected_impls.add(impl)
+
+    # Also, v0.3.0 possible deps: if a failed dep is only possible (not declared)
+    # we treat it as an upper-bound scenario. For v0.4.0, we only use declared.
+    # (min is not used; correlation is a single definite scenario.)
+
+    incapable = []
+    for c in config.components:
+        capable = True
+        for r in c.requirements:
+            if not r.implementation_paths:
+                # No paths: fall back to component-level implementation
+                if c.implementation in affected_impls:
+                    capable = False
+                    break
+                continue
+            # Capable if at least one path is not affected
+            path_ok = any(
+                p.implementation not in affected_impls
+                for p in r.implementation_paths
+            )
+            if not path_ok:
+                capable = False
+                break
+        if not capable:
+            incapable.append(c.id)
+
+    return {
+        "impact": len(incapable) / n,
+        "incapable_components": incapable,
+    }
+
+
+def compute_impact_corr(config: Configuration, group_name: str) -> Dict:
+    """v0.4.0: impact of one correlation group failing as a unit.
+
+    All dependencies in `group_name` fail simultaneously.
+    """
+    if group_name not in config.correlation_groups:
+        raise KeyError(f"Unknown correlation group: {group_name!r}")
+    failed = set(config.correlation_groups[group_name])
+    result = _compute_impact_for_failed_deps(config, failed)
+    return {
+        "group": group_name,
+        "failed_dependencies": sorted(failed),
+        "impact": result["impact"],
+        "incapable_components": result["incapable_components"],
+    }
+
+
+def compute_impact_corr_all(config: Configuration) -> Dict:
+    """v0.4.0: per-group, max individual, and combined impact.
+
+    Returns:
+        {
+            "per_group": {group_name: {...}},
+            "max_impact": float,
+            "max_group": str | None,
+            "combined_impact": float,
+            "combined_incapable": list[str],
+            "num_groups": int,
+        }
+    """
+    groups = config.correlation_groups
+    if not groups:
+        return {
+            "per_group": {},
+            "max_impact": 0.0,
+            "max_group": None,
+            "combined_impact": 0.0,
+            "combined_incapable": [],
+            "num_groups": 0,
+        }
+
+    per_group: Dict[str, Dict] = {}
+    for g in groups:
+        per_group[g] = compute_impact_corr(config, g)
+
+    # Max individual
+    max_impact = 0.0
+    max_group = None
+    for g, r in per_group.items():
+        if r["impact"] > max_impact:
+            max_impact = r["impact"]
+            max_group = g
+
+    # Combined: all groups fail simultaneously
+    all_failed: set = set()
+    for members in groups.values():
+        all_failed.update(members)
+    combined = _compute_impact_for_failed_deps(config, all_failed)
+
+    return {
+        "per_group": per_group,
+        "max_impact": max_impact,
+        "max_group": max_group,
+        "combined_impact": combined["impact"],
+        "combined_incapable": combined["incapable_components"],
+        "num_groups": len(groups),
+    }

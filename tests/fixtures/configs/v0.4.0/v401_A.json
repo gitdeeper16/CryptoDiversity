@@ -1,0 +1,30 @@
+{
+  "id": "V401-A-INDEPENDENT",
+  "description": "Two components with independent runtimes",
+  "components": [
+    {
+      "id": "Lib-A",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "ML-KEM",
+      "implementation": "liboqs-A",
+      "requirements": [
+        {"function": "kem", "primary": ["ML-KEM"], "substitutes": []}
+      ]
+    },
+    {
+      "id": "Lib-B",
+      "primary_requirement": "sig",
+      "primary_family": "LAT",
+      "primary_family_rationale": "ML-DSA",
+      "implementation": "liboqs-B",
+      "requirements": [
+        {"function": "sig", "primary": ["ML-DSA"], "substitutes": []}
+      ]
+    }
+  ],
+  "implementation_dependencies": {
+    "liboqs-A": ["runtime-A"],
+    "liboqs-B": ["runtime-B"]
+  }
+}
