@@ -242,8 +242,8 @@ Five structural dimensions of risk concentration are missed by counting algorith
 ## 📱 Mobile Reports View
 
 <p align="center">
-  <a href="https://github.com/gitdeeper16/CryptoDiversity/blob/main/figures/reports-mobile.png">
-    <img src="https://raw.githubusercontent.com/gitdeeper16/CryptoDiversity/main/figures/reports-mobile-preview.png" alt="CryptoDiversity v0.6.0 — Mobile Reports View" width="360">
+  <a href="https://github.com/gitdeeper16/CryptoDiversity/blob/main/figures/site-preview.png">
+    <img src="https://raw.githubusercontent.com/gitdeeper16/CryptoDiversity/main/figures/site-preview.png" alt="CryptoDiversity v0.6.0 — Site Preview" width="640">
   </a>
 </p>
 
