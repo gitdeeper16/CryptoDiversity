@@ -1,0 +1,49 @@
+{
+  "t_min": 0.0,
+  "t_max": 10.0,
+  "time_unit": "days",
+  "change_points": [
+    0.0,
+    4.0,
+    6.0
+  ],
+  "n_intervals": 2,
+  "n_groups": 2,
+  "coverage_at_points": [
+    {
+      "t": 0.0,
+      "coverage": 0.6666666666666666,
+      "active_groups": [
+        "g1"
+      ],
+      "affected": [
+        "c1",
+        "c2"
+      ]
+    },
+    {
+      "t": 4.0,
+      "coverage": 1.0,
+      "active_groups": [
+        "g1",
+        "g2"
+      ],
+      "affected": [
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    {
+      "t": 6.0,
+      "coverage": 0.6666666666666666,
+      "active_groups": [
+        "g2"
+      ],
+      "affected": [
+        "c2",
+        "c3"
+      ]
+    }
+  ]
+}

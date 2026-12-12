@@ -1,0 +1,56 @@
+{
+  "experiment": "V7-01",
+  "title": "Temporal Correlation — Scenario Matrix",
+  "spec": "docs/v0.7.0/temporal_correlation_spec.md",
+  "doi": "10.5281/zenodo.25116899",
+  "scenarios": {
+    "A": {
+      "change_points": [
+        0.0
+      ],
+      "n_groups": 1,
+      "n_intervals": 1,
+      "coverage_range": {
+        "min": 0.6666666666666666,
+        "max": 0.6666666666666666
+      }
+    },
+    "B": {
+      "change_points": [
+        0.0,
+        4.0,
+        6.0
+      ],
+      "n_groups": 2,
+      "n_intervals": 2,
+      "coverage_range": {
+        "min": 0.6666666666666666,
+        "max": 1.0
+      }
+    },
+    "C": {
+      "change_points": [
+        0.0,
+        5.0
+      ],
+      "n_groups": 2,
+      "n_intervals": 2,
+      "coverage_range": {
+        "min": 0.3333333333333333,
+        "max": 0.6666666666666666
+      }
+    },
+    "D": {
+      "change_points": [
+        3.0,
+        8.0
+      ],
+      "n_groups": 1,
+      "n_intervals": 1,
+      "coverage_range": {
+        "min": 0.0,
+        "max": 1.0
+      }
+    }
+  }
+}

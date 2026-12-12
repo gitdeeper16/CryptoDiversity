@@ -1,0 +1,31 @@
+{
+  "t_min": 0.0,
+  "t_max": 10.0,
+  "time_unit": "days",
+  "change_points": [
+    3.0,
+    8.0
+  ],
+  "n_intervals": 1,
+  "n_groups": 1,
+  "coverage_at_points": [
+    {
+      "t": 3.0,
+      "coverage": 1.0,
+      "active_groups": [
+        "g1"
+      ],
+      "affected": [
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    {
+      "t": 8.0,
+      "coverage": 0.0,
+      "active_groups": [],
+      "affected": []
+    }
+  ]
+}
