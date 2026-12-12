@@ -55,7 +55,7 @@
         "component_id": "A",
         "algorithm": "ML-KEM",
         "outcome": "exceeds_budget",
-        "reason": null
+        "reason": "logical_qubits: 1234 > 100"
       }
     ],
     "per_family": {

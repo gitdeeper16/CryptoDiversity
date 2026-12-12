@@ -133,6 +133,25 @@ compared like the others.
 
 ---
 
+
+### 4.4.1 Partial-dimension comparison
+
+When the budget contains fewer dimensions than the estimate:
+
+- Only the dimensions present in **both** are compared.
+- Dimensions present in the estimate but absent from the budget are
+  **not compared**. They are not treated as "within budget" or
+  "exceeds budget".
+- The result (`within_budget` or `exceeds_budget`) is based **only**
+  on the common dimensions.
+
+This means a component can be `exceeds_budget` on `logical_qubits`
+alone, even if `t_depth` and `t_count` are not constrained by the
+budget. The report must surface this: the reader should know that the
+result is partial.
+
+**Future work**: v0.6.1+ may add a `compared_dimensions` field to
+`QuantumExposureComponent` to record which dimensions were used.
 ## 5. Comparison outcomes (three-valued)
 
 For each component `c` in a configuration with `N` components:

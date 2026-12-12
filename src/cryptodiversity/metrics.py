@@ -649,7 +649,7 @@ def _compare_vector(
         return "not_comparable", "no common dimensions"
     for dim in common:
         if estimate[dim] > budget[dim]:
-            return "exceeds_budget", None
+            return "exceeds_budget", f"{dim}: {estimate[dim]} > {budget[dim]}"
     return "within_budget", None
 
 
