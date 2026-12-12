@@ -2,8 +2,8 @@
 
 **CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis**
 
-Version: 0.5.0
-Date: 2026-12-11
+Version: 0.6.0
+Date: 2026-12-12
 
 ---
 
@@ -14,10 +14,10 @@ Date: 2026-12-11
 | `__init__.py` | Package entry point |
 | `taxonomy.py` | Families, algorithms, functional bindings |
 | `config.py` | Dataclasses, `load_config`, `ConfigFormatError` |
-| `validate.py` | Semantic validation (17 v0.1.0 + 5 v0.2.0-beta + 7 v0.3.0 + 3 v0.4.0 error codes) |
-| `metrics.py` | HHI, Impact, Exposure, ImplImpact, Impact_B+, Impact_min, Impact_max, Impact_corr |
-| `report.py` | `Report`, `analyze`, `analyze_checked`, `UncertaintyBounds`, `CorrelationBounds` |
-| `cli.py` | CLI: validate, analyze, analyze-dir, --scenario, --with-bounds, --with-correlation |
+| `validate.py` | Semantic validation (17 v0.1.0 + 5 v0.2.0-beta + 7 v0.3.0 + 3 v0.4.0 + 4 v0.6.0 error codes) |
+| `metrics.py` | HHI, Impact, Exposure, ImplImpact, Impact_B+, Impact_min, Impact_max, Impact_corr, Quantum_Resource_Exposure |
+| `report.py` | `Report`, `analyze`, `analyze_checked`, `UncertaintyBounds`, `CorrelationBounds`, `QuantumExposure` |
+| `cli.py` | CLI: validate, analyze, analyze-dir, --scenario, --with-bounds, --with-correlation, --with-quantum-exposure |
 
 ## Tests (tests/)
 
@@ -44,7 +44,11 @@ Date: 2026-12-11
 | `test_correlation_validation.py` | v0.4.0 schema + validation | 12 |
 | `test_correlation_metrics.py` | v0.4.0 metrics | 9 |
 | `test_v4_regression.py` | v0.4.0 regression | 21 |
-| **Total** | | **476** |
+| `test_v5_overlap.py` | v0.5.0 overlap tests | 11 |
+| `test_quantum_validation.py` | v0.6.0 schema + validation | 10 |
+| `test_quantum_metrics.py` | v0.6.0 metrics | 9 |
+| `test_cli_quantum.py` | v0.6.0 CLI | 4 |
+| **Total** | | **523** |
 
 ## Fixtures (tests/fixtures/configs/)
 
@@ -84,6 +88,16 @@ Date: 2026-12-11
 - `corr_no_groups.json`
 - `v401_A.json`
 - `v401_B.json`
+- `v501_disjoint.json`
+- `v501_overlap.json`
+
+### v0.6.0 configurations (tests/fixtures/configs/v0.6.0/)
+- `qr_valid.json`
+- `qr_unknown_algo.json`
+- `qr_missing_source.json`
+- `qr_bad_dim.json`
+- `qr_inconsistent.json`
+- `qr_no_field.json`
 
 ### Invalid configurations (tests/fixtures/configs/invalid/)
 14 files exercising the v0.1.0 validation error codes.
@@ -101,6 +115,8 @@ Date: 2026-12-11
 | `run_beta05_d006.py` | BETA-05: D-006 in dependency-aware engine |
 | `run_v3_full_gap.py` | V3-05: full 0-to-1 uncertainty gap |
 | `run_v4_01.py` | V4-01: independent vs correlated (0.5 -> 1.0) |
+| `run_v5_01.py` | V5-01: disjoint vs overlapping (1/3 -> 2/3) |
+| `run_v6_01.py` | V6-01: quantum resource exposure (4 scenarios) |
 
 ## Reports (reports/)
 
@@ -116,6 +132,8 @@ Date: 2026-12-11
 | `beta05_summary.json` | BETA-05 engine results |
 | `v3_full_gap.json` | V3-05 full 0-to-1 gap results |
 | `v4_01_A.json` + `v4_01_B.json` + `v4_01_summary.json` | V4-01 experiment records |
+| `v5_01_disjoint.json` + `v5_01_overlap.json` + `v5_01_summary.json` | V5-01 experiment records |
+| `v6_01_A_no_budget.json` + `v6_01_B_tiny_budget.json` + `v6_01_C_huge_budget.json` + `v6_01_D_no_estimates.json` + `v6_01_summary.json` | V6-01 experiment records |
 
 ## Documentation (docs/)
 
@@ -137,6 +155,13 @@ Date: 2026-12-11
 | `v0.4.0/dependency_correlation_spec.md` | v0.4.0 specification (369 lines) |
 | `v0.4.0/paper_v0.4.0.md` | v0.4.0 paper (Markdown, 325 lines) |
 | `v0.4.0/paper_v0.4.0.pdf` | v0.4.0 paper (PDF) |
+| `v0.5.0/dependency_overlap_spec.md` | v0.5.0 specification (336 lines) |
+| `v0.5.0/paper_v0.5.0.md` | v0.5.0 paper (Markdown, 340 lines) |
+| `v0.5.0/paper_v0.5.0.pdf` | v0.5.0 paper (PDF) |
+| `v0.6.0/resource_model.md` | v0.6.0 resource model and evidence catalog |
+| `v0.6.0/quantum_horizon_spec.md` | v0.6.0 specification (491 lines) |
+| `v0.6.0/paper_v0.6.0.md` | v0.6.0 paper (Markdown, 376 lines) |
+| `v0.6.0/paper_v0.6.0.pdf` | v0.6.0 paper (PDF, 96 KB) |
 | `AsPredicted #330842.pdf` | Pre-registration record |
 
 ## OSF registration (root)
@@ -162,8 +187,9 @@ Date: 2026-12-11
 
 | Resource | Identifier |
 |----------|-----------|
-| Zenodo (v0.4.0) | [10.5281/zenodo.25082790](https://doi.org/10.5281/zenodo.25082790) |
+| Zenodo (v0.6.0) | [10.5281/zenodo.25114780](https://doi.org/10.5281/zenodo.25114780) |
 | Zenodo (v0.5.0) | [10.5281/zenodo.25087474](https://doi.org/10.5281/zenodo.25087474) |
+| Zenodo (v0.4.0) | [10.5281/zenodo.25082790](https://doi.org/10.5281/zenodo.25082790) |
 | Zenodo (v0.3.0) | [10.5281/zenodo.25081572](https://doi.org/10.5281/zenodo.25081572) |
 | Zenodo (v0.2.0-beta) | [10.5281/zenodo.25080175](https://doi.org/10.5281/zenodo.25080175) |
 | Zenodo (v0.1.0) | [10.5281/zenodo.25034665](https://doi.org/10.5281/zenodo.25034665) |

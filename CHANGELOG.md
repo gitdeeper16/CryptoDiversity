@@ -1,3 +1,43 @@
+## [0.6.0] - 2026-12-12
+
+### Added
+- **Quantum Resource Exposure** (v0.6.0 core feature).
+- `quantum_resources` field in Configuration (Dict[str, ResourceEntry]).
+- `quantum_budget` field in Configuration (Dict[str, int]).
+- `ResourceEntry` dataclass (state, resource_vector, source, assumption_set, note).
+- `QuantumExposure` and `QuantumExposureComponent` dataclasses.
+- `compute_quantum_exposure(config)` in metrics.py.
+- `analyze(with_quantum_exposure=False)` opt-in.
+- CLI `--with-quantum-exposure` flag.
+- Validation codes: E50, E51, E52, E53.
+- V6-01 experiment (4 scenarios: no budget, tiny, huge, no estimates).
+- Spec: `docs/v0.6.0/resource_model.md` + `quantum_horizon_spec.md`.
+- Paper: `docs/v0.6.0/paper_v0.6.0.md` + `.pdf`.
+
+### Changed
+- 476 -> 523 tests passing
+- Coverage 90%
+
+### Preserved
+- Full backward compatibility: v0.1.0-v0.5.0 configurations produce identical metrics in v0.6.0 when quantum_resources/quantum_budget are absent.
+- No change to any prior metric.
+
+### Test count
+- v0.5.0: 476 tests, 91% coverage.
+- v0.6.0: **523 tests, 90% coverage**.
+
+### V6-01 result
+- A (no budget): exposure = not_evaluable, coverage = 0.0
+- B (tiny budget): exposure = 0.0, coverage = 1.0
+- C (huge budget): exposure = 1.0, coverage = 1.0
+- D (no estimates): exposure = not_evaluable, coverage = 0.0
+
+`not_evaluable` is not 0.0. `Coverage` separates coverage from exposure.
+
+### DOI
+- Zenodo (v0.6.0): 10.5281/zenodo.25114780
+- Builds on: v0.5.0 (10.5281/zenodo.25087474)
+
 ## [0.5.0] - 2026-12-11
 
 ### Added
