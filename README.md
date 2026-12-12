@@ -282,13 +282,13 @@ Seven structural dimensions of risk concentration are missed by counting algorit
 ## 📱 Mobile Reports View
 
 <p align="center">
-  <a href="https://github.com/gitdeeper16/CryptoDiversity/blob/main/figures/site-preview-v7-opt.png">
-    <img src="https://raw.githubusercontent.com/gitdeeper16/CryptoDiversity/main/figures/site-preview-v7-opt.png" alt="CryptoDiversity v0.8.0 — Mobile View" width="320">
+  <a href="https://github.com/gitdeeper16/CryptoDiversity/blob/main/figures/site-preview-v8-opt.png">
+    <img src="https://raw.githubusercontent.com/gitdeeper16/CryptoDiversity/main/figures/site-preview-v8-opt.png" alt="CryptoDiversity v0.8.0 — Mobile View" width="320">
   </a>
 </p>
 
 <p align="center">
-  <em>V8-01 Migration Scheduling — scenario matrix on mobile. <a href="https://raw.githubusercontent.com/gitdeeper16/CryptoDiversity/main/figures/site-desktop-v7.png" target="_blank">Click to view the full page</a>.</em>
+  <em>V8-01 Migration Scheduling — scenario matrix on mobile. <a href="https://raw.githubusercontent.com/gitdeeper16/CryptoDiversity/main/figures/site-desktop-v8.png" target="_blank">Click to view the full page</a>.</em>
 </p>
 
 ## Figures
