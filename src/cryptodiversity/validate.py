@@ -706,3 +706,18 @@ def validate_temporal(config: Configuration) -> List[ValidationError]:
 
     return errors
 
+def validate_scheduling(config: Configuration) -> List[ValidationError]:
+    """v0.8.0: validate migration scheduling inputs (E70-E74)."""
+    from .scheduling import compute_schedule
+
+    errors: List[ValidationError] = []
+    schedule = compute_schedule(config)
+    for err in schedule.errors:
+        code = err.split(":")[0]
+        errors.append(ValidationError(
+            code=code,
+            message=err,
+            location="scheduling",
+        ))
+    return errors
+

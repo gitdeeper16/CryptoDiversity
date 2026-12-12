@@ -98,6 +98,11 @@ class Configuration:
     temporal_horizon: Optional[Tuple[float, float]] = None  # (t_min, t_max)
     time_unit: Optional[str] = None                          # e.g. "days", "steps"
     correlation_intervals: List[CorrelationInterval] = field(default_factory=list)
+    # v0.8.0: migration scheduling
+    migration_dependencies: Dict[str, List[str]] = field(default_factory=dict)
+    migration_duration: Dict[str, float] = field(default_factory=dict)
+    resource_capacity: Dict[str, float] = field(default_factory=dict)
+    resource_demand: Dict[str, Dict[str, float]] = field(default_factory=dict)
 
 
 @dataclass
@@ -149,7 +154,7 @@ class ConfigFormatError(Exception):
 # Loader
 # ---------------------------------------------------------------------------
 
-_ALLOWED_TOP_KEYS = {"id", "description", "components", "implementation_dependencies", "dependency_uncertainty", "correlation_groups", "quantum_resources", "quantum_budget", "temporal_horizon", "time_unit", "correlation_intervals"}
+_ALLOWED_TOP_KEYS = {"id", "description", "components", "implementation_dependencies", "dependency_uncertainty", "correlation_groups", "quantum_resources", "quantum_budget", "temporal_horizon", "time_unit", "correlation_intervals", "migration_dependencies", "migration_duration", "resource_capacity", "resource_demand"}
 _ALLOWED_COMPONENT_KEYS = {
     "id",
     "primary_requirement",
