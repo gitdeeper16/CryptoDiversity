@@ -59,6 +59,16 @@ class Component:
 
 
 @dataclass
+class ResourceEntry:
+    """v0.6.0: quantum resource estimate for one algorithm."""
+    state: str  # estimate_available | no_published_estimate | no_known_attack | unknown
+    resource_vector: Optional[Dict[str, int]] = None
+    source: Optional[str] = None
+    assumption_set: Optional[str] = None
+    note: Optional[str] = None
+
+
+@dataclass
 class Configuration:
     id: str
     description: str
@@ -66,6 +76,7 @@ class Configuration:
     implementation_dependencies: Dict[str, List[str]] = field(default_factory=dict)
     dependency_uncertainty: Dict[str, DependencyUncertaintyEntry] = field(default_factory=dict)
     correlation_groups: Dict[str, List[str]] = field(default_factory=dict)
+    quantum_resources: Dict[str, ResourceEntry] = field(default_factory=dict)
 
 
 @dataclass
@@ -117,7 +128,7 @@ class ConfigFormatError(Exception):
 # Loader
 # ---------------------------------------------------------------------------
 
-_ALLOWED_TOP_KEYS = {"id", "description", "components", "implementation_dependencies", "dependency_uncertainty", "correlation_groups"}
+_ALLOWED_TOP_KEYS = {"id", "description", "components", "implementation_dependencies", "dependency_uncertainty", "correlation_groups", "quantum_resources"}
 _ALLOWED_COMPONENT_KEYS = {
     "id",
     "primary_requirement",
@@ -404,6 +415,53 @@ def load_config(path: Union[str, Path]) -> Configuration:
     if errors:
         raise ConfigFormatError(errors)
 
+    # v0.6.0: load quantum_resources (optional)
+    qr_raw = raw.get("quantum_resources", {})
+    if not isinstance(qr_raw, dict):
+        errors.append("top-level.quantum_resources: expected object, "
+                      f"got {type(qr_raw).__name__}")
+        qr_raw = {}
+    quantum_resources: Dict[str, ResourceEntry] = {}
+    for alg_name, entry_raw in qr_raw.items():
+        if not isinstance(alg_name, str):
+            errors.append("top-level.quantum_resources: key must be string, "
+                          f"got {type(alg_name).__name__}")
+            continue
+        if not isinstance(entry_raw, dict):
+            errors.append(f"top-level.quantum_resources[{alg_name!r}]: "
+                          f"expected object, got {type(entry_raw).__name__}")
+            continue
+        state = entry_raw.get("state")
+        if state not in ("estimate_available", "no_published_estimate",
+                         "no_known_attack", "unknown"):
+            errors.append(f"top-level.quantum_resources[{alg_name!r}].state: "
+                          f"invalid state {state!r}")
+            continue
+        vector_raw = entry_raw.get("resource_vector")
+        resource_vector = None
+        if vector_raw is not None:
+            if not isinstance(vector_raw, dict):
+                errors.append(f"top-level.quantum_resources[{alg_name!r}].resource_vector: "
+                              f"expected object, got {type(vector_raw).__name__}")
+                continue
+            resource_vector = {}
+            for dim, val in vector_raw.items():
+                if not isinstance(dim, str):
+                    errors.append(f"top-level.quantum_resources[{alg_name!r}].resource_vector: "
+                                  f"key must be string, got {type(dim).__name__}")
+                    continue
+                if not isinstance(val, int) or val < 0:
+                    errors.append(f"top-level.quantum_resources[{alg_name!r}].resource_vector[{dim!r}]: "
+                                  f"expected non-negative int, got {val!r}")
+                    continue
+                resource_vector[dim] = val
+        quantum_resources[alg_name] = ResourceEntry(
+            state=state,
+            resource_vector=resource_vector,
+            source=entry_raw.get("source"),
+            assumption_set=entry_raw.get("assumption_set"),
+            note=entry_raw.get("note"),
+        )
 
     return Configuration(
         id=cid,
@@ -412,4 +470,5 @@ def load_config(path: Union[str, Path]) -> Configuration:
         implementation_dependencies=implementation_dependencies,
         dependency_uncertainty=dependency_uncertainty,
         correlation_groups=correlation_groups,
+        quantum_resources=quantum_resources,
     )

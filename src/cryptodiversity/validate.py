@@ -56,6 +56,7 @@ def validate_config(config: Configuration) -> List[ValidationError]:
     # --- v0.3.0: dependency uncertainty ---
     _validate_dependency_uncertainty(config, errors)
     _validate_correlation_groups(config, errors)
+    _validate_quantum_resources(config, errors)
 
     # --- Duplicate component IDs ---
     seen_ids = {}
@@ -575,3 +576,112 @@ def _validate_correlation_groups(
                     )
                 )
                 continue
+
+
+def _validate_quantum_resources(
+    config: Configuration, errors: List[ValidationError]
+) -> None:
+    """v0.6.0: validate quantum_resources entries.
+
+    See docs/v0.6.0/resource_model.md and quantum_horizon_spec.md.
+    """
+    if not config.quantum_resources:
+        return
+
+    ALLOWED_DIMENSIONS = {
+        "logical_qubits",
+        "t_depth",
+        "t_count",
+        "max_qubits_per_gate",
+    }
+    VALID_STATES = {
+        "estimate_available",
+        "no_published_estimate",
+        "no_known_attack",
+        "unknown",
+    }
+
+    for alg_name, entry in config.quantum_resources.items():
+        # E50: unknown algorithm (must be in taxonomy ALGORITHMS)
+        if alg_name not in ALGORITHMS:
+            errors.append(
+                ValidationError(
+                    code="E50_QUANTUM_UNKNOWN_ALGORITHM",
+                    message=f"Algorithm {alg_name!r} is not in the taxonomy",
+                    location=f"quantum_resources[{alg_name!r}]",
+                )
+            )
+            continue
+
+        # E52: malformed resource_vector
+        if entry.resource_vector is not None:
+            for dim, val in entry.resource_vector.items():
+                if dim not in ALLOWED_DIMENSIONS:
+                    errors.append(
+                        ValidationError(
+                            code="E52_QUANTUM_MALFORMED_VECTOR",
+                            message=(
+                                f"Dimension {dim!r} is not allowed; "
+                                f"allowed: {sorted(ALLOWED_DIMENSIONS)}"
+                            ),
+                            location=f"quantum_resources[{alg_name!r}].resource_vector[{dim!r}]",
+                        )
+                    )
+                if not isinstance(val, int) or val < 0:
+                    errors.append(
+                        ValidationError(
+                            code="E52_QUANTUM_MALFORMED_VECTOR",
+                            message=(
+                                f"Dimension {dim!r} must be a non-negative "
+                                f"integer, got {val!r}"
+                            ),
+                            location=f"quantum_resources[{alg_name!r}].resource_vector[{dim!r}]",
+                        )
+                    )
+
+        # E51: estimate_available requires resource_vector + source + assumption_set
+        if entry.state == "estimate_available":
+            if entry.resource_vector is None:
+                errors.append(
+                    ValidationError(
+                        code="E51_QUANTUM_MISSING_SOURCE",
+                        message=(
+                            "estimate_available requires resource_vector"
+                        ),
+                        location=f"quantum_resources[{alg_name!r}].resource_vector",
+                    )
+                )
+            if not entry.source:
+                errors.append(
+                    ValidationError(
+                        code="E51_QUANTUM_MISSING_SOURCE",
+                        message="estimate_available requires source",
+                        location=f"quantum_resources[{alg_name!r}].source",
+                    )
+                )
+            if not entry.assumption_set:
+                errors.append(
+                    ValidationError(
+                        code="E51_QUANTUM_MISSING_SOURCE",
+                        message="estimate_available requires assumption_set",
+                        location=f"quantum_resources[{alg_name!r}].assumption_set",
+                    )
+                )
+
+        # E53: no_published_estimate / no_known_attack / unknown must not have resource_vector
+        if entry.state in (
+            "no_published_estimate",
+            "no_known_attack",
+            "unknown",
+        ):
+            if entry.resource_vector is not None:
+                errors.append(
+                    ValidationError(
+                        code="E53_QUANTUM_INCONSISTENT_STATE",
+                        message=(
+                            f"{entry.state} must not have resource_vector; "
+                            f"got {entry.resource_vector!r}"
+                        ),
+                        location=f"quantum_resources[{alg_name!r}].resource_vector",
+                    )
+                )

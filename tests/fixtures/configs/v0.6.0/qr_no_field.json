@@ -1,0 +1,17 @@
+{
+  "id": "QR-NO-FIELD",
+  "description": "No quantum_resources field",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "ML-KEM",
+      "implementation": "liboqs",
+      "requirements": [
+        {"function": "kem", "primary": ["ML-KEM"], "substitutes": []}
+      ]
+    }
+  ],
+  "implementation_dependencies": {"liboqs": ["runtime-A"]}
+}

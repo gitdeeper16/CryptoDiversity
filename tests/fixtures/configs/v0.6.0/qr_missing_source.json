@@ -1,0 +1,23 @@
+{
+  "id": "QR-MISSING-SOURCE",
+  "description": "estimate_available without source",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "ML-KEM",
+      "implementation": "liboqs",
+      "requirements": [
+        {"function": "kem", "primary": ["ML-KEM"], "substitutes": []}
+      ]
+    }
+  ],
+  "implementation_dependencies": {"liboqs": ["runtime-A"]},
+  "quantum_resources": {
+    "ML-KEM": {
+      "state": "estimate_available",
+      "resource_vector": {"logical_qubits": 100}
+    }
+  }
+}

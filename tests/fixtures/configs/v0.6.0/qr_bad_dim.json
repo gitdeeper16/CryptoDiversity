@@ -1,0 +1,25 @@
+{
+  "id": "QR-BAD-DIM",
+  "description": "Unknown dimension",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "ML-KEM",
+      "implementation": "liboqs",
+      "requirements": [
+        {"function": "kem", "primary": ["ML-KEM"], "substitutes": []}
+      ]
+    }
+  ],
+  "implementation_dependencies": {"liboqs": ["runtime-A"]},
+  "quantum_resources": {
+    "ML-KEM": {
+      "state": "estimate_available",
+      "resource_vector": {"bananas": 100},
+      "source": "S01",
+      "assumption_set": "A"
+    }
+  }
+}

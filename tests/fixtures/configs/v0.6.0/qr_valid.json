@@ -1,0 +1,29 @@
+{
+  "id": "QR-VALID",
+  "description": "Valid quantum_resources",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "ML-KEM",
+      "implementation": "liboqs",
+      "requirements": [
+        {"function": "kem", "primary": ["ML-KEM"], "substitutes": []}
+      ]
+    }
+  ],
+  "implementation_dependencies": {"liboqs": ["runtime-A"]},
+  "quantum_resources": {
+    "ML-KEM": {
+      "state": "estimate_available",
+      "resource_vector": {
+        "logical_qubits": 1234,
+        "t_depth": 5678,
+        "t_count": 91011
+      },
+      "source": "S01",
+      "assumption_set": "surface-code-model-A"
+    }
+  }
+}

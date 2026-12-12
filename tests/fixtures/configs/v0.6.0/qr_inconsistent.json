@@ -1,0 +1,23 @@
+{
+  "id": "QR-INCONSISTENT",
+  "description": "no_known_attack with resource_vector",
+  "components": [
+    {
+      "id": "A",
+      "primary_requirement": "kem",
+      "primary_family": "LAT",
+      "primary_family_rationale": "ML-KEM",
+      "implementation": "liboqs",
+      "requirements": [
+        {"function": "kem", "primary": ["ML-KEM"], "substitutes": []}
+      ]
+    }
+  ],
+  "implementation_dependencies": {"liboqs": ["runtime-A"]},
+  "quantum_resources": {
+    "HQC": {
+      "state": "no_known_attack",
+      "resource_vector": {"logical_qubits": 100}
+    }
+  }
+}
