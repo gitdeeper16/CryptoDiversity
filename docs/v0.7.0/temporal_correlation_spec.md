@@ -1,7 +1,7 @@
 # Temporal Correlation Specification — CryptoDiversity v0.7.0
 
 **Version:** 1.0 (V7-01)
-**Status:** Approved — implementation may begin after review
+**Status:** Approved — V7-02 may begin
 **Supersedes:** none (extends v0.5.0 overlapping correlation model)
 **Date:** 2026-12-12
 **DOI (v0.7.0):** 10.5281/zenodo.25116899
