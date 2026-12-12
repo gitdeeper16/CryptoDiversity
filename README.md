@@ -266,7 +266,7 @@ Six structural dimensions of risk concentration are missed by counting algorithm
 </p>
 
 <p align="center">
-  <em>V7-01 Temporal Correlation — scenario matrix on mobile. <a href="https://raw.githubusercontent.com/gitdeeper16/CryptoDiversity/main/figures/site-desktop.png" target="_blank">Click to view the full page</a>.</em>
+  <em>V7-01 Temporal Correlation — scenario matrix on mobile. <a href="https://raw.githubusercontent.com/gitdeeper16/CryptoDiversity/main/figures/site-desktop-v7.png" target="_blank">Click to view the full page</a>.</em>
 </p>
 
 ## Figures
