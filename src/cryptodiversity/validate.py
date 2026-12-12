@@ -685,3 +685,24 @@ def _validate_quantum_resources(
                         location=f"quantum_resources[{alg_name!r}].resource_vector",
                     )
                 )
+
+def validate_temporal(config: Configuration) -> List[ValidationError]:
+    """v0.7.0: validate temporal correlation fields (E60).
+
+    E61, E62, E64 are enforced in load_config (structural).
+    E63 is enforced at query time in temporal.py.
+    """
+    errors: List[ValidationError] = []
+
+    # E60: t_min < t_max
+    if config.temporal_horizon is not None:
+        t_min, t_max = config.temporal_horizon
+        if t_min >= t_max:
+            errors.append(ValidationError(
+                code="E60_TEMPORAL_HORIZON_INVALID",
+                message=f"temporal_horizon t_min ({t_min}) must be < t_max ({t_max})",
+                location="temporal_horizon",
+            ))
+
+    return errors
+

@@ -27,12 +27,28 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 
 # ---------------------------------------------------------------------------
 # Dataclasses
 # ---------------------------------------------------------------------------
+
+@dataclass
+class CorrelationInterval:
+    """v0.7.0: time-indexed correlation group membership.
+
+    An interval [start, end) is active for any t with start <= t < end.
+    Multiple intervals MAY reference the same group_id, provided they
+    do not overlap (validation rule E62).
+    """
+    group_id: str
+    start: float          # inclusive
+    end: float            # exclusive
+    affected: List[str]   # component ids; v0.5.0 group semantics
+    note: Optional[str] = None
+
+
 
 @dataclass
 class ImplementationPath:
@@ -78,6 +94,10 @@ class Configuration:
     correlation_groups: Dict[str, List[str]] = field(default_factory=dict)
     quantum_resources: Dict[str, ResourceEntry] = field(default_factory=dict)
     quantum_budget: Dict[str, int] = field(default_factory=dict)
+    # v0.7.0: temporal correlation
+    temporal_horizon: Optional[Tuple[float, float]] = None  # (t_min, t_max)
+    time_unit: Optional[str] = None                          # e.g. "days", "steps"
+    correlation_intervals: List[CorrelationInterval] = field(default_factory=list)
 
 
 @dataclass
@@ -129,7 +149,7 @@ class ConfigFormatError(Exception):
 # Loader
 # ---------------------------------------------------------------------------
 
-_ALLOWED_TOP_KEYS = {"id", "description", "components", "implementation_dependencies", "dependency_uncertainty", "correlation_groups", "quantum_resources", "quantum_budget"}
+_ALLOWED_TOP_KEYS = {"id", "description", "components", "implementation_dependencies", "dependency_uncertainty", "correlation_groups", "quantum_resources", "quantum_budget", "temporal_horizon", "time_unit", "correlation_intervals"}
 _ALLOWED_COMPONENT_KEYS = {
     "id",
     "primary_requirement",
@@ -294,6 +314,7 @@ def load_config(path: Union[str, Path]) -> Configuration:
                 if parsed is not None:
                     components.append(parsed)
 
+    # Early raise: structural errors before semantic loaders (E61-E64)
     if errors:
         raise ConfigFormatError(errors)
 
@@ -482,6 +503,104 @@ def load_config(path: Union[str, Path]) -> Configuration:
             continue
         quantum_budget[dim] = val
 
+    # v0.7.0: temporal correlation (optional)
+    temporal_horizon = None
+    time_unit = None
+    correlation_intervals = []
+
+    horizon_raw = raw.get("temporal_horizon")
+    if horizon_raw is not None:
+        if not isinstance(horizon_raw, (list, tuple)) or len(horizon_raw) != 2:
+            errors.append("top-level.temporal_horizon: expected [t_min, t_max]")
+        else:
+            t_min, t_max = horizon_raw
+            if not isinstance(t_min, (int, float)) or not isinstance(t_max, (int, float)):
+                errors.append("top-level.temporal_horizon: both values must be numbers")
+            elif t_min >= t_max:
+                errors.append(
+                    f"top-level.temporal_horizon: t_min ({t_min}) must be < t_max ({t_max}) (E60)"
+                )
+            else:
+                temporal_horizon = (float(t_min), float(t_max))
+
+    tu_raw = raw.get("time_unit")
+    if tu_raw is not None:
+        if not isinstance(tu_raw, str):
+            errors.append("top-level.time_unit: expected string")
+        else:
+            time_unit = tu_raw
+
+    intervals_raw = raw.get("correlation_intervals", [])
+    if not isinstance(intervals_raw, list):
+        errors.append("top-level.correlation_intervals: expected list")
+        intervals_raw = []
+
+    for idx, iv_raw in enumerate(intervals_raw):
+        if not isinstance(iv_raw, dict):
+            errors.append(f"correlation_intervals[{idx}]: expected object")
+            continue
+        gid = iv_raw.get("group_id")
+        start = iv_raw.get("start")
+        end = iv_raw.get("end")
+        affected = iv_raw.get("affected")
+        note = iv_raw.get("note")
+
+        ok = True
+        if not isinstance(gid, str) or not gid:
+            errors.append(f"correlation_intervals[{idx}].group_id: expected non-empty string")
+            ok = False
+        if not isinstance(start, (int, float)) or not isinstance(end, (int, float)):
+            errors.append(f"correlation_intervals[{idx}]: start/end must be numbers")
+            ok = False
+        elif start == end:
+            errors.append(f"correlation_intervals[{idx}]: start == end (E61)")
+            ok = False
+        elif start > end:
+            errors.append(f"correlation_intervals[{idx}]: start > end")
+            ok = False
+        if not isinstance(affected, list) or not affected:
+            errors.append(f"correlation_intervals[{idx}].affected: expected non-empty list")
+            ok = False
+        else:
+            for cid in affected:
+                if not isinstance(cid, str):
+                    errors.append(f"correlation_intervals[{idx}].affected: entries must be strings")
+                    ok = False
+                    break
+
+        if ok:
+            correlation_intervals.append(CorrelationInterval(
+                group_id=gid,
+                start=float(start),
+                end=float(end),
+                affected=list(affected),
+                note=note,
+            ))
+
+    # E62: overlap within same group_id
+    from collections import defaultdict
+    by_group = defaultdict(list)
+    for iv in correlation_intervals:
+        by_group[iv.group_id].append(iv)
+    for gid, ivs in by_group.items():
+        sorted_ivs = sorted(ivs, key=lambda x: x.start)
+        for i in range(len(sorted_ivs) - 1):
+            a, b = sorted_ivs[i], sorted_ivs[i + 1]
+            if a.end > b.start:
+                errors.append(
+                    f"correlation_intervals: overlapping intervals for group_id {gid!r} "
+                    f"([{a.start},{a.end}) and [{b.start},{b.end})) (E62)"
+                )
+
+    # E64: intervals without horizon
+    if correlation_intervals and temporal_horizon is None:
+        errors.append(
+            "top-level: correlation_intervals present but temporal_horizon missing (E64)"
+        )
+
+    if errors:
+        raise ConfigFormatError(errors)
+
     return Configuration(
         id=cid,
         description=description,
@@ -491,4 +610,7 @@ def load_config(path: Union[str, Path]) -> Configuration:
         correlation_groups=correlation_groups,
         quantum_resources=quantum_resources,
         quantum_budget=quantum_budget,
+        temporal_horizon=temporal_horizon,
+        time_unit=time_unit,
+        correlation_intervals=correlation_intervals,
     )
