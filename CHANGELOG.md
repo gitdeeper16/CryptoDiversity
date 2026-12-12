@@ -1,3 +1,48 @@
+## [0.7.0] - 2026-12-12
+
+### Added
+- **Temporal Correlation** (v0.7.0 core feature).
+- `CorrelationInterval` dataclass (group_id, start, end, affected, note).
+- `temporal_horizon`, `time_unit`, `correlation_intervals` fields in Configuration.
+- `temporal.py` module with:
+  - `groups_at(config, t)` — active groups at time t.
+  - `affected_at(config, t)` — union of affected components at t.
+  - `coverage_at(config, t)` — fraction of components affected at t.
+  - `change_points(config)` — sorted list of membership change times.
+  - `TemporalDomainError` — raised for out-of-domain queries (E63).
+- `TemporalResult` and `TemporalCoveragePoint` dataclasses.
+- `compute_temporal(config)` in report.py.
+- `analyze(with_temporal=False)` opt-in.
+- CLI `--with-temporal` flag.
+- Validation codes: E60, E61, E62, E63, E64.
+- V7-01 experiment (4 scenarios: A/B/C/D).
+- Spec: `docs/v0.7.0/temporal_correlation_spec.md`.
+- Paper: `docs/v0.7.0/paper_v0.7.0.md` + `.pdf`.
+
+### Changed
+- 523 -> 551 tests passing
+- Coverage 88%
+
+### Preserved
+- Full backward compatibility: v0.1.0-v0.6.0 configurations produce identical metrics in v0.7.0 when no `temporal_horizon` is declared.
+- No change to any prior metric.
+
+### Test count
+- v0.6.0: 523 tests, 90% coverage.
+- v0.7.0: **551 tests, 88% coverage**.
+
+### V7-01 result
+- A (one group, full horizon): change_points = [0.0], coverage = 0.666 constant
+- B (partial overlap): change_points = [0.0, 4.0, 6.0], coverage 0.666 -> 1.0 -> 0.666
+- C (disjoint): change_points = [0.0, 5.0], coverage 0.666 -> 0.333
+- D (starts after t_min): change_points = [3.0, 8.0], coverage 1.0 -> 0.0
+
+Coverage(t) is dynamic. `t_min` is a change point only when some group is active at `t_min`.
+
+### DOI
+- Zenodo (v0.7.0, reserved): 10.5281/zenodo.25116899
+- Builds on: v0.6.0 (10.5281/zenodo.25114780)
+
 ## [0.6.0] - 2026-12-12
 
 ### Added

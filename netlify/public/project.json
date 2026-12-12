@@ -1,7 +1,7 @@
 {
   "name": "CryptoDiversity",
   "full_name": "Cryptographic Assumption Concentration and Dependency Risk Analysis",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "date": "2026-12-12",
   "author": "Samir Baladi",
   "affiliation": "Ronin Institute / Rite of Renaissance",
@@ -14,21 +14,21 @@
   "codeberg": "https://codeberg.org/gitdeeper16/CryptoDiversity",
   "bitbucket": "https://bitbucket.org/gitdeeper16/CryptoDiversity",
   "pypi": "https://pypi.org/project/cryptodiversity/",
-  "doi": "10.5281/zenodo.25114780",
+  "doi": "10.5281/zenodo.25116899",
   "doi_all_versions": "10.5281/zenodo.25034664",
   "figshare": "10.6084/m9.figshare.35273260",
   "osf": "10.17605/OSF.IO/PJ7XE",
   "aspredicted": "https://aspredicted.org/vp7qa4.pdf",
   "license": "MIT (code) + CC BY 4.0 (docs/paper)",
-  "status": "v0.6.0 — 523 tests passing — Quantum Resource Exposure",
-  "research_questions": 6,
+  "status": "v0.7.0 — 551 tests passing — Temporal Correlation",
+  "research_questions": 7,
   "modules": 7,
   "figures": 6,
   "experiments": 13,
   "tests": {
-    "total": 523,
-    "passing": 523,
-    "coverage": "90%"
+    "total": 551,
+    "passing": 551,
+    "coverage": "88%"
   },
   "key_findings": [
     "D-001: Two algorithms from the same family yield the same HHI as one algorithm. Count != diversity.",
@@ -39,19 +39,49 @@
     "V3-05: Full 0-to-1 uncertainty gap reproduced inside the engine. Impact_min = 0.0, Impact_max = 1.0.",
     "V4-01: Independent model bounds single-failure impact at 0.5. Correlated model shows true bound is 1.0. Hidden loss: 0.5.",
     "V5-01: Overlap allows provider-stack to disable runtime-B (1/3 -> 2/3 per-group gain). Union Impact_corr(G) unchanged at 1.0.",
-    "V6-01: Quantum_Resource_Exposure is binary and deterministic. not_comparable is not zero. exposure=1.0 means within budget, not safe; exposure=0.0 means exceeds budget, not unsafe."
+    "V6-01: Quantum_Resource_Exposure is binary and deterministic. not_comparable is not zero. exposure=1.0 means within budget, not safe; exposure=0.0 means exceeds budget, not unsafe.",
+    "V7-01: Temporal correlation reveals dynamic coverage. change_points detect membership transitions. Coverage(t) varies over time; static models cannot represent this."
   ],
   "quantum_exposure": {
     "metric": "Quantum_Resource_Exposure",
     "definition": "N_within / N_comparable",
     "coverage_metric": "Coverage = N_comparable / N",
-    "outcomes": ["within_budget", "exceeds_budget", "not_comparable"],
-    "error_codes": ["E50", "E51", "E52", "E53"],
+    "outcomes": [
+      "within_budget",
+      "exceeds_budget",
+      "not_comparable"
+    ],
+    "error_codes": [
+      "E50",
+      "E51",
+      "E52",
+      "E53"
+    ],
     "v6_01_scenarios": [
-      {"id": "A", "budget": "none", "exposure": "not_evaluable", "coverage": 0.0},
-      {"id": "B", "budget": "100 qubits", "exposure": 0.0, "coverage": 1.0},
-      {"id": "C", "budget": "3 dims", "exposure": 1.0, "coverage": 1.0},
-      {"id": "D", "budget": "10000 qubits", "exposure": "not_evaluable", "coverage": 0.0}
+      {
+        "id": "A",
+        "budget": "none",
+        "exposure": "not_evaluable",
+        "coverage": 0.0
+      },
+      {
+        "id": "B",
+        "budget": "100 qubits",
+        "exposure": 0.0,
+        "coverage": 1.0
+      },
+      {
+        "id": "C",
+        "budget": "3 dims",
+        "exposure": 1.0,
+        "coverage": 1.0
+      },
+      {
+        "id": "D",
+        "budget": "10000 qubits",
+        "exposure": "not_evaluable",
+        "coverage": 0.0
+      }
     ]
   },
   "modules_list": [
@@ -81,10 +111,23 @@
     "V3-05: Full 0-to-1 uncertainty gap (v0.3.0)",
     "V4-01: Independent vs correlated (v0.4.0)",
     "V5-01: Disjoint vs overlapping (v0.5.0)",
-    "V6-01: Quantum Resource Exposure (v0.6.0)"
+    "V6-01: Quantum Resource Exposure (v0.6.0)",
+    "V7-01: Temporal correlation (v0.7.0)"
   ],
   "configurations": 18,
   "reports": [
+    {
+      "id": "V7-01",
+      "title": "Temporal Correlation — Scenario Matrix",
+      "files": [
+        "v7_01_A.json",
+        "v7_01_B.json",
+        "v7_01_C.json",
+        "v7_01_D.json",
+        "v7_01_summary.json"
+      ],
+      "doi": "10.5281/zenodo.25116899"
+    },
     {
       "id": "V6-01",
       "title": "Quantum Resource Exposure — Scenario Matrix",
@@ -99,12 +142,48 @@
     }
   ],
   "releases": [
-    {"version": "0.6.0", "doi": "10.5281/zenodo.25114780", "date": "2026-12-12", "title": "Quantum Resource Exposure"},
-    {"version": "0.5.0", "doi": "10.5281/zenodo.25087474", "date": "2026-12-11", "title": "Overlapping Dependency Correlation"},
-    {"version": "0.4.0", "doi": "10.5281/zenodo.25082790", "date": "2026-12-11", "title": "Dependency Correlation"},
-    {"version": "0.3.0", "doi": "10.5281/zenodo.25081572", "date": "2026-12-11", "title": "Dependency Uncertainty"},
-    {"version": "0.2.0-beta", "doi": "10.5281/zenodo.25080175", "date": "2026-12-11", "title": "Dependency-Aware Resilience"},
-    {"version": "0.1.0", "doi": "10.5281/zenodo.25034665", "date": "2026-12-10", "title": "Initial Release"}
+    {
+      "version": "0.7.0",
+      "doi": "10.5281/zenodo.25116899",
+      "date": "2026-12-12",
+      "title": "Temporal Correlation"
+    },
+    {
+      "version": "0.6.0",
+      "doi": "10.5281/zenodo.25114780",
+      "date": "2026-12-12",
+      "title": "Quantum Resource Exposure"
+    },
+    {
+      "version": "0.5.0",
+      "doi": "10.5281/zenodo.25087474",
+      "date": "2026-12-11",
+      "title": "Overlapping Dependency Correlation"
+    },
+    {
+      "version": "0.4.0",
+      "doi": "10.5281/zenodo.25082790",
+      "date": "2026-12-11",
+      "title": "Dependency Correlation"
+    },
+    {
+      "version": "0.3.0",
+      "doi": "10.5281/zenodo.25081572",
+      "date": "2026-12-11",
+      "title": "Dependency Uncertainty"
+    },
+    {
+      "version": "0.2.0-beta",
+      "doi": "10.5281/zenodo.25080175",
+      "date": "2026-12-11",
+      "title": "Dependency-Aware Resilience"
+    },
+    {
+      "version": "0.1.0",
+      "doi": "10.5281/zenodo.25034665",
+      "date": "2026-12-10",
+      "title": "Initial Release"
+    }
   ],
   "related_works": {
     "qmigrate": {
@@ -135,14 +214,75 @@
     "codeberg": "https://codeberg.org/gitdeeper16/CryptoDiversity",
     "bitbucket": "https://bitbucket.org/gitdeeper16/CryptoDiversity",
     "pypi": "https://pypi.org/project/cryptodiversity/",
-    "zenodo": "https://doi.org/10.5281/zenodo.25114780",
+    "zenodo": "https://doi.org/10.5281/zenodo.25116899",
     "zenodo_all": "https://doi.org/10.5281/zenodo.25034664",
     "figshare": "https://doi.org/10.6084/m9.figshare.35273260",
     "osf": "https://doi.org/10.17605/OSF.IO/PJ7XE",
     "aspredicted": "https://aspredicted.org/vp7qa4.pdf"
   },
   "citation": {
-    "apa": "Baladi, S. (2026). CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis (Version 0.6.0). Zenodo. https://doi.org/10.5281/zenodo.25114780",
-    "bibtex": "@software{baladi2026cryptodiversity, author = {Baladi, Samir}, title = {CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis}, year = {2026}, version = {0.6.0}, publisher = {Zenodo}, doi = {10.5281/zenodo.25114780}, url = {https://doi.org/10.5281/zenodo.25114780}}"
+    "apa": "Baladi, S. (2026). CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis (Version 0.7.0). Zenodo. https://doi.org/10.5281/zenodo.25116899",
+    "bibtex": "@software{baladi2026cryptodiversity, author = {Baladi, Samir}, title = {CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis}, year = {2026}, version = {0.7.0}, publisher = {Zenodo}, doi = {10.5281/zenodo.25116899}, url = {https://doi.org/10.5281/zenodo.25116899}}"
+  },
+  "temporal_correlation": {
+    "spec": "docs/v0.7.0/temporal_correlation_spec.md",
+    "metric": "Coverage(t)",
+    "change_points_metric": "change_points()",
+    "query_functions": [
+      "groups_at(t)",
+      "affected_at(t)",
+      "coverage_at(t)",
+      "change_points()"
+    ],
+    "error_codes": [
+      "E60",
+      "E61",
+      "E62",
+      "E63",
+      "E64"
+    ],
+    "v7_01_scenarios": {
+      "A": {
+        "change_points": [
+          0.0
+        ],
+        "coverage_range": [
+          0.666,
+          0.666
+        ]
+      },
+      "B": {
+        "change_points": [
+          0.0,
+          4.0,
+          6.0
+        ],
+        "coverage_range": [
+          0.666,
+          1.0,
+          0.666
+        ]
+      },
+      "C": {
+        "change_points": [
+          0.0,
+          5.0
+        ],
+        "coverage_range": [
+          0.666,
+          0.333
+        ]
+      },
+      "D": {
+        "change_points": [
+          3.0,
+          8.0
+        ],
+        "coverage_range": [
+          1.0,
+          0.0
+        ]
+      }
+    }
   }
 }

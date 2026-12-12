@@ -1,4 +1,3 @@
-
 <div align="center">
 
 # CryptoDiversity
@@ -7,8 +6,9 @@
 
 *Beyond Algorithm Counting: measuring what algorithm counts miss*
 
-[![Version](https://img.shields.io/badge/Version-0.6.0-orange)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-0.7.0-orange)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://python.org)
+[![Zenodo DOI (v0.7.0)](https://img.shields.io/badge/Zenodo%20v0.7.0-10.5281%2Fzenodo.25116899-orange)](https://doi.org/10.5281/zenodo.25116899)
 [![Zenodo DOI (v0.6.0)](https://img.shields.io/badge/Zenodo%20v0.6.0-10.5281%2Fzenodo.25114780-orange)](https://doi.org/10.5281/zenodo.25114780)
 [![Zenodo DOI (v0.5.0)](https://img.shields.io/badge/Zenodo%20v0.5.0-10.5281%2Fzenodo.25087474-orange)](https://doi.org/10.5281/zenodo.25087474)
 [![Zenodo DOI (v0.4.0)](https://img.shields.io/badge/Zenodo%20v0.4.0-10.5281%2Fzenodo.25082790-orange)](https://doi.org/10.5281/zenodo.25082790)
@@ -19,20 +19,20 @@
 [![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FPJ7XE-purple)](https://doi.org/10.17605/OSF.IO/PJ7XE)
 [![PyPI](https://img.shields.io/badge/PyPI-cryptodiversity-blue?logo=pypi&logoColor=white)](https://pypi.org/project/cryptodiversity/)
 [![AsPredicted](https://img.shields.io/badge/AsPredicted-330842-blue)](https://aspredicted.org/vp7qa4.pdf)
-[![Tests](https://img.shields.io/badge/tests-523%20passed-brightgreen)](#testing-and-verification)
+[![Tests](https://img.shields.io/badge/tests-551%20passed-brightgreen)](#testing-and-verification)
 [![License: CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--8903--0029-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-8903-0029)
-[![Status](https://img.shields.io/badge/Status-v0.6.0%20current-brightgreen)](CHANGELOG.md)
+[![Status](https://img.shields.io/badge/Status-v0.7.0%20current-brightgreen)](CHANGELOG.md)
 
-[Paper v0.6.0 (PDF)](docs/v0.6.0/paper_v0.6.0.pdf) · [Paper v0.6.0 (Markdown)](docs/v0.6.0/paper_v0.6.0.md) · [Paper v0.5.0 (PDF)](docs/v0.5.0/paper_v0.5.0.pdf) · [Paper v0.5.0 (Markdown)](docs/v0.5.0/paper_v0.5.0.md) · [Paper v0.4.0 (PDF)](docs/v0.4.0/paper_v0.4.0.pdf) · [Paper v0.4.0 (Markdown)](docs/v0.4.0/paper_v0.4.0.md) · [Paper v0.3.0 (PDF)](docs/v0.3.0/paper_v0.3.0.pdf) · [Paper v0.3.0 (Markdown)](docs/v0.3.0/paper_v0.3.0.md) · [Paper v0.2.0-beta (PDF)](docs/v0.2.0/paper_v0.2.0-beta.pdf) · [Paper v0.2.0-beta (Markdown)](docs/v0.2.0/paper_v0.2.0-beta.md) · [Paper v0.2.0-alpha (PDF)](docs/v0.2.0/paper_v0.2.0.pdf) · [Paper v0.2.0-alpha (Markdown)](docs/v0.2.0/paper_v0.2.0.md) · [Paper v0.1.0 (PDF)](docs/paper_cryptodiversity_v0.1.0.pdf) · [Zenodo v0.6.0](https://doi.org/10.5281/zenodo.25114780) · [Zenodo v0.5.0](https://doi.org/10.5281/zenodo.25087474) · [Zenodo v0.4.0](https://doi.org/10.5281/zenodo.25082790) · [Zenodo v0.3.0](https://doi.org/10.5281/zenodo.25081572) · [Zenodo v0.2.0-beta](https://doi.org/10.5281/zenodo.25080175) · [Zenodo v0.1.0](https://doi.org/10.5281/zenodo.25034665) · [Zenodo (all versions)](https://doi.org/10.5281/zenodo.25034664) · [Figshare](https://doi.org/10.6084/m9.figshare.35273260) · [OSF](https://doi.org/10.17605/OSF.IO/PJ7XE) · [PyPI](https://pypi.org/project/cryptodiversity/) · [GitHub](https://github.com/gitdeeper16/CryptoDiversity) · [GitLab](https://gitlab.com/gitdeeper16/CryptoDiversity) · [Gitea](https://gitea.com/gitdeeper16/CryptoDiversity) · [Codeberg](https://codeberg.org/gitdeeper16/CryptoDiversity) · [Bitbucket](https://bitbucket.org/gitdeeper16/CryptoDiversity)
+[Paper v0.7.0 (PDF)](docs/v0.7.0/paper_v0.7.0.pdf) · [Paper v0.7.0 (Markdown)](docs/v0.7.0/paper_v0.7.0.md) · [Paper v0.6.0 (PDF)](docs/v0.6.0/paper_v0.6.0.pdf) · [Paper v0.6.0 (Markdown)](docs/v0.6.0/paper_v0.6.0.md) · [Paper v0.5.0 (PDF)](docs/v0.5.0/paper_v0.5.0.pdf) · [Paper v0.5.0 (Markdown)](docs/v0.5.0/paper_v0.5.0.md) · [Paper v0.4.0 (PDF)](docs/v0.4.0/paper_v0.4.0.pdf) · [Paper v0.4.0 (Markdown)](docs/v0.4.0/paper_v0.4.0.md) · [Paper v0.3.0 (PDF)](docs/v0.3.0/paper_v0.3.0.pdf) · [Paper v0.3.0 (Markdown)](docs/v0.3.0/paper_v0.3.0.md) · [Paper v0.2.0-beta (PDF)](docs/v0.2.0/paper_v0.2.0-beta.pdf) · [Paper v0.2.0-beta (Markdown)](docs/v0.2.0/paper_v0.2.0-beta.md) · [Paper v0.2.0-alpha (PDF)](docs/v0.2.0/paper_v0.2.0.pdf) · [Paper v0.2.0-alpha (Markdown)](docs/v0.2.0/paper_v0.2.0.md) · [Paper v0.1.0 (PDF)](docs/paper_cryptodiversity_v0.1.0.pdf) · [Zenodo v0.7.0](https://doi.org/10.5281/zenodo.25116899) · [Zenodo v0.6.0](https://doi.org/10.5281/zenodo.25114780) · [Zenodo v0.5.0](https://doi.org/10.5281/zenodo.25087474) · [Zenodo v0.4.0](https://doi.org/10.5281/zenodo.25082790) · [Zenodo v0.3.0](https://doi.org/10.5281/zenodo.25081572) · [Zenodo v0.2.0-beta](https://doi.org/10.5281/zenodo.25080175) · [Zenodo v0.1.0](https://doi.org/10.5281/zenodo.25034665) · [Zenodo (all versions)](https://doi.org/10.5281/zenodo.25034664) · [Figshare](https://doi.org/10.6084/m9.figshare.35273260) · [OSF](https://doi.org/10.17605/OSF.IO/PJ7XE) · [PyPI](https://pypi.org/project/cryptodiversity/) · [GitHub](https://github.com/gitdeeper16/CryptoDiversity) · [GitLab](https://gitlab.com/gitdeeper16/CryptoDiversity) · [Gitea](https://gitea.com/gitdeeper16/CryptoDiversity) · [Codeberg](https://codeberg.org/gitdeeper16/CryptoDiversity) · [Bitbucket](https://bitbucket.org/gitdeeper16/CryptoDiversity)
 
 </div>
 
 ---
 
 > [!IMPORTANT]
-> **Status (v0.6.0, current):** v0.6.0 introduces **Quantum Resource Exposure** — a binary, deterministic metric over **comparable** components. The **V6-01** experiment (four scenarios) shows three distinct outcomes: not_evaluable (no budget, no estimates), 0.0 (exceeds budget), 1.0 (within budget). **523 automated tests passing** (90% coverage).
+> **Status (v0.7.0, current):** v0.7.0 introduces **Temporal Correlation** — a deterministic, declared model of time-varying membership in correlation groups. The **V7-01** experiment (four scenarios A/B/C/D) shows dynamic coverage: change_points detect membership transitions, and `Coverage(t)` varies over time. **551 automated tests passing** (88% coverage).
 >
 > **What exists (cumulative):**
 > - **v0.1.0:** D-001 (baseline HHI/Impact), D-002 (functional resilience), D-003 (Type B implementation concentration).
@@ -42,9 +42,10 @@
 > - **v0.4.0:** Dependency correlation. Declared shared failure units. V4-01 experiment (0.5 -> 1.0 hidden loss).
 > - **v0.5.0:** Overlapping dependency correlation. A dependency may belong to multiple shared failure units. V5-01 experiment (1/3 -> 2/3 per-group gain, union unchanged).
 > - **v0.6.0:** Quantum resource exposure. Binary metric over comparable components. V6-01 experiment (4 scenarios: not_evaluable, 0.0, 1.0, not_evaluable).
+> - **v0.7.0:** Temporal correlation. Declared time-varying membership. `groups_at(t)`, `affected_at(t)`, `coverage_at(t)`, `change_points()`. V7-01 experiment (4 scenarios A/B/C/D).
 > See [reports/README.md](reports/README.md) for scope, results, and limits.
 >
-> **What does not exist yet:** real institutional data, dependency *discovery* (only declared/possible lists), probabilities on possible dependencies, partial implementation failure, dynamic dependency changes, security independence proofs, composite security score, and scaling beyond 18 synthetic configurations. These are open research opportunities, not commitments.
+> **What does not exist yet:** real institutional data, dependency *discovery* (only declared/possible lists), probabilities on possible dependencies, partial implementation failure, dynamic dependency changes beyond declared intervals, security independence proofs, composite security score, and scaling beyond 18 synthetic configurations. These are open research opportunities, not commitments.
 >
 > **Scope:** All conclusions apply to the 18 synthetic configurations. They do not generalize beyond their stated scenarios.
 
@@ -85,20 +86,20 @@ The framework separates two independent axes:
 - **Type A:** mathematical assumption family (LAT, COD, HASH).
 - **Type B:** software implementation (builds, libraries, artifacts).
 
-It provides a taxonomy, a validation layer (17 error codes), four metrics (HHI, Impact, Exposure, ImplImpact), a Python package, and three frozen experiments.
+It provides a taxonomy, a validation layer (E01–E64), eight metrics (HHI, Impact, Exposure, ImplImpact, Impact_B+, Impact_min, Impact_max, Impact_corr, Quantum_Resource_Exposure, Coverage(t), change_points), a Python package, and ten frozen experiments.
 
 ## Central question
 
 > Under joint temporal and operational uncertainty, does counting deployed algorithms or measuring family concentration alone capture the level of diversity and resilience in cryptographic configurations?
 
-**Core contribution:** *Two-Axis Cryptographic Dependency Measurement.*
+**Core contribution:** *Two-Axis Cryptographic Dependency Measurement with temporal extension.*
 
 - A migration method asks: *which algorithm should we deploy?*
-- **CryptoDiversity** asks: *does deploying multiple algorithms actually reduce risk concentration?*
+- **CryptoDiversity** asks: *does deploying multiple algorithms actually reduce risk concentration — and does that concentration change over time?*
 
 ## Two-axis framework
 
-The framework is defined by two independent axes and four metrics:
+The framework is defined by two independent axes, extended with temporal and quantum dimensions:
 
 1. **Type A — Mathematical Assumption Dependency.** Each component declares a `primary_family` (LAT, COD, HASH) and one or more `requirements` (kem, sig) with a primary algorithm and optional substitutes. Measured by **HHI** (Primary-Family Concentration) and **Impact** (Family Failure Impact).
 
@@ -112,9 +113,9 @@ The two axes are structurally independent. Configurations with identical HHI can
 
 - A two-axis framework (Type A + Type B) for cryptographic dependency.
 - A taxonomy of 3 broad families, 6 operational algorithms, 6 function bindings.
-- Four metrics (HHI, Impact, Exposure, ImplImpact).
-- A Python package (`cryptodiversity` 0.6.0) with 523 tests.
-- Three frozen experiments (D-001, D-002, D-003) on 18 synthetic configurations.
+- Twelve metrics (HHI, Impact, Exposure, ImplImpact, Impact_B+, Impact_min, Impact_max, Impact_corr, Quantum_Resource_Exposure, Coverage(t), change_points, Coverage).
+- A Python package (`cryptodiversity` 0.7.0) with 551 tests.
+- Ten frozen experiments (D-001, D-002, D-003, D-004, D-005, D-006, V3-05, V4-01, V5-01, V6-01, V7-01) on 18 synthetic configurations.
 - Six publication figures.
 
 **Out of scope**
@@ -126,17 +127,20 @@ The two axes are structurally independent. Configurations with identical HHI can
 - Subtype-level taxonomy (Module-LWE vs NTRU, etc.).
 - Scaling beyond N=18.
 - Production deployment.
+- Dynamic budget over time (deferred to v0.8.0).
+- Graded margin / excess_ratio (deferred to v0.8.0).
 
 ## What is measured vs. what is claimed
 
-**Measured across v0.1.0–v0.6.0**
+**Measured across v0.1.0–v0.7.0**
 
 - Six frozen experiments: D-001, D-002, D-003, D-004, D-005, D-006.
 - Two version experiments: V3-05 (uncertainty), V4-01 (correlation).
 - One overlap experiment: V5-01 (disjoint vs overlapping).
 - One quantum exposure experiment: V6-01 (four scenarios).
+- One temporal experiment: V7-01 (four scenarios A/B/C/D).
 - 18 synthetic configurations (10 baseline + 4 D-002 variants + 1 D-003 variant + 3 reused).
-- 523 automated tests passing.
+- 551 automated tests passing.
 
 **Analytical (computed, not measured)**
 
@@ -144,6 +148,7 @@ The two axes are structurally independent. Configurations with identical HHI can
 - Per-component capability under each family.
 - Type B distribution per implementation.
 - `Impact_min`, `Impact_max`, `Impact_corr`, `Quantum_Resource_Exposure` bounds.
+- `groups_at(t)`, `affected_at(t)`, `coverage_at(t)`, `change_points()` (v0.7.0).
 
 **Not claimed**
 
@@ -154,6 +159,8 @@ The two axes are structurally independent. Configurations with identical HHI can
 - That any configuration is "more secure".
 - That overlapping groups imply statistical correlation or transitive failure.
 - That quantum resource estimates imply breakability or a timeline.
+- That `coverage_at(t) = 1.0` means "safe" or `coverage_at(t) = 0.0` means "unsafe".
+- That change points are observed events — they are configuration changes.
 
 ## Key results
 
@@ -168,6 +175,7 @@ Across experiments on synthetic configurations, with **HHI** = family concentrat
 | V4-01 | Dependency correlation | Independent model bounds single-failure impact at 0.5. Correlated model shows true bound is 1.0. Hidden loss: **0.5**. |
 | V5-01 | Overlapping correlation | `Impact_corr(provider-stack)` goes from 1/3 (disjoint) to 2/3 (overlapping). Union `Impact_corr(G)` stays 1.0. Gain: **1/3**. |
 | V6-01 | Quantum resource exposure | Four scenarios: not_evaluable (no budget), 0.0 (exceeds budget), 1.0 (within budget), not_evaluable (no estimates). |
+| V7-01 | Temporal correlation | Four scenarios A/B/C/D: change_points detect membership transitions, Coverage(t) varies dynamically. A: constant 0.666. B: 0.666 -> 1.0 -> 0.666. C: 0.666 -> 0.333. D: 1.0 -> 0.0. |
 
 ### D-002: HHI vs Impact divergence
 
@@ -234,22 +242,33 @@ Across experiments on synthetic configurations, with **HHI** = family concentrat
 
 **Observation:** `not_evaluable` is not `0.0`. `Coverage` separates coverage from exposure. `exposure = 1.0` means "within budget", not "safe".
 
+### V7-01: Temporal correlation
+
+| Scenario | `change_points` | `Coverage(t)` | Interpretation |
+|---|---|---|---|
+| A | `[0.0]` | 0.666 constant | One group, full horizon |
+| B | `[0.0, 4.0, 6.0]` | 0.666 -> 1.0 -> 0.666 | Partial overlap, coverage peak |
+| C | `[0.0, 5.0]` | 0.666 -> 0.333 | Disjoint intervals, coverage drop |
+| D | `[3.0, 8.0]` | 1.0 -> 0.0 | Starts after t_min, coverage rise then fall |
+
+**Observation:** `Coverage(t)` is dynamic. `change_points` identifies critical times. `t_min` is a change point only when some group is active at `t_min`. Static correlation models cannot represent any of B, C, or D.
+
 ### Summary
 
-Five structural dimensions of risk concentration are missed by counting algorithms: family composition (Type A), implementation distribution (Type B), failure correlation (v0.4.0), overlap in shared failure units (v0.5.0), and quantum resource exposure (v0.6.0). None is a substitute for the others.
-
+Six structural dimensions of risk concentration are missed by counting algorithms: family composition (Type A), implementation distribution (Type B), failure correlation (v0.4.0), overlap in shared failure units (v0.5.0), quantum resource exposure (v0.6.0), and temporal correlation (v0.7.0). None is a substitute for the others.
 
 ## 📱 Mobile Reports View
 
 <p align="center">
   <a href="https://github.com/gitdeeper16/CryptoDiversity/blob/main/figures/site-preview.png">
-    <img src="https://raw.githubusercontent.com/gitdeeper16/CryptoDiversity/main/figures/site-preview.png" alt="CryptoDiversity v0.6.0 — Mobile View" width="320">
+    <img src="https://raw.githubusercontent.com/gitdeeper16/CryptoDiversity/main/figures/site-preview.png" alt="CryptoDiversity v0.7.0 — Mobile View" width="320">
   </a>
 </p>
 
 <p align="center">
-  <em>V6-01 Quantum Resource Exposure — scenario matrix on mobile. <a href="https://raw.githubusercontent.com/gitdeeper16/CryptoDiversity/main/figures/site-desktop.png" target="_blank">Click to view the full page</a>.</em>
+  <em>V7-01 Temporal Correlation — scenario matrix on mobile. <a href="https://raw.githubusercontent.com/gitdeeper16/CryptoDiversity/main/figures/site-desktop.png" target="_blank">Click to view the full page</a>.</em>
 </p>
+
 ## Figures
 
 All figures are stored in `figures/`.
@@ -318,10 +337,11 @@ All figures are stored in `figures/`.
 | Step | Method |
 |---|---|
 | Comparison | Exact (deterministic) |
-| Metrics | HHI, Impact, Exposure, ImplImpact, Impact_min, Impact_max, Impact_corr, Quantum_Resource_Exposure |
+| Metrics | HHI, Impact, Exposure, ImplImpact, Impact_min, Impact_max, Impact_corr, Quantum_Resource_Exposure, Coverage(t), change_points |
 | Failure model | Family failure = modeled scenario, not a claim |
+| Temporal model | Declared intervals, deterministic (v0.7.0) |
 | Scope (Type B) | `whole_library` only in v0.1.0 |
-| Reproducibility | JSON records, 523 tests |
+| Reproducibility | JSON records, 551 tests |
 
 ## Experimental programme
 
@@ -337,6 +357,7 @@ All figures are stored in `figures/`.
 | **V4-01** | Independent vs correlated | 2 configs | Executed (v0.4.0) |
 | **V5-01** | Disjoint vs overlapping | 2 configs | Executed (v0.5.0) |
 | **V6-01** | Quantum resource exposure | 4 configs | Executed (v0.6.0) |
+| **V7-01** | Temporal correlation | 4 configs | Executed (v0.7.0) |
 
 ### v0.1.0 experimental series (CLOSED)
 
@@ -352,10 +373,10 @@ See [reports/README.md](reports/README.md) for per-experiment results, frozen fi
 
 | Check | Result |
 |---|---|
-| Test suite | `523 / 523 passed` |
+| Test suite | `551 / 551 passed` |
 | Figure scripts | Deterministic (JSON records) |
 | Paper PDF | Generated from Markdown |
-| DOI | `10.5281/zenodo.25114780` |
+| DOI | `10.5281/zenodo.25116899` |
 
 ---
 
@@ -452,6 +473,18 @@ print(f"exposure: {report.quantum_exposure.exposure}")
 print(f"coverage: {report.quantum_exposure.coverage}")
 ```
 
+Temporal correlation (v0.7.0)
+
+```python
+from cryptodiversity.config import load_config
+from cryptodiversity.report import analyze
+
+cfg = load_config("tests/fixtures/configs/v0.7.0/temporal_valid.json")
+report = analyze(cfg, with_temporal=True)
+for cp in report.temporal.coverage_at_points:
+    print(f"t={cp.t}: coverage={cp.coverage}, groups={cp.active_groups}")
+```
+
 Reproduce all experiments
 
 ```bash
@@ -462,6 +495,7 @@ PYTHONPATH=src python3 scripts/run_v3_full_gap.py
 PYTHONPATH=src python3 scripts/run_v4_01.py
 PYTHONPATH=src python3 scripts/run_v5_01.py
 PYTHONPATH=src python3 scripts/run_v6_01.py
+PYTHONPATH=src python3 scripts/run_v7_01.py
 ```
 
 Repository structure
@@ -493,11 +527,11 @@ CryptoDiversity/
 │   ├── v0.3.0/
 │   ├── v0.4.0/
 │   ├── v0.5.0/
-│   └── v0.6.0/
-│       ├── resource_model.md
-│       ├── quantum_horizon_spec.md
-│       ├── paper_v0.6.0.md
-│       └── paper_v0.6.0.pdf
+│   ├── v0.6.0/
+│   └── v0.7.0/
+│       ├── temporal_correlation_spec.md
+│       ├── paper_v0.7.0.md
+│       └── paper_v0.7.0.pdf
 │
 ├── figures/
 │
@@ -513,13 +547,15 @@ CryptoDiversity/
 │   ├── v3_full_gap.json
 │   ├── v4_01_A.json + v4_01_B.json + v4_01_summary.json
 │   ├── v5_01_disjoint.json + v5_01_overlap.json + v5_01_summary.json
-│   └── v6_01_*.json + v6_01_summary.json
+│   ├── v6_01_*.json + v6_01_summary.json
+│   └── v7_01_A.json + v7_01_B.json + v7_01_C.json + v7_01_D.json + v7_01_summary.json
 │
 ├── src/cryptodiversity/
 │   ├── __init__.py
 │   ├── taxonomy.py
 │   ├── config.py
 │   ├── validate.py
+│   ├── temporal.py
 │   ├── metrics.py
 │   ├── report.py
 │   └── cli.py
@@ -528,12 +564,15 @@ CryptoDiversity/
 │   ├── run_d001_baseline.py
 │   ├── ...
 │   ├── run_v6_01.py
+│   └── run_v7_01.py
 │
 └── tests/
     ├── fixtures/configs/v0.6.0/
+    ├── fixtures/configs/v0.7.0/
     ├── test_ground_truth.py
     ├── ...
-    └── test_cli_quantum.py
+    ├── test_cli_quantum.py
+    └── test_cli_temporal.py
 ```
 
 Testing and verification
@@ -541,7 +580,7 @@ Testing and verification
 Element Status
 Taxonomy (3 families, 6 algorithms, 6 bindings) Complete
 Config model + structural validation Complete
-Semantic validation (17 + 5 + 7 + 3 + 4 error codes) Complete
+Semantic validation (E01–E64) Complete
 HHI (Type A concentration) Complete
 Impact (Type A consequence) Complete
 Exposure (Type B concentration) Complete
@@ -551,7 +590,8 @@ Impact_min / Impact_max (uncertainty, v0.3.0) Complete
 Impact_corr (correlation, v0.4.0) Complete
 Impact_corr with overlap (v0.5.0) Complete
 Quantum_Resource_Exposure (v0.6.0) Complete
-CLI (validate, analyze, analyze-dir, --scenario, --with-bounds, --with-correlation, --with-quantum-exposure) Complete
+groups_at / affected_at / coverage_at / change_points (v0.7.0) Complete
+CLI (validate, analyze, analyze-dir, --scenario, --with-bounds, --with-correlation, --with-quantum-exposure, --with-temporal) Complete
 D-001 Executed (CLOSED)
 D-002 Executed (CLOSED)
 D-003 Executed (CLOSED)
@@ -562,15 +602,16 @@ V3-05 Executed
 V4-01 Executed
 V5-01 Executed
 V6-01 Executed
-Automated tests 523 / 523 passed
+V7-01 Executed
+Automated tests 551 / 551 passed
 Figures 1 to 6 Generated
-Paper (Markdown + PDF) Written (v0.1.0–v0.6.0)
+Paper (Markdown + PDF) Written (v0.1.0–v0.7.0)
 Pre-registration (AsPredicted #330,842) Published
-DOI 10.5281/zenodo.25114780
+DOI 10.5281/zenodo.25116899
 
 ```bash
 PYTHONPATH=src pytest tests/ -q
-# 523 passed
+# 551 passed
 ```
 
 What this repository does not claim
@@ -584,6 +625,8 @@ What this repository does not claim
 · That overlapping groups imply statistical correlation, transitive failure, or co-failure probability.
 · That quantum resource estimates imply breakability, a timeline, or a probability.
 · That exposure = 1.0 means "safe" or exposure = 0.0 means "unsafe".
+· That coverage_at(t) = 1.0 means "safe" or coverage_at(t) = 0.0 means "unsafe".
+· That change points are observed events — they are configuration changes.
 · A CRQC date forecast.
 · Production deployment or operational readiness.
 · A general-purpose cryptographic inventory tool.
@@ -596,12 +639,13 @@ T2 Broad-family taxonomy only Subtypes (Module-LWE vs NTRU) are documented but n
 T3 Exposure == Impact in v0.1.0 By modeling assumption (no alternative implementation paths).
 T4 Whole-library scope Type B is measured at whole-library granularity only.
 T5 No real deployment data All configurations are synthetic.
-T6 Single tool implementation cryptodiversity 0.6.0.
+T6 Single tool implementation cryptodiversity 0.7.0.
 T7 No correlation discovery Correlation groups are declared, not discovered.
 T8 No statistical correlation correlation_groups encodes a declared shared failure unit; no probability or coefficient is estimated.
 T9 No transitive closure Failure of a group affects only its members. Sharing a member does not propagate failure between groups.
 T10 No hardware timeline Resource estimates are published figures, not predictions of hardware availability.
 T11 No probability The model is deterministic; no probability of a quantum computer or of an attack is estimated.
+T12 Declared temporal intervals Temporal membership is declared, not inferred. No continuous-time stochastic process is modeled.
 
 Related work
 
@@ -621,7 +665,7 @@ Machine-readable metadata is in CITATION.cff.
 
 APA
 
-Baladi, S. (2026). CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis (Version 0.6.0). Zenodo. https://doi.org/10.5281/zenodo.25114780
+Baladi, S. (2026). CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis (Version 0.7.0). Zenodo. https://doi.org/10.5281/zenodo.25116899
 
 <details>
 <summary><b>BibTeX (paper)</b></summary>
@@ -631,10 +675,10 @@ Baladi, S. (2026). CryptoDiversity: Cryptographic Assumption Concentration and D
   author    = {Baladi, Samir},
   title     = {CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis},
   year      = {2026},
-  version   = {0.6.0},
+  version   = {0.7.0},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25114780},
-  url       = {https://doi.org/10.5281/zenodo.25114780}
+  doi       = {10.5281/zenodo.25116899},
+  url       = {https://doi.org/10.5281/zenodo.25116899}
 }
 ```
 
@@ -645,6 +689,7 @@ Related identifiers
 Resource Identifier Type
 Zenodo (CryptoDiversity) 10.5281/zenodo.25034665 DOI
 Figshare (CryptoDiversity) 10.6084/m9.figshare.35273260 DOI
+Zenodo (v0.7.0) 10.5281/zenodo.25116899 DOI
 Zenodo (v0.6.0) 10.5281/zenodo.25114780 DOI
 Zenodo (v0.5.0) 10.5281/zenodo.25087474 DOI
 Zenodo (v0.4.0) 10.5281/zenodo.25082790 DOI
@@ -664,7 +709,7 @@ Ronin Institute / Rite of Renaissance
 Resource Link
 Email gitdeeper@gmail.com
 ORCID 0009-0003-8903-0029
-Zenodo 10.5281/zenodo.25114780
+Zenodo 10.5281/zenodo.25116899
 Figshare 10.6084/m9.figshare.35273260
 OSF 10.17605/OSF.IO/PJ7XE
 PyPI cryptodiversity
@@ -708,10 +753,10 @@ Documentation and papers: CC BY 4.0. Code: MIT (see LICENSE).
 
 <div align="center">
 
-CryptoDiversity v0.6.0: cryptographic assumption concentration and dependency risk analysis.
+CryptoDiversity v0.7.0: cryptographic assumption concentration and dependency risk analysis.
 
 © 2026 Samir Baladi · Ronin Institute / Rite of Renaissance
 
-DOI: 10.5281/zenodo.25114780 (v0.6.0) · All versions: 10.5281/zenodo.25034664 · Figshare: 10.6084/m9.figshare.35273260 · OSF: 10.17605/OSF.IO/PJ7XE · PyPI: cryptodiversity · AsPredicted #330,842 · ORCID: 0009-0003-8903-0029
+DOI: 10.5281/zenodo.25116899 (v0.7.0) · All versions: 10.5281/zenodo.25034664 · Figshare: 10.6084/m9.figshare.35273260 · OSF: 10.17605/OSF.IO/PJ7XE · PyPI: cryptodiversity · AsPredicted #330,842 · ORCID: 0009-0003-8903-0029
 
 </div>

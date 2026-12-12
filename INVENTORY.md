@@ -2,7 +2,7 @@
 
 **CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis**
 
-Version: 0.6.0
+Version: 0.7.0
 Date: 2026-12-12
 
 ---
@@ -14,10 +14,11 @@ Date: 2026-12-12
 | `__init__.py` | Package entry point |
 | `taxonomy.py` | Families, algorithms, functional bindings |
 | `config.py` | Dataclasses, `load_config`, `ConfigFormatError` |
-| `validate.py` | Semantic validation (17 v0.1.0 + 5 v0.2.0-beta + 7 v0.3.0 + 3 v0.4.0 + 4 v0.6.0 error codes) |
+| `validate.py` | Semantic validation (17 v0.1.0 + 5 v0.2.0-beta + 7 v0.3.0 + 3 v0.4.0 + 4 v0.6.0 + 1 v0.7.0 error codes) |
+| `temporal.py` | v0.7.0 temporal correlation: `groups_at`, `affected_at`, `coverage_at`, `change_points`, `TemporalDomainError` |
 | `metrics.py` | HHI, Impact, Exposure, ImplImpact, Impact_B+, Impact_min, Impact_max, Impact_corr, Quantum_Resource_Exposure |
-| `report.py` | `Report`, `analyze`, `analyze_checked`, `UncertaintyBounds`, `CorrelationBounds`, `QuantumExposure` |
-| `cli.py` | CLI: validate, analyze, analyze-dir, --scenario, --with-bounds, --with-correlation, --with-quantum-exposure |
+| `report.py` | `Report`, `analyze`, `analyze_checked`, `UncertaintyBounds`, `CorrelationBounds`, `QuantumExposure`, `TemporalResult` |
+| `cli.py` | CLI: validate, analyze, analyze-dir, --scenario, --with-bounds, --with-correlation, --with-quantum-exposure, --with-temporal |
 
 ## Tests (tests/)
 
@@ -48,7 +49,10 @@ Date: 2026-12-12
 | `test_quantum_validation.py` | v0.6.0 schema + validation | 10 |
 | `test_quantum_metrics.py` | v0.6.0 metrics | 9 |
 | `test_cli_quantum.py` | v0.6.0 CLI | 4 |
-| **Total** | | **523** |
+| `test_temporal_validation.py` | v0.7.0 schema + validation | 12 |
+| `test_temporal_metrics.py` | v0.7.0 metrics | 13 |
+| `test_cli_temporal.py` | v0.7.0 CLI | 3 |
+| **Total** | | **551** |
 
 ## Fixtures (tests/fixtures/configs/)
 
@@ -117,6 +121,7 @@ Date: 2026-12-12
 | `run_v4_01.py` | V4-01: independent vs correlated (0.5 -> 1.0) |
 | `run_v5_01.py` | V5-01: disjoint vs overlapping (1/3 -> 2/3) |
 | `run_v6_01.py` | V6-01: quantum resource exposure (4 scenarios) |
+| `run_v7_01.py` | V7-01: temporal correlation (4 scenarios: A/B/C/D) |
 
 ## Reports (reports/)
 
@@ -134,6 +139,7 @@ Date: 2026-12-12
 | `v4_01_A.json` + `v4_01_B.json` + `v4_01_summary.json` | V4-01 experiment records |
 | `v5_01_disjoint.json` + `v5_01_overlap.json` + `v5_01_summary.json` | V5-01 experiment records |
 | `v6_01_A_no_budget.json` + `v6_01_B_tiny_budget.json` + `v6_01_C_huge_budget.json` + `v6_01_D_no_estimates.json` + `v6_01_summary.json` | V6-01 experiment records |
+| `v7_01_A.json` + `v7_01_B.json` + `v7_01_C.json` + `v7_01_D.json` + `v7_01_summary.json` | V7-01 experiment records |
 
 ## Documentation (docs/)
 
@@ -162,6 +168,9 @@ Date: 2026-12-12
 | `v0.6.0/quantum_horizon_spec.md` | v0.6.0 specification (491 lines) |
 | `v0.6.0/paper_v0.6.0.md` | v0.6.0 paper (Markdown, 376 lines) |
 | `v0.6.0/paper_v0.6.0.pdf` | v0.6.0 paper (PDF, 96 KB) |
+| `v0.7.0/temporal_correlation_spec.md` | v0.7.0 specification (252 lines) |
+| `v0.7.0/paper_v0.7.0.md` | v0.7.0 paper (Markdown) |
+| `v0.7.0/paper_v0.7.0.pdf` | v0.7.0 paper (PDF, 34 KB) |
 | `AsPredicted #330842.pdf` | Pre-registration record |
 
 ## OSF registration (root)
@@ -180,6 +189,8 @@ Date: 2026-12-12
 | `Figure_04_HHI_vs_Impact_C6.png` | D-002 |
 | `Figure_05_Type_A_vs_Type_B.png` | Type A/B independence |
 | `Figure_06_Implementation_Exposure.png` | Type B detail |
+| `site-preview.png` | Mobile site preview (v0.6.0) |
+| `site-desktop.png` | Desktop site preview (v0.6.0) |
 
 ---
 
@@ -187,6 +198,7 @@ Date: 2026-12-12
 
 | Resource | Identifier |
 |----------|-----------|
+| Zenodo (v0.7.0) | [10.5281/zenodo.25116899](https://doi.org/10.5281/zenodo.25116899) |
 | Zenodo (v0.6.0) | [10.5281/zenodo.25114780](https://doi.org/10.5281/zenodo.25114780) |
 | Zenodo (v0.5.0) | [10.5281/zenodo.25087474](https://doi.org/10.5281/zenodo.25087474) |
 | Zenodo (v0.4.0) | [10.5281/zenodo.25082790](https://doi.org/10.5281/zenodo.25082790) |
