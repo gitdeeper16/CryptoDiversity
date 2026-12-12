@@ -20,7 +20,7 @@
   "osf": "10.17605/OSF.IO/PJ7XE",
   "aspredicted": "https://aspredicted.org/vp7qa4.pdf",
   "license": "MIT (code) + CC BY 4.0 (docs/paper)",
-  "status": "v0.8.0 — 571 tests passing — Migration Scheduling",
+  "status": "v0.8.0 — 571 tests passing — Migration Scheduling — FINAL RELEASE",
   "research_questions": 8,
   "modules": 7,
   "figures": 6,
@@ -160,7 +160,7 @@
       "version": "0.8.0",
       "doi": "10.5281/zenodo.25122296",
       "date": "2026-12-12",
-      "title": "Migration Scheduling"
+      "title": "Migration Scheduling — FINAL RELEASE"
     },
     {
       "version": "0.7.0",
@@ -345,5 +345,6 @@
         "description": "cycle, E71"
       }
     }
-  }
+  },
+  "final_release": true
 }
