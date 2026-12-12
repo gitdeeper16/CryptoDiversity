@@ -238,6 +238,18 @@ Across experiments on synthetic configurations, with **HHI** = family concentrat
 
 Five structural dimensions of risk concentration are missed by counting algorithms: family composition (Type A), implementation distribution (Type B), failure correlation (v0.4.0), overlap in shared failure units (v0.5.0), and quantum resource exposure (v0.6.0). None is a substitute for the others.
 
+
+## 📱 Mobile Reports View
+
+<p align="center">
+  <a href="https://github.com/gitdeeper16/CryptoDiversity/blob/main/figures/reports-mobile.png">
+    <img src="https://raw.githubusercontent.com/gitdeeper16/CryptoDiversity/main/figures/reports-mobile-preview.png" alt="CryptoDiversity v0.6.0 — Mobile Reports View" width="360">
+  </a>
+</p>
+
+<p align="center">
+  <em>V6-01 Quantum Resource Exposure — scenario matrix on mobile. Click to view the full page.</em>
+</p>
 ## Figures
 
 All figures are stored in `figures/`.

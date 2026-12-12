@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141923">
-    <meta name="description" content="CryptoDiversity v0.5.0 documentation: two-axis framework, dependency uncertainty bounds, overlapping dependency correlation, versioned experiments, reproducibility, and citation.">
-  <title>Documentation — CryptoDiversity v0.5.0</title>
+    <meta name="description" content="CryptoDiversity v0.6.0 documentation: two-axis framework, dependency uncertainty bounds, overlapping dependency correlation, quantum resource exposure, versioned experiments, reproducibility, and citation.">
+  <title>Documentation — CryptoDiversity v0.6.0</title>
   <style>
     :root{
       --night:#141923;--night-2:#1c2330;--paper:#f4f3ec;--paper-2:#eae9e0;--white:#fffefa;
@@ -172,7 +172,7 @@
     <div class="wrap nav">
       <a class="brand" href="index.html" aria-label="CryptoDiversity home"><span class="brand-mark" aria-hidden="true"><i></i></span><span>CryptoDiversity</span></a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="dashboard.html">Dashboard</a><a href="reports.html">Reports</a><a class="nav-cta" href="https://doi.org/10.5281/zenodo.25087474" target="_blank" rel="noopener">Research record · v0.5.0 ↗</a>
+        <a href="index.html">Home</a><a href="documentation.html" aria-current="page">Documentation</a><a href="dashboard.html">Dashboard</a><a href="reports.html">Reports</a><a class="nav-cta" href="https://doi.org/10.5281/zenodo.25114780" target="_blank" rel="noopener">Research record · v0.6.0 ↗</a>
       </nav>
     </div>
   </header>
@@ -183,8 +183,8 @@
         <div>
           <p class="eyebrow">Documentation · framework, metrics, methods</p>
           <h1>Measure the<br><em>dependencies.</em></h1>
-        <p class="hero-copy">CryptoDiversity documents a two-axis method for examining cryptographic assumption concentration and software implementation dependency during post-quantum migration, now including overlapping dependency correlation.</p>
-          <div class="hero-meta"><span><i class="meta-dot"></i><b>v0.5.0</b> current</span><span><i class="meta-dot"></i><b>476</b> tests · 91% coverage</span><span><i class="meta-dot"></i><b>18</b> synthetic configurations</span></div>
+        <p class="hero-copy">CryptoDiversity documents a two-axis method for examining cryptographic assumption concentration and software implementation dependency during post-quantum migration, now including overlapping dependency correlation and quantum resource exposure.</p>
+          <div class="hero-meta"><span><i class="meta-dot"></i><b>v0.6.0</b> current</span><span><i class="meta-dot"></i><b>523</b> tests · 91% coverage</span><span><i class="meta-dot"></i><b>18</b> synthetic configurations</span></div>
         </div>
         <aside class="hero-note" aria-label="Documentation scope">
           <div class="note-top"><span>Read this guide</span><span class="status">● Methods</span></div>
@@ -223,7 +223,7 @@
             <div class="fields"><div class="field"><code>implementation</code><span>Identifier for the software build or library used.</span></div><div class="field"><code>scope</code><span>Historical v0.1.0 only: Type B used <code>whole_library</code> scope.</span></div><div class="field"><code>independence</code><span>Shared and independent builds create different exposure profiles.</span></div></div>
           </article>
         </div>
-        <div class="dependency-note"><b>Dependency records</b><span>v0.3.0 distinguishes <strong>declared</strong> dependencies from <strong>possible</strong> dependencies. In v0.5.0, <strong>correlation groups may overlap</strong>; shared failure units remain explicitly declared and are <strong>not discovered</strong>. Group failure affects only its members, with no transitive closure or double-counting in the union. No probabilities or statistical correlation coefficients are inferred or estimated.</span></div>
+        <div class="dependency-note"><b>Dependency records</b><span>v0.3.0 distinguishes <strong>declared</strong> dependencies from <strong>possible</strong> dependencies. In v0.5.0, <strong>correlation groups may overlap</strong>; shared failure units remain explicitly declared and are <strong>not discovered</strong>. Group failure affects only its members, with no transitive closure or double-counting in the union. No probabilities or statistical correlation coefficients are inferred or estimated. Quantum resource estimates are deterministic and do not imply breakability, a timeline, or probability.</span></div>
         <div class="taxonomy-grid" aria-label="Taxonomy summary">
           <article class="taxonomy-card"><small>Assumption families</small><strong>3 broad families</strong><p>LAT · COD · HASH</p></article>
           <article class="taxonomy-card"><small>Operational algorithms</small><strong>6 algorithms</strong><p>Subtypes are documented but not separated in metrics.</p></article>
@@ -235,7 +235,7 @@
 
     <section class="section dark-section" id="metrics">
       <div class="wrap">
-        <div class="section-head"><div><p class="section-label">03 / Metrics</p><h2>Core measures, uncertainty bounds, and overlapping correlation.</h2></div><p>HHI and Impact describe Type A; Exposure and ImplImpact describe Type B. v0.3.0 adds dependency uncertainty bounds; v0.4.0 adds scenario-based correlation impact; v0.5.0 allows overlapping groups.</p></div>
+        <div class="section-head"><div><p class="section-label">03 / Metrics</p><h2>Core measures, uncertainty bounds, and overlapping correlation.</h2></div><p>HHI and Impact describe Type A; Exposure and ImplImpact describe Type B. v0.3.0 adds dependency uncertainty bounds; v0.4.0 adds scenario-based correlation impact; v0.5.0 allows overlapping groups; v0.6.0 adds Quantum_Resource_Exposure.</p></div>
         <div class="metric-grid">
           <article class="metric-card"><div class="metric-axis">Type A · Family concentration</div><h3>HHI</h3><p>Measures primary-family concentration across the configuration.</p><small>Question: how concentrated is the family profile?</small></article>
           <article class="metric-card"><div class="metric-axis">Type A · Family consequence</div><h3>Impact</h3><p>Measures the consequence of a modeled family-failure scenario.</p><small>Functional substitutes can change the modeled impact.</small></article>
@@ -257,13 +257,13 @@
           <article class="process-card"><h3>Compute the metrics</h3><p>Calculate HHI, Impact, Exposure, ImplImpact, uncertainty bounds, and—when requested—Impact_corr for declared correlated or overlapping failure scenarios.</p></article>
           <article class="process-card"><h3>Compare versioned records</h3><p>Interpret each result within its release, modeled scenario, and stated limits; the historic D-series and later experiments are distinct.</p></article>
         </div>
-        <div class="validation-box"><div><h3>Evaluation protocol</h3><p>The protocol uses exact deterministic comparison. Failure and shared failure are modeled scenarios. `correlation_groups` declares shared failure units and may overlap; it does not discover correlation, assign probabilities, estimate a statistical coefficient, or create transitive propagation.</p></div><div class="validation-facts"><div class="validation-fact"><strong>17 codes</strong><span>Validation layer</span></div><div class="validation-fact"><strong>JSON</strong><span>Frozen experiment records</span></div><div class="validation-fact"><strong>476 tests</strong><span>91% coverage</span></div></div></div>
+        <div class="validation-box"><div><h3>Evaluation protocol</h3><p>The protocol uses exact deterministic comparison. Failure and shared failure are modeled scenarios. `correlation_groups` declares shared failure units and may overlap; it does not discover correlation, assign probabilities, estimate a statistical coefficient, or create transitive propagation.</p></div><div class="validation-facts"><div class="validation-fact"><strong>17 codes</strong><span>Validation layer</span></div><div class="validation-fact"><strong>JSON</strong><span>Frozen experiment records</span></div><div class="validation-fact"><strong>523 tests</strong><span>91% coverage</span></div></div></div>
       </div>
     </section>
 
     <section class="section" id="experiments" style="background:var(--paper-2)">
       <div class="wrap">
-        <div class="section-head"><div><p class="section-label">05 / Experimental programme</p><h2>A versioned programme, from baseline to overlapping dependency correlation.</h2></div><p>Results are tied to their release and modeled scenario. Quantitative findings are limited to the specific synthetic scenarios documented below; no quantitative results are asserted here for D-004–D-006 or BETA-05.</p></div>
+        <div class="section-head"><div><p class="section-label">05 / Experimental programme</p><h2>A versioned programme, from baseline to overlapping dependency correlation and quantum resource exposure.</h2></div><p>Results are tied to their release and modeled scenario. Quantitative findings are limited to the specific synthetic scenarios documented below; no quantitative results are asserted here for D-004–D-006 or BETA-05.</p></div>
         <div class="experiment-table-wrap"><table class="experiment-table"><thead><tr><th>Release</th><th>Experiment</th><th>Focus</th><th>Reported result or scope</th></tr></thead><tbody>
           <tr><td>v0.1.0</td><td>D-001</td><td>Baseline HHI and Impact</td><td><strong>C4 and C5</strong> have two algorithms in one family and the same HHI as a one-algorithm case.</td></tr>
           <tr><td>v0.1.0</td><td>D-002</td><td>Functional resilience</td><td>Across C6_0–C6_3, HHI is <strong>0.556</strong>; Impact(LAT) falls from <strong>0.667 to 0.333</strong> with one cross-family substitute.</td></tr>
@@ -285,31 +285,31 @@
       <div class="wrap">
         <div class="section-head"><div><p class="section-label">06 / Reproduction</p><h2>Reproducibility across versioned work.</h2></div><p>The commands shown reproduce the original v0.1.0 D-001–D-003 scripts. Current project verification reports 476 passing tests and 91% coverage.</p></div>
         <div class="repro-grid">
-          <article class="repro-copy"><h3>Historical v0.1.0 experiment commands</h3><p>Run these original D-001–D-003 commands from the repository root. Python 3.10 or later is required. They are not presented as reproduction commands for the later v0.2, v0.3, v0.4, or v0.5 experiments.</p><p>Current verification: <strong>476 / 476 tests passed; 91% coverage.</strong> The project package is listed on PyPI.</p><p><a href="https://pypi.org/project/cryptodiversity/" target="_blank" rel="noopener">Open the CryptoDiversity package on PyPI ↗</a></p></article>
+          <article class="repro-copy"><h3>Historical v0.1.0 experiment commands</h3><p>Run these original D-001–D-003 commands from the repository root. Python 3.10 or later is required. They are not presented as reproduction commands for the later v0.2, v0.3, v0.4, v0.5, or v0.6 experiments.</p><p>Current verification: <strong>523 / 523 tests passed; 91% coverage.</strong> The project package is listed on PyPI.</p><p><a href="https://pypi.org/project/cryptodiversity/" target="_blank" rel="noopener">Open the CryptoDiversity package on PyPI ↗</a></p></article>
           <div class="code-panel"><div class="code-top"><span>Shell · repository root</span><span>Python 3.10+</span></div><pre><code>PYTHONPATH=src python3 scripts/run_d001_baseline.py
 PYTHONPATH=src python3 scripts/run_d002_resilience.py
 PYTHONPATH=src python3 scripts/run_d003_type_b.py
 
 PYTHONPATH=src pytest tests/ -q
-# 476 passed</code></pre></div>
+# 523 passed</code></pre></div>
         </div>
       </div>
     </section>
 
     <section class="section dark-section" id="limits">
       <div class="wrap">
-        <div class="section-head"><div><p class="section-label">07 / Scope boundary</p><h2>Use each result within its version and limits.</h2></div><p>The current v0.5.0 release adds overlapping dependency correlation to the versioned work. The 18-configuration study remains synthetic and no deployment generalization is claimed.</p></div>
+        <div class="section-head"><div><p class="section-label">07 / Scope boundary</p><h2>Use each result within its version and limits.</h2></div><p>The current v0.6.0 release adds Quantum_Resource_Exposure to the versioned work; v0.5.0 remains the overlapping-correlation release. The 18-configuration study remains synthetic and no deployment generalization is claimed.</p></div>
         <div class="scope-grid">
-          <article class="scope-card"><h3>Covered across releases</h3><ul><li>Two-axis family and implementation dependency framework</li><li>v0.1.0 D-001–D-003 baseline results; v0.2.0-alpha D-004 alternative paths</li><li>v0.2.0-beta dependency-aware resilience, D-005 total implementation failure, D-006 shared dependencies, and BETA-05</li><li>v0.3.0 Impact_min / Impact_max bounds and V3-05 uncertainty-gap reproduction</li><li>v0.4.0 declared shared failure units, Impact_corr, and V4-01</li><li>v0.5.0 overlapping correlation_groups, V5-01, and union-based Impact_corr without double-counting</li><li>Current verification: 476 automated tests, 91% coverage, and 18 synthetic configurations</li></ul></article>
+          <article class="scope-card"><h3>Covered across releases</h3><ul><li>Two-axis family and implementation dependency framework</li><li>v0.1.0 D-001–D-003 baseline results; v0.2.0-alpha D-004 alternative paths</li><li>v0.2.0-beta dependency-aware resilience, D-005 total implementation failure, D-006 shared dependencies, and BETA-05</li><li>v0.3.0 Impact_min / Impact_max bounds and V3-05 uncertainty-gap reproduction</li><li>v0.4.0 declared shared failure units, Impact_corr, and V4-01</li><li>v0.5.0 overlapping correlation_groups, V5-01, and union-based Impact_corr without double-counting</li><li>v0.6.0 Quantum_Resource_Exposure and V6-01 deterministic resource estimates</li><li>Current verification: 523 automated tests, 91% coverage, and 18 synthetic configurations</li></ul></article>
           <article class="scope-card out"><h3>Not yet addressed / not claimed</h3><ul><li>Real institutional data, production deployment, operational readiness, or claims that a configuration is more secure</li><li>Dependency or correlation-group discovery: shared failure groups are declared, not discovered</li><li>Probabilities on possible dependencies or inferential/statistical correlation; no probability or correlation coefficient is estimated</li><li>Dynamic, probabilistic, discovered, nested, or temporal correlation; overlap does not create transitive propagation</li><li>Partial implementation failure, dynamic dependency changes, or scaling beyond the 18 synthetic configurations</li><li>Security independence proofs, a composite security score, or modeling every form of risk concentration</li><li>A CRQC date forecast or a general-purpose cryptographic inventory tool</li><li>That HHI should be abandoned, or that the three families are independent in all mathematical senses</li><li>Exposure and Impact being numerically independent in v0.1.0 (they are equal by construction); <code>whole_library</code> is Type B's scope only in v0.1.0</li><li>Subtype-level separation such as Module-LWE versus NTRU in the metrics</li><li>Results beyond the stated modeled scenarios or the 18 synthetic configurations</li></ul></article>
         </div>
-        <div class="resource-row"><a class="resource-pill" href="https://doi.org/10.5281/zenodo.25087474" target="_blank" rel="noopener">Zenodo v0.5.0 ↗</a><a class="resource-pill" href="https://doi.org/10.5281/zenodo.25082790" target="_blank" rel="noopener">Zenodo v0.4.0 ↗</a><a class="resource-pill" href="https://doi.org/10.5281/zenodo.25081572" target="_blank" rel="noopener">Zenodo v0.3.0 ↗</a><a class="resource-pill" href="https://doi.org/10.5281/zenodo.25080175" target="_blank" rel="noopener">Zenodo v0.2.0-beta ↗</a><a class="resource-pill" href="https://doi.org/10.5281/zenodo.25034665" target="_blank" rel="noopener">Zenodo v0.1.0 ↗</a><a class="resource-pill" href="https://doi.org/10.5281/zenodo.25034664" target="_blank" rel="noopener">All versions ↗</a><a class="resource-pill" href="https://doi.org/10.6084/m9.figshare.35273260" target="_blank" rel="noopener">Figshare ↗</a><a class="resource-pill" href="https://doi.org/10.17605/OSF.IO/PJ7XE" target="_blank" rel="noopener">OSF registration ↗</a><a class="resource-pill" href="https://aspredicted.org/vp7qa4.pdf" target="_blank" rel="noopener">AsPredicted ↗</a></div>
+        <div class="resource-row"><a class="resource-pill" href="https://doi.org/10.5281/zenodo.25114780" target="_blank" rel="noopener">Zenodo v0.6.0 ↗</a><a class="resource-pill" href="https://doi.org/10.5281/zenodo.25082790" target="_blank" rel="noopener">Zenodo v0.4.0 ↗</a><a class="resource-pill" href="https://doi.org/10.5281/zenodo.25081572" target="_blank" rel="noopener">Zenodo v0.3.0 ↗</a><a class="resource-pill" href="https://doi.org/10.5281/zenodo.25080175" target="_blank" rel="noopener">Zenodo v0.2.0-beta ↗</a><a class="resource-pill" href="https://doi.org/10.5281/zenodo.25034665" target="_blank" rel="noopener">Zenodo v0.1.0 ↗</a><a class="resource-pill" href="https://doi.org/10.5281/zenodo.25034664" target="_blank" rel="noopener">All versions ↗</a><a class="resource-pill" href="https://doi.org/10.6084/m9.figshare.35273260" target="_blank" rel="noopener">Figshare ↗</a><a class="resource-pill" href="https://doi.org/10.17605/OSF.IO/PJ7XE" target="_blank" rel="noopener">OSF registration ↗</a><a class="resource-pill" href="https://aspredicted.org/vp7qa4.pdf" target="_blank" rel="noopener">AsPredicted ↗</a></div>
       </div>
     </section>
 
     <section class="section" id="author">
       <div class="wrap">
-        <div class="section-head"><div><p class="section-label">08 / Attribution</p><h2>Author and citation.</h2></div><p>Use the APA reference or BibTeX record when citing the current CryptoDiversity v0.5.0 release.</p></div>
+        <div class="section-head"><div><p class="section-label">08 / Attribution</p><h2>Author and citation.</h2></div><p>Use the APA reference or BibTeX record when citing the current CryptoDiversity v0.6.0 release.</p></div>
         <div class="author-citation">
           <div class="author-block">
             <h3>Author</h3>
@@ -320,16 +320,16 @@ PYTHONPATH=src pytest tests/ -q
             <h3>Citation</h3>
             <p>Machine-readable metadata is in <code>CITATION.cff</code>.</p>
             <h4>APA</h4>
-            <p>Baladi, S. (2026). <em>CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis</em> (Version 0.5.0). Zenodo. <a href="https://doi.org/10.5281/zenodo.25087474" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25087474</a></p>
+            <p>Baladi, S. (2026). <em>CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis</em> (Version 0.6.0). Zenodo. <a href="https://doi.org/10.5281/zenodo.25114780" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25114780</a></p>
             <details><summary><b>BibTeX (paper)</b></summary>
             <pre><code>@misc{baladi2026cryptodiversity,
   author    = {Baladi, Samir},
   title     = {CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis},
   year      = {2026},
-  version   = {0.5.0},
+  version   = {0.6.0},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25087474},
-  url       = {https://doi.org/10.5281/zenodo.25087474}
+  doi       = {10.5281/zenodo.25114780},
+  url       = {https://doi.org/10.5281/zenodo.25114780}
 }</code></pre>
             </details>
           </div>
@@ -343,7 +343,7 @@ PYTHONPATH=src pytest tests/ -q
       <div class="footer-grid">
         <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="documentation.html">Documentation</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="reports.html">Reports</a></li></ul></div>
         <div class="footer-col"><h4>Repositories</h4><ul><li><a href="https://github.com/gitdeeper16/CryptoDiversity">GitHub</a></li><li><a href="https://gitlab.com/gitdeeper16/CryptoDiversity">GitLab</a></li><li><a href="https://gitea.com/gitdeeper16/CryptoDiversity">Gitea</a></li><li><a href="https://codeberg.org/gitdeeper16/CryptoDiversity">Codeberg</a></li><li><a href="https://bitbucket.org/gitdeeper16/CryptoDiversity">Bitbucket</a></li></ul></div>
-        <div class="footer-col"><h4>Resources</h4><ul><li><a href="https://pypi.org/project/cryptodiversity/">PyPI Package</a></li><li><a href="https://doi.org/10.5281/zenodo.25087474">Zenodo v0.5.0 DOI</a></li><li><a href="https://doi.org/10.5281/zenodo.25081572">Zenodo v0.3.0 DOI</a></li><li><a href="https://doi.org/10.5281/zenodo.25080175">Zenodo v0.2.0-beta archive</a></li><li><a href="https://doi.org/10.5281/zenodo.25034665">Zenodo v0.1.0 archive</a></li><li><a href="https://doi.org/10.5281/zenodo.25034664">Zenodo all versions</a></li><li><a href="https://doi.org/10.6084/m9.figshare.35273260">Figshare DOI</a></li><li><a href="https://doi.org/10.17605/OSF.IO/PJ7XE">OSF Preregistration</a></li><li><a href="https://aspredicted.org/vp7qa4.pdf">AsPredicted</a></li><li><a href="https://orcid.org/0009-0003-8903-0029">ORCID</a></li></ul></div>
+        <div class="footer-col"><h4>Resources</h4><ul><li><a href="https://pypi.org/project/cryptodiversity/">PyPI Package</a></li><li><a href="https://doi.org/10.5281/zenodo.25114780">Zenodo v0.6.0 DOI</a></li><li><a href="https://doi.org/10.5281/zenodo.25081572">Zenodo v0.3.0 DOI</a></li><li><a href="https://doi.org/10.5281/zenodo.25080175">Zenodo v0.2.0-beta archive</a></li><li><a href="https://doi.org/10.5281/zenodo.25034665">Zenodo v0.1.0 archive</a></li><li><a href="https://doi.org/10.5281/zenodo.25034664">Zenodo all versions</a></li><li><a href="https://doi.org/10.6084/m9.figshare.35273260">Figshare DOI</a></li><li><a href="https://doi.org/10.17605/OSF.IO/PJ7XE">OSF Preregistration</a></li><li><a href="https://aspredicted.org/vp7qa4.pdf">AsPredicted</a></li><li><a href="https://orcid.org/0009-0003-8903-0029">ORCID</a></li></ul></div>
       </div>
       <p class="copyright">© 2026 CryptoDiversity | Samir Baladi | CC-BY-4.0</p>
     </div>
