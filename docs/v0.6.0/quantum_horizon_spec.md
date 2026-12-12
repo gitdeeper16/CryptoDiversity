@@ -454,3 +454,38 @@ from single-algorithm estimates. No change to any prior metric.
 
 The metric is a question about declared budgets and published estimates,
 answered deterministically. It is computed, not predicted.
+
+---
+
+## 16. Terminology note
+
+The field name `exposure` in the report may be misleading. It does **not**
+mean "exposure = 1.0 is dangerous". The three values mean:
+
+- **`exposure = 1.0`**: all comparable components have resource estimates
+  that are **within** the declared budget. The budget is large enough to
+  cover the attack, **according to the model and assumptions recorded**.
+  It does not mean the system is safe, and it does not mean an attack has
+  succeeded.
+- **`exposure = 0.0`**: all comparable components have resource estimates
+  that **exceed** the declared budget. It does not mean the system is safe.
+- **`exposure = not_evaluable`**: the metric could not be computed at all
+  (no budget, no estimates, or no comparable dimensions).
+
+The name `exposure` is retained in code for backward compatibility. The
+report surfaces `coverage` separately so that a reader can distinguish a
+result computed over full coverage from one computed over partial coverage.
+
+---
+
+## 17. Comparability precondition (restated for B and C scenarios)
+
+In the V6-01 experiment (scenarios B and C), the budget has three
+dimensions (`logical_qubits`, `t_depth`, `t_count`). The estimate
+(`qr_valid.json`) has the same three dimensions. Both must be present in
+the estimate and in the budget for the comparison to be meaningful.
+
+The mere presence of numbers is not sufficient. The assumption sets must
+also match. This is why `_compare_vector` in `metrics.py` compares only
+dimensions that are present in both vectors, and why the spec records
+this constraint in Section 4.3.
