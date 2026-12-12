@@ -24,6 +24,7 @@ from .metrics import (
     compute_impact_scenario,
     compute_impact_corr_all,
     compute_uncertainty_bounds,
+    compute_quantum_exposure,
     compute_impact_corr_all,
 )
 from .taxonomy import TAXONOMY_STATUS, TAXONOMY_VERSION
@@ -99,6 +100,27 @@ class CorrelationBounds:
     combined_impact: float
     combined_incapable: List[str]
     num_groups: int
+
+@dataclass
+class QuantumExposureComponent:
+    component_id: str
+    algorithm: Optional[str]
+    outcome: str
+    reason: Optional[str]
+
+
+@dataclass
+class QuantumExposure:
+    budget: Dict[str, int]
+    n_components: int
+    n_comparable: int
+    n_within: int
+    n_exceeds: int
+    n_not_comparable: int
+    exposure: Any
+    coverage: float
+    per_component: List[QuantumExposureComponent]
+    per_family: Dict[str, Dict[str, Any]]
 @dataclass
 class ComponentResult:
     id: str
@@ -122,6 +144,7 @@ class Report:
     taxonomy_status: str
     tool_version: str
     correlation: Optional[CorrelationBounds] = None
+    quantum_exposure: Optional[QuantumExposure] = None
 
 
 # ---------------------------------------------------------------------------
@@ -140,6 +163,7 @@ def analyze(
     scenario: Optional[Scenario] = None,
     with_bounds: bool = False,
     with_correlation: bool = False,
+    with_quantum_exposure: bool = False,
 ) -> Report:
     """Full analysis. Requires a valid config.
 
@@ -248,6 +272,30 @@ def analyze(
             num_groups=corr_raw["num_groups"],
         )
 
+    quantum_exposure = None
+    if with_quantum_exposure:
+        qe_raw = compute_quantum_exposure(config)
+        quantum_exposure = QuantumExposure(
+            budget=qe_raw["budget"],
+            n_components=qe_raw["n_components"],
+            n_comparable=qe_raw["n_comparable"],
+            n_within=qe_raw["n_within"],
+            n_exceeds=qe_raw["n_exceeds"],
+            n_not_comparable=qe_raw["n_not_comparable"],
+            exposure=qe_raw["exposure"],
+            coverage=qe_raw["coverage"],
+            per_component=[
+                QuantumExposureComponent(
+                    component_id=c["component_id"],
+                    algorithm=c["algorithm"],
+                    outcome=c["outcome"],
+                    reason=c["reason"],
+                )
+                for c in qe_raw["per_component"]
+            ],
+            per_family=qe_raw["per_family"],
+        )
+
     component_results = [
         ComponentResult(
             id=c.id,
@@ -267,6 +315,7 @@ def analyze(
         scenario_impact=scenario_impact,
         uncertainty_bounds=uncertainty_bounds,
         correlation=correlation,
+        quantum_exposure=quantum_exposure,
         component_results=component_results,
         warnings=[_WARNING_NO_ALT_IMPL],
         taxonomy_version=TAXONOMY_VERSION,
@@ -369,6 +418,30 @@ def report_to_dict(report: Report) -> Dict[str, Any]:
                 ],
             }
             if report.correlation is not None
+            else None
+        ),
+        "quantum_exposure": (
+            {
+                "budget": report.quantum_exposure.budget,
+                "n_components": report.quantum_exposure.n_components,
+                "n_comparable": report.quantum_exposure.n_comparable,
+                "n_within": report.quantum_exposure.n_within,
+                "n_exceeds": report.quantum_exposure.n_exceeds,
+                "n_not_comparable": report.quantum_exposure.n_not_comparable,
+                "exposure": report.quantum_exposure.exposure,
+                "coverage": report.quantum_exposure.coverage,
+                "per_component": [
+                    {
+                        "component_id": c.component_id,
+                        "algorithm": c.algorithm,
+                        "outcome": c.outcome,
+                        "reason": c.reason,
+                    }
+                    for c in report.quantum_exposure.per_component
+                ],
+                "per_family": report.quantum_exposure.per_family,
+            }
+            if report.quantum_exposure is not None
             else None
         ),
         "component_results": [

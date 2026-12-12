@@ -77,6 +77,7 @@ class Configuration:
     dependency_uncertainty: Dict[str, DependencyUncertaintyEntry] = field(default_factory=dict)
     correlation_groups: Dict[str, List[str]] = field(default_factory=dict)
     quantum_resources: Dict[str, ResourceEntry] = field(default_factory=dict)
+    quantum_budget: Dict[str, int] = field(default_factory=dict)
 
 
 @dataclass
@@ -128,7 +129,7 @@ class ConfigFormatError(Exception):
 # Loader
 # ---------------------------------------------------------------------------
 
-_ALLOWED_TOP_KEYS = {"id", "description", "components", "implementation_dependencies", "dependency_uncertainty", "correlation_groups", "quantum_resources"}
+_ALLOWED_TOP_KEYS = {"id", "description", "components", "implementation_dependencies", "dependency_uncertainty", "correlation_groups", "quantum_resources", "quantum_budget"}
 _ALLOWED_COMPONENT_KEYS = {
     "id",
     "primary_requirement",
@@ -463,6 +464,24 @@ def load_config(path: Union[str, Path]) -> Configuration:
             note=entry_raw.get("note"),
         )
 
+    # v0.6.0: load quantum_budget (optional)
+    budget_raw = raw.get("quantum_budget", {})
+    if not isinstance(budget_raw, dict):
+        errors.append("top-level.quantum_budget: expected object, "
+                      f"got {type(budget_raw).__name__}")
+        budget_raw = {}
+    quantum_budget: Dict[str, int] = {}
+    for dim, val in budget_raw.items():
+        if not isinstance(dim, str):
+            errors.append("top-level.quantum_budget: key must be string, "
+                          f"got {type(dim).__name__}")
+            continue
+        if not isinstance(val, int) or val < 0:
+            errors.append(f"top-level.quantum_budget[{dim!r}]: "
+                          f"expected non-negative int, got {val!r}")
+            continue
+        quantum_budget[dim] = val
+
     return Configuration(
         id=cid,
         description=description,
@@ -471,4 +490,5 @@ def load_config(path: Union[str, Path]) -> Configuration:
         dependency_uncertainty=dependency_uncertainty,
         correlation_groups=correlation_groups,
         quantum_resources=quantum_resources,
+        quantum_budget=quantum_budget,
     )

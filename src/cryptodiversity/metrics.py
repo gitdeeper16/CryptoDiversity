@@ -613,3 +613,185 @@ def compute_impact_corr_all(config: Configuration) -> Dict:
         "combined_incapable": combined["incapable_components"],
         "num_groups": len(groups),
     }
+
+
+# ---------------------------------------------------------------------------
+# v0.6.0: Quantum Resource Exposure
+# ---------------------------------------------------------------------------
+
+def _component_algorithm(component: Component) -> str | None:
+    """Return the primary algorithm of a component, or None if unclear."""
+    # Use the first requirement's first primary algorithm as the canonical
+    # algorithm for the component. This is the same convention used by
+    # compute_hhi (primary_family) and compute_impact (family).
+    if not component.requirements:
+        return None
+    r = component.requirements[0]
+    if not r.primary:
+        return None
+    return r.primary[0]
+
+
+def _compare_vector(
+    estimate: Dict[str, int],
+    budget: Dict[str, int],
+) -> tuple[str, Optional[str]]:
+    """Compare an estimate vector to a budget vector.
+
+    Returns (outcome, reason):
+      outcome ∈ {within_budget, exceeds_budget, not_comparable}
+      reason: None if comparable, else a short string explaining why not.
+    """
+    # Dimensions present in BOTH are compared.
+    # Dimensions present in only one are ignored.
+    common = set(estimate.keys()) & set(budget.keys())
+    if not common:
+        return "not_comparable", "no common dimensions"
+    for dim in common:
+        if estimate[dim] > budget[dim]:
+            return "exceeds_budget", None
+    return "within_budget", None
+
+
+def compute_quantum_exposure(config: Configuration) -> Dict:
+    """v0.6.0: compute Quantum_Resource_Exposure and Coverage.
+
+    Uses config.quantum_resources (estimates per algorithm) and
+    config.quantum_budget (analyst-declared budget vector).
+
+    Returns a dict with:
+      budget, n_components, n_comparable, n_within, n_exceeds,
+      n_not_comparable, exposure, coverage, per_component, per_family.
+    """
+    budget = config.quantum_budget or {}
+    n = len(config.components)
+    if n == 0:
+        return {
+            "budget": budget,
+            "n_components": 0,
+            "n_comparable": 0,
+            "n_within": 0,
+            "n_exceeds": 0,
+            "n_not_comparable": 0,
+            "exposure": "not_evaluable",
+            "coverage": 0.0,
+            "per_component": [],
+            "per_family": {},
+        }
+
+    if not budget:
+        # No budget declared: every component is not_comparable
+        per_component = [
+            {
+                "component_id": c.id,
+                "algorithm": _component_algorithm(c),
+                "outcome": "not_comparable",
+                "reason": "no budget declared",
+            }
+            for c in config.components
+        ]
+        return {
+            "budget": {},
+            "n_components": n,
+            "n_comparable": 0,
+            "n_within": 0,
+            "n_exceeds": 0,
+            "n_not_comparable": n,
+            "exposure": "not_evaluable",
+            "coverage": 0.0,
+            "per_component": per_component,
+            "per_family": {},
+        }
+
+    per_component = []
+    n_comparable = 0
+    n_within = 0
+    n_exceeds = 0
+    n_not_comparable = 0
+    per_family_counts: Dict[str, Dict[str, int]] = {}
+
+    for c in config.components:
+        alg = _component_algorithm(c)
+        family = c.primary_family
+        entry = config.quantum_resources.get(alg) if alg else None
+
+        if alg is None:
+            outcome, reason = "not_comparable", "no algorithm"
+        elif entry is None:
+            outcome, reason = "not_comparable", f"no quantum_resources entry for {alg!r}"
+        elif entry.state != "estimate_available":
+            outcome, reason = "not_comparable", f"state={entry.state}"
+        elif not entry.resource_vector:
+            outcome, reason = "not_comparable", "empty resource_vector"
+        else:
+            outcome, reason = _compare_vector(entry.resource_vector, budget)
+
+        if outcome == "within_budget":
+            n_comparable += 1
+            n_within += 1
+        elif outcome == "exceeds_budget":
+            n_comparable += 1
+            n_exceeds += 1
+        else:
+            n_not_comparable += 1
+
+        if family not in per_family_counts:
+            per_family_counts[family] = {
+                "n_components": 0,
+                "n_comparable": 0,
+                "n_within": 0,
+                "n_exceeds": 0,
+                "n_not_comparable": 0,
+            }
+        fc = per_family_counts[family]
+        fc["n_components"] += 1
+        if outcome == "within_budget":
+            fc["n_comparable"] += 1
+            fc["n_within"] += 1
+        elif outcome == "exceeds_budget":
+            fc["n_comparable"] += 1
+            fc["n_exceeds"] += 1
+        else:
+            fc["n_not_comparable"] += 1
+
+        per_component.append(
+            {
+                "component_id": c.id,
+                "algorithm": alg,
+                "outcome": outcome,
+                "reason": reason,
+            }
+        )
+
+    if n_comparable > 0:
+        exposure_value = n_within / n_comparable
+    else:
+        exposure_value = "not_evaluable"
+
+    per_family = {}
+    for fam, fc in per_family_counts.items():
+        if fc["n_comparable"] > 0:
+            per_family[fam] = {
+                **fc,
+                "exposure": fc["n_within"] / fc["n_comparable"],
+                "coverage": fc["n_comparable"] / fc["n_components"],
+            }
+        else:
+            per_family[fam] = {
+                **fc,
+                "exposure": "not_evaluable",
+                "coverage": 0.0,
+            }
+
+    return {
+        "budget": budget,
+        "n_components": n,
+        "n_comparable": n_comparable,
+        "n_within": n_within,
+        "n_exceeds": n_exceeds,
+        "n_not_comparable": n_not_comparable,
+        "exposure": exposure_value,
+        "coverage": n_comparable / n,
+        "per_component": per_component,
+        "per_family": per_family,
+    }
