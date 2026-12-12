@@ -21,6 +21,13 @@ from .config import (
     load_config,
 )
 from .validate import validate_config
+from .temporal import (
+    groups_at,
+    affected_at,
+    coverage_at,
+    change_points,
+    TemporalDomainError,
+)
 from .metrics import (
     compute_hhi,
     compute_impact,
@@ -69,4 +76,9 @@ __all__ = [
     "ImplementationImpact",
     "analyze",
     "analyze_checked",
+    "groups_at",
+    "affected_at",
+    "coverage_at",
+    "change_points",
+    "TemporalDomainError",
 ]

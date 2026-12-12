@@ -129,6 +129,27 @@ class ComponentResult:
 
 
 @dataclass
+class TemporalCoveragePoint:
+    """v0.7.0: coverage at a specific time point."""
+    t: float
+    coverage: Union[float, str]  # float in [0,1] or "not_evaluable"
+    active_groups: List[str]
+    affected_count: int
+
+
+@dataclass
+class TemporalResult:
+    """v0.7.0: temporal correlation analysis result."""
+    t_min: float
+    t_max: float
+    time_unit: Optional[str]
+    change_points: List[float]
+    coverage_at_points: List[TemporalCoveragePoint]
+    n_intervals: int
+    n_groups: int
+
+
+@dataclass
 class Report:
     configuration_id: str
     hhi: float
@@ -145,6 +166,7 @@ class Report:
     tool_version: str
     correlation: Optional[CorrelationBounds] = None
     quantum_exposure: Optional[QuantumExposure] = None
+    temporal: Optional[TemporalResult] = None
 
 
 # ---------------------------------------------------------------------------
@@ -158,12 +180,51 @@ _WARNING_NO_ALT_IMPL = (
 )
 
 
+def compute_temporal(config: Configuration) -> Optional[TemporalResult]:
+    """v0.7.0: compute temporal correlation summary.
+
+    Returns None if config has no temporal_horizon.
+    """
+    if config.temporal_horizon is None:
+        return None
+
+    from .temporal import change_points as _cp, coverage_at, groups_at, affected_at
+
+    t_min, t_max = config.temporal_horizon
+    cps = _cp(config)
+
+    coverage_points: List[TemporalCoveragePoint] = []
+    for t in cps:
+        cov = coverage_at(config, t)
+        active = groups_at(config, t)
+        affected = affected_at(config, t)
+        coverage_points.append(TemporalCoveragePoint(
+            t=t,
+            coverage=cov,
+            active_groups=active,
+            affected_count=len(affected),
+        ))
+
+    unique_groups = {iv.group_id for iv in config.correlation_intervals}
+
+    return TemporalResult(
+        t_min=t_min,
+        t_max=t_max,
+        time_unit=config.time_unit,
+        change_points=cps,
+        coverage_at_points=coverage_points,
+        n_intervals=len(config.correlation_intervals),
+        n_groups=len(unique_groups),
+    )
+
+
 def analyze(
     config: Configuration,
     scenario: Optional[Scenario] = None,
     with_bounds: bool = False,
     with_correlation: bool = False,
     with_quantum_exposure: bool = False,
+    with_temporal: bool = False,
 ) -> Report:
     """Full analysis. Requires a valid config.
 
@@ -296,6 +357,10 @@ def analyze(
             per_family=qe_raw["per_family"],
         )
 
+    temporal = None
+    if with_temporal:
+        temporal = compute_temporal(config)
+
     component_results = [
         ComponentResult(
             id=c.id,
@@ -316,6 +381,7 @@ def analyze(
         uncertainty_bounds=uncertainty_bounds,
         correlation=correlation,
         quantum_exposure=quantum_exposure,
+        temporal=temporal,
         component_results=component_results,
         warnings=[_WARNING_NO_ALT_IMPL],
         taxonomy_version=TAXONOMY_VERSION,
@@ -442,6 +508,27 @@ def report_to_dict(report: Report) -> Dict[str, Any]:
                 "per_family": report.quantum_exposure.per_family,
             }
             if report.quantum_exposure is not None
+            else None
+        ),
+        "temporal": (
+            {
+                "t_min": report.temporal.t_min,
+                "t_max": report.temporal.t_max,
+                "time_unit": report.temporal.time_unit,
+                "change_points": report.temporal.change_points,
+                "n_intervals": report.temporal.n_intervals,
+                "n_groups": report.temporal.n_groups,
+                "coverage_at_points": [
+                    {
+                        "t": cp.t,
+                        "coverage": cp.coverage,
+                        "active_groups": cp.active_groups,
+                        "affected_count": cp.affected_count,
+                    }
+                    for cp in report.temporal.coverage_at_points
+                ],
+            }
+            if report.temporal is not None
             else None
         ),
         "component_results": [
