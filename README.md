@@ -248,31 +248,7 @@ Five structural dimensions of risk concentration are missed by counting algorith
 </p>
 
 <p align="center">
-  <em>V6-01 Quantum Resource Exposure — scenario matrix on mobile. Click to view the full page.</em>
-</p>
-
-## 🖥️ Desktop View
-
-<p align="center">
-  <a href="https://raw.githubusercontent.com/gitdeeper16/CryptoDiversity/main/figures/site-desktop.png" target="_blank">
-    <img src="https://raw.githubusercontent.com/gitdeeper16/CryptoDiversity/main/figures/site-desktop.png" alt="CryptoDiversity v0.6.0 — Desktop View" width="800">
-  </a>
-</p>
-
-<p align="center">
-  <em>v0.6.0 — full desktop layout. Click to view full page.</em>
-</p>
-
-## 🖥️ Desktop View
-
-<p align="center">
-  <a href="https://raw.githubusercontent.com/gitdeeper16/CryptoDiversity/main/figures/site-desktop.png" target="_blank">
-    <img src="https://raw.githubusercontent.com/gitdeeper16/CryptoDiversity/main/figures/site-desktop.png" alt="CryptoDiversity v0.6.0 — Desktop View" width="800">
-  </a>
-</p>
-
-<p align="center">
-  <em>v0.6.0 — full desktop layout. Click to view full page.</em>
+  <em>V6-01 Quantum Resource Exposure — scenario matrix on mobile. <a href="https://raw.githubusercontent.com/gitdeeper16/CryptoDiversity/main/figures/site-desktop.png" target="_blank">Click to view the full page</a>.</em>
 </p>
 ## Figures
 
