@@ -1,0 +1,31 @@
+{
+  "experiment": "V8-01",
+  "title": "Migration Scheduling — Scenario Matrix",
+  "spec": "docs/v0.8.0/migration_scheduling_spec.md",
+  "scenarios": {
+    "A": {
+      "feasible": true,
+      "makespan": 3.0,
+      "n_tasks": 3,
+      "n_errors": 0
+    },
+    "B": {
+      "feasible": true,
+      "makespan": 3.0,
+      "n_tasks": 3,
+      "n_errors": 0
+    },
+    "C": {
+      "feasible": true,
+      "makespan": 3.0,
+      "n_tasks": 3,
+      "n_errors": 0
+    },
+    "D": {
+      "feasible": false,
+      "makespan": 0.0,
+      "n_tasks": 0,
+      "n_errors": 1
+    }
+  }
+}

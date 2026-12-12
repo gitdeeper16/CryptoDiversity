@@ -1,0 +1,10 @@
+{
+  "feasible": false,
+  "makespan": 0.0,
+  "n_tasks": 0,
+  "errors": [
+    "E71_CYCLE: dependency cycle detected"
+  ],
+  "unclassified": [],
+  "tasks": []
+}

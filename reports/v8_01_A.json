@@ -1,0 +1,33 @@
+{
+  "feasible": true,
+  "makespan": 3.0,
+  "n_tasks": 3,
+  "errors": [],
+  "unclassified": [],
+  "tasks": [
+    {
+      "component_id": "c1",
+      "priority_rank": 0,
+      "priority_bucket": "ranked",
+      "start_time": 0.0,
+      "end_time": 2.0,
+      "resources": {}
+    },
+    {
+      "component_id": "c2",
+      "priority_rank": 1,
+      "priority_bucket": "ranked",
+      "start_time": 0.0,
+      "end_time": 3.0,
+      "resources": {}
+    },
+    {
+      "component_id": "c3",
+      "priority_rank": 2,
+      "priority_bucket": "ranked",
+      "start_time": 0.0,
+      "end_time": 1.0,
+      "resources": {}
+    }
+  ]
+}
