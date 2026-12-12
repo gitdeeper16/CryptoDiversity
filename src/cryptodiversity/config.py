@@ -603,6 +603,75 @@ def load_config(path: Union[str, Path]) -> Configuration:
             "top-level: correlation_intervals present but temporal_horizon missing (E64)"
         )
 
+    # v0.8.0: load migration scheduling inputs (optional)
+    migration_dependencies: Dict[str, List[str]] = {}
+    md_raw = raw.get("migration_dependencies", {})
+    if isinstance(md_raw, dict):
+        for cid, deps in md_raw.items():
+            if not isinstance(cid, str):
+                errors.append("top-level.migration_dependencies: key must be string")
+                continue
+            if not isinstance(deps, list):
+                errors.append(f"top-level.migration_dependencies[{cid!r}]: expected list")
+                continue
+            clean = [d for d in deps if isinstance(d, str)]
+            if len(clean) != len(deps):
+                errors.append(f"top-level.migration_dependencies[{cid!r}]: entries must be strings")
+            migration_dependencies[cid] = clean
+    elif md_raw:
+        errors.append("top-level.migration_dependencies: expected object")
+
+    migration_duration: Dict[str, float] = {}
+    dur_raw = raw.get("migration_duration", {})
+    if isinstance(dur_raw, dict):
+        for cid, val in dur_raw.items():
+            if not isinstance(cid, str):
+                errors.append("top-level.migration_duration: key must be string")
+                continue
+            if not isinstance(val, (int, float)):
+                errors.append(f"top-level.migration_duration[{cid!r}]: expected number")
+                continue
+            migration_duration[cid] = float(val)
+    elif dur_raw:
+        errors.append("top-level.migration_duration: expected object")
+
+    resource_capacity: Dict[str, float] = {}
+    cap_raw = raw.get("resource_capacity", {})
+    if isinstance(cap_raw, dict):
+        for r, val in cap_raw.items():
+            if not isinstance(r, str):
+                errors.append("top-level.resource_capacity: key must be string")
+                continue
+            if not isinstance(val, (int, float)) or val < 0:
+                errors.append(f"top-level.resource_capacity[{r!r}]: expected non-negative number")
+                continue
+            resource_capacity[r] = float(val)
+    elif cap_raw:
+        errors.append("top-level.resource_capacity: expected object")
+
+    resource_demand: Dict[str, Dict[str, float]] = {}
+    dem_raw = raw.get("resource_demand", {})
+    if isinstance(dem_raw, dict):
+        for cid, demands in dem_raw.items():
+            if not isinstance(cid, str):
+                errors.append("top-level.resource_demand: key must be string")
+                continue
+            if not isinstance(demands, dict):
+                errors.append(f"top-level.resource_demand[{cid!r}]: expected object")
+                continue
+            clean = {}
+            for r, val in demands.items():
+                if not isinstance(r, str):
+                    errors.append(f"top-level.resource_demand[{cid!r}]: key must be string")
+                    continue
+                if not isinstance(val, (int, float)) or val < 0:
+                    errors.append(f"top-level.resource_demand[{cid!r}][{r!r}]: expected non-negative number")
+                    continue
+                clean[r] = float(val)
+            resource_demand[cid] = clean
+    elif dem_raw:
+        errors.append("top-level.resource_demand: expected object")
+
     if errors:
         raise ConfigFormatError(errors)
 
@@ -618,4 +687,8 @@ def load_config(path: Union[str, Path]) -> Configuration:
         temporal_horizon=temporal_horizon,
         time_unit=time_unit,
         correlation_intervals=correlation_intervals,
+        migration_dependencies=migration_dependencies,
+        migration_duration=migration_duration,
+        resource_capacity=resource_capacity,
+        resource_demand=resource_demand,
     )

@@ -167,6 +167,7 @@ class Report:
     correlation: Optional[CorrelationBounds] = None
     quantum_exposure: Optional[QuantumExposure] = None
     temporal: Optional[TemporalResult] = None
+    migration_schedule: Optional["MigrationSchedule"] = None
 
 
 # ---------------------------------------------------------------------------
@@ -225,6 +226,7 @@ def analyze(
     with_correlation: bool = False,
     with_quantum_exposure: bool = False,
     with_temporal: bool = False,
+    with_schedule: bool = False,
 ) -> Report:
     """Full analysis. Requires a valid config.
 
@@ -361,6 +363,11 @@ def analyze(
     if with_temporal:
         temporal = compute_temporal(config)
 
+    migration_schedule = None
+    if with_schedule:
+        from .scheduling import compute_schedule
+        migration_schedule = compute_schedule(config)
+
     component_results = [
         ComponentResult(
             id=c.id,
@@ -382,6 +389,7 @@ def analyze(
         correlation=correlation,
         quantum_exposure=quantum_exposure,
         temporal=temporal,
+        migration_schedule=migration_schedule,
         component_results=component_results,
         warnings=[_WARNING_NO_ALT_IMPL],
         taxonomy_version=TAXONOMY_VERSION,
@@ -529,6 +537,27 @@ def report_to_dict(report: Report) -> Dict[str, Any]:
                 ],
             }
             if report.temporal is not None
+            else None
+        ),
+        "migration_schedule": (
+            {
+                "feasible": report.migration_schedule.feasible,
+                "makespan": report.migration_schedule.makespan,
+                "unclassified": report.migration_schedule.unclassified,
+                "errors": report.migration_schedule.errors,
+                "tasks": [
+                    {
+                        "component_id": t.component_id,
+                        "priority_rank": t.priority_rank,
+                        "priority_bucket": t.priority_bucket,
+                        "start_time": t.start_time,
+                        "end_time": t.end_time,
+                        "resources": t.resources,
+                    }
+                    for t in report.migration_schedule.tasks
+                ],
+            }
+            if report.migration_schedule is not None
             else None
         ),
         "component_results": [

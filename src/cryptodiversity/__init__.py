@@ -28,6 +28,12 @@ from .temporal import (
     change_points,
     TemporalDomainError,
 )
+from .scheduling import (
+    MigrationSchedule,
+    ScheduledTask,
+    compute_schedule,
+    SchedulingError,
+)
 from .metrics import (
     compute_hhi,
     compute_impact,
@@ -81,4 +87,8 @@ __all__ = [
     "coverage_at",
     "change_points",
     "TemporalDomainError",
+    "MigrationSchedule",
+    "ScheduledTask",
+    "compute_schedule",
+    "SchedulingError",
 ]

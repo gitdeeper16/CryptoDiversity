@@ -140,6 +140,7 @@ def cmd_analyze(args) -> int:
         with_correlation=args.with_correlation,
         with_quantum_exposure=args.with_quantum_exposure,
         with_temporal=args.with_temporal,
+        with_schedule=args.with_schedule,
     )
     json_str = report_to_json(report, pretty=args.pretty)
 
@@ -235,6 +236,8 @@ def build_parser() -> argparse.ArgumentParser:
                             help="Include quantum resource exposure (requires quantum_budget)")
     sp_analyze.add_argument("--with-temporal", action="store_true",
                              help="Include temporal correlation analysis (v0.7.0)")
+    sp_analyze.add_argument("--with-schedule", action="store_true",
+                             help="Include migration schedule generation (v0.8.0)")
     sp_analyze.add_argument("--pretty", action="store_true", help="Indented JSON output")
     sp_analyze.set_defaults(func=cmd_analyze)
 
