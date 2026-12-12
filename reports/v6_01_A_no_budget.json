@@ -1,0 +1,76 @@
+{
+  "configuration_id": "QR-VALID",
+  "hhi": 1.0,
+  "family_impact": {
+    "LAT": {
+      "family": "LAT",
+      "impact": 1.0,
+      "incapable_components": [
+        "A"
+      ]
+    }
+  },
+  "implementation_exposure": {
+    "liboqs": {
+      "implementation": "liboqs",
+      "exposure": 1.0,
+      "dependent_components": [
+        "A"
+      ]
+    }
+  },
+  "implementation_impact": [
+    {
+      "implementation": "liboqs",
+      "scope": "whole_library",
+      "impact": 1.0,
+      "incapable_components": [
+        "A"
+      ]
+    }
+  ],
+  "implementation_resilience": [
+    {
+      "implementation": "liboqs",
+      "scope": "whole_library",
+      "resilience": 0.0
+    }
+  ],
+  "scenario_impact": null,
+  "uncertainty_bounds": null,
+  "correlation": null,
+  "quantum_exposure": {
+    "budget": {},
+    "n_components": 1,
+    "n_comparable": 0,
+    "n_within": 0,
+    "n_exceeds": 0,
+    "n_not_comparable": 1,
+    "exposure": "not_evaluable",
+    "coverage": 0.0,
+    "per_component": [
+      {
+        "component_id": "A",
+        "algorithm": "ML-KEM",
+        "outcome": "not_comparable",
+        "reason": "no budget declared"
+      }
+    ],
+    "per_family": {}
+  },
+  "component_results": [
+    {
+      "id": "A",
+      "primary_family": "LAT",
+      "capable_under": {
+        "LAT": false
+      }
+    }
+  ],
+  "warnings": [
+    "v0.2.0: implementation paths are modeled. If a configuration has no explicit implementation_paths, the component-level implementation is inherited (single path)."
+  ],
+  "taxonomy_version": "0.1.0-draft",
+  "taxonomy_status": "draft",
+  "tool_version": "0.1.0"
+}

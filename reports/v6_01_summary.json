@@ -1,0 +1,49 @@
+{
+  "experiment": "V6-01",
+  "description": "Quantum resource exposure — four scenarios",
+  "scenarios": {
+    "A_no_budget": {
+      "exposure": "not_evaluable",
+      "coverage": 0.0,
+      "n_components": 1,
+      "n_comparable": 0,
+      "n_within": 0,
+      "n_exceeds": 0,
+      "n_not_comparable": 1
+    },
+    "B_tiny_budget": {
+      "exposure": 0.0,
+      "coverage": 1.0,
+      "n_components": 1,
+      "n_comparable": 1,
+      "n_within": 0,
+      "n_exceeds": 1,
+      "n_not_comparable": 0
+    },
+    "C_huge_budget": {
+      "exposure": 1.0,
+      "coverage": 1.0,
+      "n_components": 1,
+      "n_comparable": 1,
+      "n_within": 1,
+      "n_exceeds": 0,
+      "n_not_comparable": 0
+    },
+    "D_no_estimates": {
+      "exposure": "not_evaluable",
+      "coverage": 0.0,
+      "n_components": 1,
+      "n_comparable": 0,
+      "n_within": 0,
+      "n_exceeds": 0,
+      "n_not_comparable": 1
+    }
+  },
+  "notes": [
+    "A: no budget declared -> not_evaluable, coverage=0",
+    "B: tiny budget -> exposure=0.0, coverage=1.0 (component exceeds)",
+    "C: huge budget -> exposure=1.0, coverage=1.0 (component within)",
+    "D: no estimates -> not_evaluable, coverage=0 (no quantum_resources)",
+    "not_evaluable is not 0.0; coverage distinguishes coverage from exposure"
+  ]
+}
