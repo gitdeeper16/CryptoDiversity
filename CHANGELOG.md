@@ -1,3 +1,41 @@
+## [0.8.0] - 2026-12-12
+
+### Added
+- **Migration Scheduling** (v0.8.0 core feature).
+- `migration_dependencies`, `migration_duration`, `resource_capacity`, `resource_demand` fields in Configuration.
+- `scheduling.py`: `MigrationSchedule`, `ScheduledTask`, `compute_schedule` (Serial SGS).
+- `MigrationSchedule` field in `Report`.
+- `analyze(with_schedule=False)` opt-in.
+- CLI `--with-schedule` flag.
+- Validation codes: E70-E74.
+- V8-01 experiment (4 scenarios: A/B/C/D).
+- Spec: `docs/v0.8.0/migration_scheduling_spec.md` (340 lines).
+- Paper: `docs/v0.8.0/paper_v0.8.0.md` + `.pdf` (251 lines).
+
+### Changed
+- 551 -> 571 tests passing
+- Coverage 86%
+
+### Preserved
+- Full backward compatibility: v0.1.0-v0.7.0 configurations produce identical metrics in v0.8.0 when no migration_duration is declared.
+- No change to any prior metric.
+
+### Test count
+- v0.7.0: 551 tests, 88% coverage.
+- v0.8.0: **571 tests, 86% coverage**.
+
+### V8-01 result
+- A (no deps, no limits): feasible=True, makespan=3.0 (parallel)
+- B (linear chain): feasible=True, makespan=3.0 (serial)
+- C (resource bottleneck): feasible=True, makespan=3.0 (serial)
+- D (cycle): feasible=False, errors=[E71_CYCLE]
+
+Priority != scheduled order. A component may have high priority but cannot be scheduled until dependencies complete and resources are available.
+
+### DOI
+- Zenodo (v0.8.0, reserved): 10.5281/zenodo.25122296
+- Builds on: v0.7.0 (10.5281/zenodo.25116899)
+
 ## [0.7.0] - 2026-12-12
 
 ### Added

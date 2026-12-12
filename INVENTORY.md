@@ -2,7 +2,7 @@
 
 **CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis**
 
-Version: 0.7.0
+Version: 0.8.0
 Date: 2026-12-12
 
 ---
@@ -15,6 +15,7 @@ Date: 2026-12-12
 | `taxonomy.py` | Families, algorithms, functional bindings |
 | `config.py` | Dataclasses, `load_config`, `ConfigFormatError` |
 | `validate.py` | Semantic validation (17 v0.1.0 + 5 v0.2.0-beta + 7 v0.3.0 + 3 v0.4.0 + 4 v0.6.0 + 1 v0.7.0 error codes) |
+| `scheduling.py` | v0.8.0 migration scheduling: `MigrationSchedule`, `ScheduledTask`, `compute_schedule` (Serial SGS) |
 | `temporal.py` | v0.7.0 temporal correlation: `groups_at`, `affected_at`, `coverage_at`, `change_points`, `TemporalDomainError` |
 | `metrics.py` | HHI, Impact, Exposure, ImplImpact, Impact_B+, Impact_min, Impact_max, Impact_corr, Quantum_Resource_Exposure |
 | `report.py` | `Report`, `analyze`, `analyze_checked`, `UncertaintyBounds`, `CorrelationBounds`, `QuantumExposure`, `TemporalResult` |
@@ -52,7 +53,10 @@ Date: 2026-12-12
 | `test_temporal_validation.py` | v0.7.0 schema + validation | 12 |
 | `test_temporal_metrics.py` | v0.7.0 metrics | 13 |
 | `test_cli_temporal.py` | v0.7.0 CLI | 3 |
-| **Total** | | **551** |
+| `test_scheduling_validation.py` | v0.8.0 schema + validation | 8 |
+| `test_scheduling_metrics.py` | v0.8.0 metrics | 8 |
+| `test_cli_scheduling.py` | v0.8.0 CLI | 4 |
+| **Total** | | **571** |
 
 ## Fixtures (tests/fixtures/configs/)
 
@@ -121,6 +125,7 @@ Date: 2026-12-12
 | `run_v4_01.py` | V4-01: independent vs correlated (0.5 -> 1.0) |
 | `run_v5_01.py` | V5-01: disjoint vs overlapping (1/3 -> 2/3) |
 | `run_v6_01.py` | V6-01: quantum resource exposure (4 scenarios) |
+| `run_v8_01.py` | V8-01: migration scheduling (4 scenarios: A/B/C/D) |
 | `run_v7_01.py` | V7-01: temporal correlation (4 scenarios: A/B/C/D) |
 
 ## Reports (reports/)
@@ -140,6 +145,7 @@ Date: 2026-12-12
 | `v5_01_disjoint.json` + `v5_01_overlap.json` + `v5_01_summary.json` | V5-01 experiment records |
 | `v6_01_A_no_budget.json` + `v6_01_B_tiny_budget.json` + `v6_01_C_huge_budget.json` + `v6_01_D_no_estimates.json` + `v6_01_summary.json` | V6-01 experiment records |
 | `v7_01_A.json` + `v7_01_B.json` + `v7_01_C.json` + `v7_01_D.json` + `v7_01_summary.json` | V7-01 experiment records |
+| `v8_01_A.json` + `v8_01_B.json` + `v8_01_C.json` + `v8_01_D.json` + `v8_01_summary.json` | V8-01 experiment records |
 
 ## Documentation (docs/)
 
@@ -169,6 +175,9 @@ Date: 2026-12-12
 | `v0.6.0/paper_v0.6.0.md` | v0.6.0 paper (Markdown, 376 lines) |
 | `v0.6.0/paper_v0.6.0.pdf` | v0.6.0 paper (PDF, 96 KB) |
 | `v0.7.0/temporal_correlation_spec.md` | v0.7.0 specification (252 lines) |
+| `v0.8.0/migration_scheduling_spec.md` | v0.8.0 specification (340 lines) |
+| `v0.8.0/paper_v0.8.0.md` | v0.8.0 paper (Markdown, 251 lines) |
+| `v0.8.0/paper_v0.8.0.pdf` | v0.8.0 paper (PDF) |
 | `v0.7.0/paper_v0.7.0.md` | v0.7.0 paper (Markdown) |
 | `v0.7.0/paper_v0.7.0.pdf` | v0.7.0 paper (PDF, 34 KB) |
 | `AsPredicted #330842.pdf` | Pre-registration record |
@@ -198,6 +207,7 @@ Date: 2026-12-12
 
 | Resource | Identifier |
 |----------|-----------|
+| Zenodo (v0.8.0) | [10.5281/zenodo.25122296](https://doi.org/10.5281/zenodo.25122296) |
 | Zenodo (v0.7.0) | [10.5281/zenodo.25116899](https://doi.org/10.5281/zenodo.25116899) |
 | Zenodo (v0.6.0) | [10.5281/zenodo.25114780](https://doi.org/10.5281/zenodo.25114780) |
 | Zenodo (v0.5.0) | [10.5281/zenodo.25087474](https://doi.org/10.5281/zenodo.25087474) |

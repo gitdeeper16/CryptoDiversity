@@ -1,7 +1,7 @@
 {
   "name": "CryptoDiversity",
   "full_name": "Cryptographic Assumption Concentration and Dependency Risk Analysis",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "date": "2026-12-12",
   "author": "Samir Baladi",
   "affiliation": "Ronin Institute / Rite of Renaissance",
@@ -14,21 +14,21 @@
   "codeberg": "https://codeberg.org/gitdeeper16/CryptoDiversity",
   "bitbucket": "https://bitbucket.org/gitdeeper16/CryptoDiversity",
   "pypi": "https://pypi.org/project/cryptodiversity/",
-  "doi": "10.5281/zenodo.25116899",
+  "doi": "10.5281/zenodo.25122296",
   "doi_all_versions": "10.5281/zenodo.25034664",
   "figshare": "10.6084/m9.figshare.35273260",
   "osf": "10.17605/OSF.IO/PJ7XE",
   "aspredicted": "https://aspredicted.org/vp7qa4.pdf",
   "license": "MIT (code) + CC BY 4.0 (docs/paper)",
-  "status": "v0.7.0 — 551 tests passing — Temporal Correlation",
-  "research_questions": 7,
+  "status": "v0.8.0 — 571 tests passing — Migration Scheduling",
+  "research_questions": 8,
   "modules": 7,
   "figures": 6,
-  "experiments": 13,
+  "experiments": 14,
   "tests": {
-    "total": 551,
-    "passing": 551,
-    "coverage": "88%"
+    "total": 571,
+    "passing": 571,
+    "coverage": "86%"
   },
   "key_findings": [
     "D-001: Two algorithms from the same family yield the same HHI as one algorithm. Count != diversity.",
@@ -40,7 +40,8 @@
     "V4-01: Independent model bounds single-failure impact at 0.5. Correlated model shows true bound is 1.0. Hidden loss: 0.5.",
     "V5-01: Overlap allows provider-stack to disable runtime-B (1/3 -> 2/3 per-group gain). Union Impact_corr(G) unchanged at 1.0.",
     "V6-01: Quantum_Resource_Exposure is binary and deterministic. not_comparable is not zero. exposure=1.0 means within budget, not safe; exposure=0.0 means exceeds budget, not unsafe.",
-    "V7-01: Temporal correlation reveals dynamic coverage. change_points detect membership transitions. Coverage(t) varies over time; static models cannot represent this."
+    "V7-01: Temporal correlation reveals dynamic coverage. change_points detect membership transitions. Coverage(t) varies over time; static models cannot represent this.",
+    "V8-01: Priority != scheduled order. Dependencies and resources constrain execution. Infeasible schedules (cycles) are detected."
   ],
   "quantum_exposure": {
     "metric": "Quantum_Resource_Exposure",
@@ -112,10 +113,23 @@
     "V4-01: Independent vs correlated (v0.4.0)",
     "V5-01: Disjoint vs overlapping (v0.5.0)",
     "V6-01: Quantum Resource Exposure (v0.6.0)",
-    "V7-01: Temporal correlation (v0.7.0)"
+    "V7-01: Temporal correlation (v0.7.0)",
+    "V8-01: Migration scheduling (v0.8.0)"
   ],
   "configurations": 18,
   "reports": [
+    {
+      "id": "V8-01",
+      "title": "Migration Scheduling — Scenario Matrix",
+      "files": [
+        "v8_01_A.json",
+        "v8_01_B.json",
+        "v8_01_C.json",
+        "v8_01_D.json",
+        "v8_01_summary.json"
+      ],
+      "doi": "10.5281/zenodo.25122296"
+    },
     {
       "id": "V7-01",
       "title": "Temporal Correlation — Scenario Matrix",
@@ -142,6 +156,12 @@
     }
   ],
   "releases": [
+    {
+      "version": "0.8.0",
+      "doi": "10.5281/zenodo.25122296",
+      "date": "2026-12-12",
+      "title": "Migration Scheduling"
+    },
     {
       "version": "0.7.0",
       "doi": "10.5281/zenodo.25116899",
@@ -214,15 +234,15 @@
     "codeberg": "https://codeberg.org/gitdeeper16/CryptoDiversity",
     "bitbucket": "https://bitbucket.org/gitdeeper16/CryptoDiversity",
     "pypi": "https://pypi.org/project/cryptodiversity/",
-    "zenodo": "https://doi.org/10.5281/zenodo.25116899",
+    "zenodo": "https://doi.org/10.5281/zenodo.25122296",
     "zenodo_all": "https://doi.org/10.5281/zenodo.25034664",
     "figshare": "https://doi.org/10.6084/m9.figshare.35273260",
     "osf": "https://doi.org/10.17605/OSF.IO/PJ7XE",
     "aspredicted": "https://aspredicted.org/vp7qa4.pdf"
   },
   "citation": {
-    "apa": "Baladi, S. (2026). CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis (Version 0.7.0). Zenodo. https://doi.org/10.5281/zenodo.25116899",
-    "bibtex": "@software{baladi2026cryptodiversity, author = {Baladi, Samir}, title = {CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis}, year = {2026}, version = {0.7.0}, publisher = {Zenodo}, doi = {10.5281/zenodo.25116899}, url = {https://doi.org/10.5281/zenodo.25116899}}"
+    "apa": "Baladi, S. (2026). CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis (Version 0.8.0). Zenodo. https://doi.org/10.5281/zenodo.25122296",
+    "bibtex": "@software{baladi2026cryptodiversity, author = {Baladi, Samir}, title = {CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis}, year = {2026}, version = {0.8.0}, publisher = {Zenodo}, doi = {10.5281/zenodo.25122296}, url = {https://doi.org/10.5281/zenodo.25122296}}"
   },
   "temporal_correlation": {
     "spec": "docs/v0.7.0/temporal_correlation_spec.md",
@@ -282,6 +302,47 @@
           1.0,
           0.0
         ]
+      }
+    }
+  },
+  "migration_scheduling": {
+    "spec": "docs/v0.8.0/migration_scheduling_spec.md",
+    "algorithm": "Serial SGS",
+    "metrics": [
+      "priority_ranking",
+      "migration_schedule",
+      "start_time",
+      "end_time",
+      "resource_allocation",
+      "dependency_constraints"
+    ],
+    "error_codes": [
+      "E70",
+      "E71",
+      "E72",
+      "E73",
+      "E74"
+    ],
+    "v8_01_scenarios": {
+      "A": {
+        "feasible": true,
+        "makespan": 3.0,
+        "description": "no deps, parallel"
+      },
+      "B": {
+        "feasible": true,
+        "makespan": 3.0,
+        "description": "linear chain, serial"
+      },
+      "C": {
+        "feasible": true,
+        "makespan": 3.0,
+        "description": "resource bottleneck, serial"
+      },
+      "D": {
+        "feasible": false,
+        "makespan": 0.0,
+        "description": "cycle, E71"
       }
     }
   }

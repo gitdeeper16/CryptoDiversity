@@ -6,8 +6,9 @@
 
 *Beyond Algorithm Counting: measuring what algorithm counts miss*
 
-[![Version](https://img.shields.io/badge/Version-0.7.0-orange)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-0.8.0-orange)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://python.org)
+[![Zenodo DOI (v0.8.0)](https://img.shields.io/badge/Zenodo%20v0.8.0-10.5281%2Fzenodo.25122296-orange)](https://doi.org/10.5281/zenodo.25122296)
 [![Zenodo DOI (v0.7.0)](https://img.shields.io/badge/Zenodo%20v0.7.0-10.5281%2Fzenodo.25116899-orange)](https://doi.org/10.5281/zenodo.25116899)
 [![Zenodo DOI (v0.6.0)](https://img.shields.io/badge/Zenodo%20v0.6.0-10.5281%2Fzenodo.25114780-orange)](https://doi.org/10.5281/zenodo.25114780)
 [![Zenodo DOI (v0.5.0)](https://img.shields.io/badge/Zenodo%20v0.5.0-10.5281%2Fzenodo.25087474-orange)](https://doi.org/10.5281/zenodo.25087474)
@@ -19,20 +20,20 @@
 [![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FPJ7XE-purple)](https://doi.org/10.17605/OSF.IO/PJ7XE)
 [![PyPI](https://img.shields.io/badge/PyPI-cryptodiversity-blue?logo=pypi&logoColor=white)](https://pypi.org/project/cryptodiversity/)
 [![AsPredicted](https://img.shields.io/badge/AsPredicted-330842-blue)](https://aspredicted.org/vp7qa4.pdf)
-[![Tests](https://img.shields.io/badge/tests-551%20passed-brightgreen)](#testing-and-verification)
+[![Tests](https://img.shields.io/badge/tests-571%20passed-brightgreen)](#testing-and-verification)
 [![License: CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--8903--0029-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-8903-0029)
-[![Status](https://img.shields.io/badge/Status-v0.7.0%20current-brightgreen)](CHANGELOG.md)
+[![Status](https://img.shields.io/badge/Status-v0.8.0%20current-brightgreen)](CHANGELOG.md)
 
-[Paper v0.7.0 (PDF)](docs/v0.7.0/paper_v0.7.0.pdf) · [Paper v0.7.0 (Markdown)](docs/v0.7.0/paper_v0.7.0.md) · [Paper v0.6.0 (PDF)](docs/v0.6.0/paper_v0.6.0.pdf) · [Paper v0.6.0 (Markdown)](docs/v0.6.0/paper_v0.6.0.md) · [Paper v0.5.0 (PDF)](docs/v0.5.0/paper_v0.5.0.pdf) · [Paper v0.5.0 (Markdown)](docs/v0.5.0/paper_v0.5.0.md) · [Paper v0.4.0 (PDF)](docs/v0.4.0/paper_v0.4.0.pdf) · [Paper v0.4.0 (Markdown)](docs/v0.4.0/paper_v0.4.0.md) · [Paper v0.3.0 (PDF)](docs/v0.3.0/paper_v0.3.0.pdf) · [Paper v0.3.0 (Markdown)](docs/v0.3.0/paper_v0.3.0.md) · [Paper v0.2.0-beta (PDF)](docs/v0.2.0/paper_v0.2.0-beta.pdf) · [Paper v0.2.0-beta (Markdown)](docs/v0.2.0/paper_v0.2.0-beta.md) · [Paper v0.2.0-alpha (PDF)](docs/v0.2.0/paper_v0.2.0.pdf) · [Paper v0.2.0-alpha (Markdown)](docs/v0.2.0/paper_v0.2.0.md) · [Paper v0.1.0 (PDF)](docs/paper_cryptodiversity_v0.1.0.pdf) · [Zenodo v0.7.0](https://doi.org/10.5281/zenodo.25116899) · [Zenodo v0.6.0](https://doi.org/10.5281/zenodo.25114780) · [Zenodo v0.5.0](https://doi.org/10.5281/zenodo.25087474) · [Zenodo v0.4.0](https://doi.org/10.5281/zenodo.25082790) · [Zenodo v0.3.0](https://doi.org/10.5281/zenodo.25081572) · [Zenodo v0.2.0-beta](https://doi.org/10.5281/zenodo.25080175) · [Zenodo v0.1.0](https://doi.org/10.5281/zenodo.25034665) · [Zenodo (all versions)](https://doi.org/10.5281/zenodo.25034664) · [Figshare](https://doi.org/10.6084/m9.figshare.35273260) · [OSF](https://doi.org/10.17605/OSF.IO/PJ7XE) · [PyPI](https://pypi.org/project/cryptodiversity/) · [GitHub](https://github.com/gitdeeper16/CryptoDiversity) · [GitLab](https://gitlab.com/gitdeeper16/CryptoDiversity) · [Gitea](https://gitea.com/gitdeeper16/CryptoDiversity) · [Codeberg](https://codeberg.org/gitdeeper16/CryptoDiversity) · [Bitbucket](https://bitbucket.org/gitdeeper16/CryptoDiversity)
+[Paper v0.8.0 (PDF)](docs/v0.8.0/paper_v0.8.0.pdf) · [Paper v0.8.0 (Markdown)](docs/v0.8.0/paper_v0.8.0.md) · [Paper v0.7.0 (PDF)](docs/v0.7.0/paper_v0.7.0.pdf) · [Paper v0.7.0 (Markdown)](docs/v0.7.0/paper_v0.7.0.md) · [Paper v0.6.0 (PDF)](docs/v0.6.0/paper_v0.6.0.pdf) · [Paper v0.6.0 (Markdown)](docs/v0.6.0/paper_v0.6.0.md) · [Paper v0.5.0 (PDF)](docs/v0.5.0/paper_v0.5.0.pdf) · [Paper v0.5.0 (Markdown)](docs/v0.5.0/paper_v0.5.0.md) · [Paper v0.4.0 (PDF)](docs/v0.4.0/paper_v0.4.0.pdf) · [Paper v0.4.0 (Markdown)](docs/v0.4.0/paper_v0.4.0.md) · [Paper v0.3.0 (PDF)](docs/v0.3.0/paper_v0.3.0.pdf) · [Paper v0.3.0 (Markdown)](docs/v0.3.0/paper_v0.3.0.md) · [Paper v0.2.0-beta (PDF)](docs/v0.2.0/paper_v0.2.0-beta.pdf) · [Paper v0.2.0-beta (Markdown)](docs/v0.2.0/paper_v0.2.0-beta.md) · [Paper v0.2.0-alpha (PDF)](docs/v0.2.0/paper_v0.2.0.pdf) · [Paper v0.2.0-alpha (Markdown)](docs/v0.2.0/paper_v0.2.0.md) · [Paper v0.1.0 (PDF)](docs/paper_cryptodiversity_v0.1.0.pdf) · [Zenodo v0.7.0](https://doi.org/10.5281/zenodo.25116899) · [Zenodo v0.6.0](https://doi.org/10.5281/zenodo.25114780) · [Zenodo v0.5.0](https://doi.org/10.5281/zenodo.25087474) · [Zenodo v0.4.0](https://doi.org/10.5281/zenodo.25082790) · [Zenodo v0.3.0](https://doi.org/10.5281/zenodo.25081572) · [Zenodo v0.2.0-beta](https://doi.org/10.5281/zenodo.25080175) · [Zenodo v0.1.0](https://doi.org/10.5281/zenodo.25034665) · [Zenodo (all versions)](https://doi.org/10.5281/zenodo.25034664) · [Figshare](https://doi.org/10.6084/m9.figshare.35273260) · [OSF](https://doi.org/10.17605/OSF.IO/PJ7XE) · [PyPI](https://pypi.org/project/cryptodiversity/) · [GitHub](https://github.com/gitdeeper16/CryptoDiversity) · [GitLab](https://gitlab.com/gitdeeper16/CryptoDiversity) · [Gitea](https://gitea.com/gitdeeper16/CryptoDiversity) · [Codeberg](https://codeberg.org/gitdeeper16/CryptoDiversity) · [Bitbucket](https://bitbucket.org/gitdeeper16/CryptoDiversity)
 
 </div>
 
 ---
 
 > [!IMPORTANT]
-> **Status (v0.7.0, current):** v0.7.0 introduces **Temporal Correlation** — a deterministic, declared model of time-varying membership in correlation groups. The **V7-01** experiment (four scenarios A/B/C/D) shows dynamic coverage: change_points detect membership transitions, and `Coverage(t)` varies over time. **551 automated tests passing** (88% coverage).
+> **Status (v0.8.0, current):** v0.8.0 introduces **Migration Scheduling** — a deterministic, declared model that produces a migration schedule from measured cryptographic dependency risk and declared operational inputs. The **V8-01** experiment (four scenarios A/B/C/D) shows: priority != scheduled order, dependencies and resources constrain execution, and infeasible schedules are detected (E71). **571 automated tests passing** (86% coverage).
 >
 > **What exists (cumulative):**
 > - **v0.1.0:** D-001 (baseline HHI/Impact), D-002 (functional resilience), D-003 (Type B implementation concentration).
@@ -43,6 +44,7 @@
 > - **v0.5.0:** Overlapping dependency correlation. A dependency may belong to multiple shared failure units. V5-01 experiment (1/3 -> 2/3 per-group gain, union unchanged).
 > - **v0.6.0:** Quantum resource exposure. Binary metric over comparable components. V6-01 experiment (4 scenarios: not_evaluable, 0.0, 1.0, not_evaluable).
 > - **v0.7.0:** Temporal correlation. Declared time-varying membership. `groups_at(t)`, `affected_at(t)`, `coverage_at(t)`, `change_points()`. V7-01 experiment (4 scenarios A/B/C/D).
+> - **v0.8.0:** Migration scheduling. Deterministic Serial SGS. Priority ranking, dependencies, resources. V8-01 experiment (4 scenarios A/B/C/D).
 > See [reports/README.md](reports/README.md) for scope, results, and limits.
 >
 > **What does not exist yet:** real institutional data, dependency *discovery* (only declared/possible lists), probabilities on possible dependencies, partial implementation failure, dynamic dependency changes beyond declared intervals, security independence proofs, composite security score, and scaling beyond 18 synthetic configurations. These are open research opportunities, not commitments.
@@ -665,7 +667,7 @@ Machine-readable metadata is in CITATION.cff.
 
 APA
 
-Baladi, S. (2026). CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis (Version 0.7.0). Zenodo. https://doi.org/10.5281/zenodo.25116899
+Baladi, S. (2026). CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis (Version 0.8.0). Zenodo. https://doi.org/10.5281/zenodo.25122296
 
 <details>
 <summary><b>BibTeX (paper)</b></summary>
@@ -675,10 +677,10 @@ Baladi, S. (2026). CryptoDiversity: Cryptographic Assumption Concentration and D
   author    = {Baladi, Samir},
   title     = {CryptoDiversity: Cryptographic Assumption Concentration and Dependency Risk Analysis},
   year      = {2026},
-  version   = {0.7.0},
+  version   = {0.8.0},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25116899},
-  url       = {https://doi.org/10.5281/zenodo.25116899}
+  doi       = {10.5281/zenodo.25122296},
+  url       = {https://doi.org/10.5281/zenodo.25122296}
 }
 ```
 
