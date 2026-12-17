@@ -743,6 +743,7 @@ To cite all versions, use the concept DOI: <https://doi.org/10.5281/zenodo.25034
 | OSF | [10.17605/OSF.IO/PJ7XE](https://doi.org/10.17605/OSF.IO/PJ7XE) | DOI |
 | AsPredicted #330842 | [aspredicted.org/vp7qa4.pdf](https://aspredicted.org/vp7qa4.pdf) | Pre-registration |
 | PyPI | [cryptodiversity](https://pypi.org/project/cryptodiversity/) | Package |
+| Website | [gitdeeper16.github.io/CryptoDiversity](https://gitdeeper16.github.io/CryptoDiversity/) | Website |
 | ORCID | [0009-0003-8903-0029](https://orcid.org/0009-0003-8903-0029) | ORCID |
 
 ## Author
